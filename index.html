@@ -668,6 +668,7 @@ a.card:hover{border-color:var(--muted)}
 .ag-tools{display:flex;justify-content:flex-end;padding:14px 0 0}
 @media (max-width:640px){.agview{padding:0 14px 8px}.ag-day{grid-template-columns:52px minmax(0,1fr);gap:12px}.ag-date b{font-size:1.6rem}}
 .cal.agmode #dows,.cal.agmode #grid,.cal.agmode #dayPanel{display:none}
+.ag-none{list-style:none;color:var(--muted);padding:14px 0;font-size:.95rem}
 /* month boxes grow to fit every event (no "+ more") */
 .cell .pill{flex:none;white-space:normal;overflow-wrap:anywhere}
 .pill .pt{font-weight:700;margin-right:4px;font-variant-numeric:tabular-nums}
@@ -2667,10 +2668,12 @@ function renderAgenda(){
   box.className="agview";
   box.replaceChildren();const y=view.getFullYear(),m=view.getMonth(),days=new Date(y,m+1,0).getDate();let any=false;
   for(let d=1;d<=days;d++){
-    const k=keyOf(new Date(y,m,d)),evs=eventsOn(k);if(!evs.length)continue;any=true;
+    const k=keyOf(new Date(y,m,d)),evs=eventsOn(k);if(!evs.length&&k!==TODAY)continue;if(evs.length)any=true;
     const dt=fromKey(k);
     const date=el("div",{className:"ag-date"},el("small",{textContent:DOWS[dt.getDay()]}),el("b",{textContent:String(d)}),el("small",{textContent:MONTHS[m].slice(0,3)}));
+    /* today always gets a row, so the Today button has somewhere to go */
     const ul=el("ul",{className:"ev-list"});for(const e of evs)ul.append(evRow(e,false));
+    if(!evs.length)ul.append(el("li",{className:"ag-none",textContent:"Nothing Scheduled"}));
     const row=el("div",{className:"ag-day"+(k===TODAY?" today":k<TODAY?" past":"")},date,ul);row.setAttribute("aria-label",longDate(k));
     if(k===TODAY)row.id="agToday";
     box.append(row);
