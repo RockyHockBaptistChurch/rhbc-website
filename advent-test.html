@@ -971,7 +971,9 @@ textarea{min-height:84px;resize:vertical}
 }
 </style>
 
-<div style="background:#E8B830;color:#2a1d00;font:600 .9rem/1.3 system-ui,sans-serif;padding:8px 14px;text-align:center"><b style="letter-spacing:.12em">TEST SITE</b> · Advent labels and grouping · Please don’t press Save Changes on this page</div><header class="top">
+<div style="background:#E8B830;color:#2a1d00;font:600 .9rem/1.3 system-ui,sans-serif;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center"><b style="letter-spacing:.12em">TEST SITE</b><span>Advent Label:</span>
+<span id="advTg" style="display:inline-flex;flex-wrap:wrap;border:1px solid #2a1d00;border-radius:14px;overflow:hidden"></span><span style="font-weight:500">Please don’t press Save Changes on this page</span></div>
+<script>(function(){var f=new URLSearchParams(location.search).get("f")||"dash",o=[["dash","First Sunday of Advent – Hope"],["paren","First Sunday of Advent (Hope)"],["short","Advent – Hope"]],t=document.getElementById("advTg");o.forEach(function(x){var a=document.createElement("a");a.href="?f="+x[0]+location.hash;a.textContent=x[1];a.style.cssText="padding:4px 12px;text-decoration:none;color:"+(f===x[0]?"#E8B830;background:#2a1d00":"#2a1d00");t.appendChild(a)})})();</script><header class="top">
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Rocky Hock Baptist Church home">
       <img class="lg-light" src="images/logo-wide.png" alt="Rocky Hock Baptist Church" width="590" height="216"><img class="lg-dark" src="images/logo-wide-dark.png" alt="Rocky Hock Baptist Church" width="590" height="216">
@@ -2239,7 +2241,7 @@ textarea{min-height:84px;resize:vertical}
 
 <div id="toast" class="toast" role="status" hidden></div>
 
-<script>
+<script>var ADVF="data/advent-test-"+(({dash:1,paren:1,short:1})[new URLSearchParams(location.search).get("f")]?new URLSearchParams(location.search).get("f"):"dash")+".json";
 window.__rhbcMain=function(){
 "use strict";
 const $=id=>document.getElementById(id);
@@ -4388,7 +4390,7 @@ const start=d=>{window.__RHBC_DATA=d;const go=()=>{
   document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go()};
 {const old=ss.get("rhbc-log");if(old){ss.del("rhbc-log");try{LOG.push(...JSON.parse(old))}catch(e){}}}
 const load=async()=>{
-  const tries=[["data/advent-test.json?v="+Date.now(),{cache:"no-store"}],["data/advent-test.json?r="+Date.now(),{cache:"reload"}]];
+  const tries=[[ADVF+"?v="+Date.now(),{cache:"no-store"}],[ADVF+"?r="+Date.now(),{cache:"reload"}]];
   for(let i=0;i<tries.length;i++){try{const r=await fetch(tries[i][0],tries[i][1]);if(r.ok){const j=await r.json();if(i)LOG.push("Data loaded on the second try");return j}throw new Error("status "+r.status)}
     catch(e){LOG.push("Data download "+(i?"second":"first")+" try failed: "+e.message)}}
   return null};

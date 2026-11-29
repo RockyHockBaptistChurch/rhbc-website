@@ -536,7 +536,7 @@
  "bulletins": [
   {
    "d": "2026-11-29",
-   "t": "First Sunday of Advent",
+   "t": "First Sunday of Advent (Hope)",
    "a": "bulletins/2026/20261129 RHBC Bulletin.pdf",
    "s": {
     "title": "Are You Going to Hell? Who Can Go There, What It’s Like, and How Long You Have to Stay There",
@@ -1043,7 +1043,7 @@
   },
   {
    "d": "2025-12-21",
-   "t": "Fourth Sunday of Advent",
+   "t": "Fourth Sunday of Advent (Love)",
    "a": "bulletins/2025/20251221 RHBC Bulletin.pdf",
    "s": {
     "title": "Home by Another Way: Three Gifts that Proclaimed the Full Work of Christ — From the Cradle to the Cross",
@@ -1053,7 +1053,7 @@
   },
   {
    "d": "2025-12-14",
-   "t": "Third Sunday of Advent",
+   "t": "Third Sunday of Advent (Joy)",
    "a": "bulletins/2025/20251214 RHBC Bulletin.pdf",
    "s": {
     "title": "Koinōnia: The Biblical Blueprint For A Healthy Church",
@@ -1063,7 +1063,7 @@
   },
   {
    "d": "2025-12-07",
-   "t": "Second Sunday of Advent",
+   "t": "Second Sunday of Advent (Peace)",
    "a": "bulletins/2025/20251207 RHBC Bulletin.pdf",
    "s": {
     "title": "Christmas in Revelation",
@@ -1073,7 +1073,7 @@
   },
   {
    "d": "2025-11-30",
-   "t": "First Sunday of Advent",
+   "t": "First Sunday of Advent (Hope)",
    "a": "bulletins/2025/20251130 RHBC Bulletin.pdf",
    "s": {
     "title": "John the Baptist",
@@ -1551,7 +1551,7 @@
   },
   {
    "d": "2024-12-22",
-   "t": "Fourth Sunday of Advent",
+   "t": "Fourth Sunday of Advent (Love)",
    "a": "bulletins/2024/20241222 RHBC Bulletin.pdf",
    "s": {
     "title": "Everlasting Father",
@@ -1561,7 +1561,7 @@
   },
   {
    "d": "2024-12-15",
-   "t": "Third Sunday of Advent",
+   "t": "Third Sunday of Advent (Joy)",
    "a": "bulletins/2024/20241215 RHBC Bulletin.pdf",
    "s": {
     "title": "Mighty God",
@@ -1571,7 +1571,7 @@
   },
   {
    "d": "2024-12-08",
-   "t": "Second Sunday of Advent",
+   "t": "Second Sunday of Advent (Peace)",
    "a": "bulletins/2024/20241208 RHBC Bulletin.pdf",
    "s": {
     "title": "Wonderful Counselor",
@@ -1581,7 +1581,7 @@
   },
   {
    "d": "2024-12-01",
-   "t": "First Sunday of Advent",
+   "t": "First Sunday of Advent (Hope)",
    "a": "bulletins/2024/20241201 RHBC Bulletin.pdf",
    "s": {
     "title": "A Child Is Born",
@@ -2060,7 +2060,7 @@
   },
   {
    "d": "2023-12-24",
-   "t": "Fourth Sunday of Advent",
+   "t": "Fourth Sunday of Advent (Love)",
    "a": "bulletins/2023/20231224 RHBC Bulletin.pdf",
    "s": {
     "title": "Angels from the Realms of Glory",
@@ -2070,7 +2070,7 @@
   },
   {
    "d": "2023-12-17",
-   "t": "Third Sunday of Advent",
+   "t": "Third Sunday of Advent (Joy)",
    "a": "bulletins/2023/20231217 RHBC Bulletin.pdf",
    "s": {
     "title": "The Other Christmas Journey",
@@ -2080,7 +2080,7 @@
   },
   {
    "d": "2023-12-10",
-   "t": "Second Sunday of Advent",
+   "t": "Second Sunday of Advent (Peace)",
    "a": "bulletins/2023/20231210 RHBC Bulletin.pdf",
    "s": {
     "title": "How Do You Respond?",
@@ -2090,7 +2090,7 @@
   },
   {
    "d": "2023-12-03",
-   "t": "First Sunday of Advent",
+   "t": "First Sunday of Advent (Hope)",
    "a": "bulletins/2023/20231203 RHBC Bulletin.pdf",
    "s": {
     "title": "Son of David",
@@ -2582,7 +2582,7 @@
   },
   {
    "d": "2022-12-18",
-   "t": "Fourth Sunday of Advent",
+   "t": "Fourth Sunday of Advent (Love)",
    "a": "bulletins/2022/20221218 RHBC Bulletin.pdf",
    "s": {
     "title": "Shepherds",
@@ -2592,7 +2592,7 @@
   },
   {
    "d": "2022-12-11",
-   "t": "Third Sunday of Advent",
+   "t": "Third Sunday of Advent (Joy)",
    "a": "bulletins/2022/20221211 RHBC Bulletin.pdf",
    "s": {
     "title": "The Birth of Jesus",
@@ -2602,7 +2602,7 @@
   },
   {
    "d": "2022-12-04",
-   "t": "Second Sunday of Advent",
+   "t": "Second Sunday of Advent (Peace)",
    "a": "bulletins/2022/20221204 RHBC Bulletin.pdf",
    "s": {
     "title": "Joseph",
@@ -2612,7 +2612,7 @@
   },
   {
    "d": "2022-11-27",
-   "t": "First Sunday of Advent",
+   "t": "First Sunday of Advent (Hope)",
    "a": "bulletins/2022/20221127 RHBC Bulletin.pdf",
    "s": {
     "title": "Mary",
@@ -3735,28 +3735,28 @@
    "by": "Rev. Keith Nuckolls"
   },
   "485117793": {
-   "t": "First Sunday of Advent"
+   "t": "First Sunday of Advent (Hope)"
   },
   "487816330": {
-   "t": "Second Sunday of Advent"
+   "t": "Second Sunday of Advent (Peace)"
   },
   "490451404": {
-   "t": "Third Sunday of Advent"
+   "t": "Third Sunday of Advent (Joy)"
   },
   "493069644": {
-   "t": "Fourth Sunday of Advent"
+   "t": "Fourth Sunday of Advent (Love)"
   },
   "648302699": {
-   "t": "First Sunday of Advent"
+   "t": "First Sunday of Advent (Hope)"
   },
   "650851443": {
-   "t": "Third Sunday of Advent"
+   "t": "Third Sunday of Advent (Joy)"
   },
   "655850262": {
-   "t": "Third Sunday of Advent"
+   "t": "Third Sunday of Advent (Joy)"
   },
   "655873295": {
-   "t": "Fourth Sunday of Advent"
+   "t": "Fourth Sunday of Advent (Love)"
   }
  },
  "locations": [],
