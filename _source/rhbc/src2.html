@@ -2649,6 +2649,7 @@ function renderAgenda(){
     const ul=el("ul",{className:"ev-list"});for(const e of evs)ul.append(evRow(e,false));
     const row=el("div",{className:"ag-day"+(k===TODAY?" today":k<TODAY?" past":"")},date,ul);row.setAttribute("aria-label",longDate(k));
     if(k===TODAY)row.id="agToday";
+    row.dataset.k=k;
     box.append(row);
   }
   if(!any)box.append(el("p",{className:"ag-empty",textContent:"Nothing scheduled in "+MONTHS[m]+" with the filters you’ve chosen."}));
@@ -2732,7 +2733,10 @@ $("nextM").onclick=()=>calStep(1);
 /* Today: stay in the chosen view and bring today onto the screen */
 function showToday(){
   const sel=calMode==="month"?"#grid .cell.today":calMode==="week"?"#agView .wk-col.today":calMode==="day"?"#agView .dyview":"#agToday";
-  const n=document.querySelector(sel);if(!n)return;
+  let n=document.querySelector(sel);
+  /* Agenda: nothing today, so go to the next day that has something (or the end of the month's list) */
+  if(!n&&calMode==="agenda"){const rows=[...document.querySelectorAll("#agView .ag-day")];n=rows.find(r=>r.dataset.k>TODAY)||rows[rows.length-1]||document.querySelector("#agView")}
+  if(!n)return;
   const hd=document.querySelector("header.top"),top=(hd?hd.getBoundingClientRect().height:0)+8,r=n.getBoundingClientRect();
   if(r.top>=top&&r.top<innerHeight-Math.min(r.height,160))return;
   scrollToEl(n)}
