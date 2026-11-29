@@ -3956,6 +3956,9 @@ function lastServiceKey(){
 }
 /* earlier services: data/services.json is written by a scheduled GitHub job that reads Vimeo */
 var SERVICES=[],picked=null,svcLimit=8;
+/* Special Service filter groups: "First Sunday of Advent" … "Fourth Sunday of Advent" are one choice, "Advent";
+   the full name still shows as the service's label */
+const spGroup=t=>/\bAdvent\b/i.test(t||"")?"Advent":t;
 const vimeoSrc=(v,auto)=>"https://player.vimeo.com/video/"+encodeURIComponent(v.id)+"?"+(v.h?"h="+encodeURIComponent(v.h)+"&":"")+(auto?"autoplay=1&":"")+"title=0&byline=0&portrait=0";
 const validSvc=v=>v&&/^\d+$/.test(v.id||"")&&/^\d{4}-\d{2}-\d{2}$/.test(v.date||"");
 /* recordings are saved when the stream ends, so a morning service is saved before about 3 PM */
@@ -3974,7 +3977,7 @@ function renderServices(){
   wrap.hidden=!all.length;ul.replaceChildren();if(!all.length)return;
   fillSvcFilters(all);
   const fBy=$("svcBy").value,fDay=$("svcDay").value;
-  const list=all.filter(v=>{const b=svcSermon(v);return(!fBy||(b&&b.s&&b.s.by===fBy))&&(!fDay||(b&&b.t===fDay))});
+  const list=all.filter(v=>{const b=svcSermon(v);return(!fBy||(b&&b.s&&b.s.by===fBy))&&(!fDay||(b&&spGroup(b.t)===fDay))});
   const cnt=$("svcCount");cnt.replaceChildren();
   if(fBy||fDay){cnt.append(list.length+(list.length===1?" service":" services")+(fBy?" with "+fBy:"")+(fDay?(fBy?", ":" for ")+fDay:"")+".");
     const c=el("button",{type:"button",textContent:"Show All Services"});c.onclick=()=>{$("svcBy").value="";$("svcDay").value="";svcLimit=8;renderServices()};cnt.append(c)}
@@ -4069,7 +4072,7 @@ function fillSvcFilters(all){
   const fill=(sel,first,vals)=>{const k=sel.value;sel.replaceChildren(el("option",{value:"",textContent:first}));
     [...vals.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).forEach(([n,c])=>sel.append(el("option",{value:n,textContent:n+" ("+c+")"})));sel.value=vals.has(k)?k:""};
   const by=new Map(),day=new Map();
-  all.forEach(v=>{const b=svcSermon(v);if(!b)return;if(b.s&&b.s.by)by.set(b.s.by,(by.get(b.s.by)||0)+1);if(b.t)day.set(b.t,(day.get(b.t)||0)+1)});
+  all.forEach(v=>{const b=svcSermon(v);if(!b)return;if(b.s&&b.s.by)by.set(b.s.by,(by.get(b.s.by)||0)+1);if(b.t){const g=spGroup(b.t);day.set(g,(day.get(g)||0)+1)}});
   fill($("svcBy"),"All Speakers",by);fill($("svcDay"),"All Services",day);
   $("svcBy").closest("label").hidden=!by.size;$("svcDay").closest("label").hidden=!day.size;
 }
