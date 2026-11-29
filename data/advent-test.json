@@ -1,0 +1,3889 @@
+{
+ "events": [
+  {
+   "id": "emvwxzebb2i5n",
+   "title": "Halloween",
+   "date": "2026-10-31",
+   "cat": "fellowship",
+   "start": "",
+   "end": "",
+   "loc": "Multi-Purpose Building",
+   "desc": "",
+   "url": "",
+   "cats": [
+    "fellowship"
+   ],
+   "auds": [
+    "kids"
+   ]
+  },
+  {
+   "id": "e1a1a4b9501cyjs6",
+   "title": "Senior Adults Shopping Trip to Hamrick’s",
+   "date": "2026-11-10",
+   "cat": "fellowship",
+   "start": "08:00",
+   "end": "",
+   "loc": "",
+   "desc": "Shopping trip to Hamrick’s in Raleigh.\nWe will leave the church at 8:00 AM.\nSign-up sheets are posted throughout the church.\nQuestions? Contact a member of the Senior Adult Committee.",
+   "url": "",
+   "cats": [
+    "fellowship"
+   ],
+   "auds": [
+    "seniors"
+   ]
+  },
+  {
+   "id": "eelt5cn0dop1tw",
+   "title": "Baptist Men’s Breakfast",
+   "date": "2026-11-15",
+   "cat": "fellowship",
+   "start": "07:30",
+   "end": "",
+   "loc": "Special Function Room",
+   "desc": "Gentlemen, please join us for food, fellowship, and devotion.",
+   "url": "",
+   "cats": [
+    "fellowship"
+   ],
+   "auds": [
+    "adults"
+   ]
+  },
+  {
+   "id": "e1a1a4b9501e83ga",
+   "title": "Church Basketball Meeting",
+   "date": "2026-11-15",
+   "cats": [
+    "meetings"
+   ],
+   "cat": "meetings",
+   "start": "12:15",
+   "end": "",
+   "loc": "Sanctuary",
+   "desc": "Immediately following Morning Worship.\nFor parents and everyone playing this season.\nMedical Release and Photography & Media Permission forms will be available.",
+   "url": "",
+   "auds": [
+    "kids",
+    "students",
+    "adults"
+   ]
+  },
+  {
+   "id": "e1a1a4b9502026hl",
+   "title": "Children’s & Youth Ministry Teams Meeting",
+   "date": "2026-11-15",
+   "cats": [
+    "meetings"
+   ],
+   "cat": "meetings",
+   "start": "16:00",
+   "end": "",
+   "loc": "Youth Suite",
+   "desc": "Finalize the basketball schedule and duties.",
+   "url": "",
+   "auds": [
+    "adults"
+   ]
+  },
+  {
+   "id": "emwhc2zq06uv8",
+   "title": "Hand Bell Choir Practice",
+   "date": "2026-11-15",
+   "cats": [
+    "music"
+   ],
+   "auds": [
+    "all"
+   ],
+   "cat": "music",
+   "start": "16:30",
+   "end": "",
+   "loc": "",
+   "desc": "",
+   "url": ""
+  },
+  {
+   "id": "emwhc2zq0tiww",
+   "title": "Bible Drill",
+   "date": "2026-11-15",
+   "cats": [
+    "bible"
+   ],
+   "auds": [
+    "kids",
+    "students"
+   ],
+   "cat": "bible",
+   "start": "17:00",
+   "end": "",
+   "loc": "",
+   "desc": "",
+   "url": ""
+  },
+  {
+   "id": "emwhc2zq0w6fu",
+   "title": "Anchor Deadline",
+   "date": "2026-11-16",
+   "cats": [],
+   "auds": [
+    "all"
+   ],
+   "cat": "",
+   "start": "",
+   "end": "",
+   "loc": "",
+   "desc": "",
+   "url": ""
+  },
+  {
+   "id": "emwhc2zq0pc9z",
+   "title": "NC Baptists Annual Meeting",
+   "date": "2026-11-16",
+   "cats": [
+    "meetings"
+   ],
+   "auds": [
+    "adults"
+   ],
+   "cat": "meetings",
+   "start": "",
+   "end": "",
+   "loc": "",
+   "desc": "Greensboro, NC",
+   "url": ""
+  },
+  {
+   "id": "emwhc2zq0edtc",
+   "title": "NC Baptists Annual Meeting",
+   "date": "2026-11-17",
+   "cats": [
+    "meetings"
+   ],
+   "auds": [],
+   "cat": "meetings",
+   "start": "",
+   "end": "",
+   "loc": "",
+   "desc": "Greensboro, NC",
+   "url": ""
+  },
+  {
+   "id": "e1a1a4b950220qvz",
+   "title": "Chase Bateman Memorial Blood Drive",
+   "date": "2026-11-17",
+   "cat": "missions",
+   "start": "13:00",
+   "end": "18:00",
+   "loc": "Multi-Purpose Building",
+   "desc": "Volunteers are needed.\nCall or text Rhonda Bass at (252) 337-5766",
+   "url": "https://www.redcrossblood.org/give.html/drive-results?zipSponsor=RHBC",
+   "cats": [
+    "missions"
+   ],
+   "auds": [
+    "all"
+   ]
+  },
+  {
+   "id": "emwhc2zq0vwaq",
+   "title": "Operation Christmas Child Shoebox Packing Party",
+   "date": "2026-11-18",
+   "cats": [
+    "missions"
+   ],
+   "auds": [
+    "all"
+   ],
+   "cat": "missions",
+   "start": "19:00",
+   "end": "",
+   "loc": "Gym",
+   "desc": "",
+   "url": "",
+   "cancels": {
+    "mode": "some",
+    "ids": [
+     "vertical",
+     "garas",
+     "seeds",
+     "mf"
+    ]
+   }
+  },
+  {
+   "id": "emwhc2zq05hp2",
+   "title": "Pickleball",
+   "date": "2026-11-19",
+   "cats": [
+    "fellowship"
+   ],
+   "auds": [],
+   "cat": "fellowship",
+   "start": "09:00",
+   "end": "11:00",
+   "loc": "Gym",
+   "desc": "",
+   "url": ""
+  },
+  {
+   "id": "emwhc2zq02xxq",
+   "title": "4H Meeting",
+   "date": "2026-11-19",
+   "cats": [
+    "meetings"
+   ],
+   "auds": [],
+   "cat": "meetings",
+   "start": "15:30",
+   "end": "17:00",
+   "loc": "Multi-Purpose Building",
+   "desc": "",
+   "url": ""
+  },
+  {
+   "id": "e7pxk7bc7ghhdh",
+   "title": "Harvest Day Walk Offering",
+   "date": "2026-11-22",
+   "cat": "worship",
+   "start": "11:00",
+   "end": "",
+   "loc": "",
+   "desc": "Our annual Harvest Day Walk Offering will be during the Morning Worship Service. There are envelopes in your boxed set specifically for this offering, or a pew envelope can be used.",
+   "url": "",
+   "cats": [
+    "worship"
+   ],
+   "auds": [
+    "all"
+   ],
+   "attach": "worship"
+  },
+  {
+   "id": "emwhc2zq01or6",
+   "title": "Creative Ministries Team",
+   "date": "2026-11-22",
+   "cats": [
+    "meetings"
+   ],
+   "auds": [],
+   "cat": "meetings",
+   "start": "12:00",
+   "end": "",
+   "loc": "Special Function Room",
+   "desc": "Following Worship",
+   "url": ""
+  },
+  {
+   "id": "emwhc2zq0gneu",
+   "title": "Hand Bell Choir Practice",
+   "date": "2026-11-22",
+   "cats": [
+    "music"
+   ],
+   "auds": [],
+   "cat": "music",
+   "start": "16:30",
+   "end": "",
+   "loc": "",
+   "desc": "",
+   "url": ""
+  },
+  {
+   "id": "emwhc2zq09gsm",
+   "title": "Bible Drill",
+   "date": "2026-11-22",
+   "cats": [
+    "bible"
+   ],
+   "auds": [],
+   "cat": "bible",
+   "start": "17:00",
+   "end": "",
+   "loc": "",
+   "desc": "",
+   "url": ""
+  },
+  {
+   "id": "emwhc2zq0eiml",
+   "title": "Pickleball",
+   "date": "2026-11-23",
+   "cats": [
+    "fellowship"
+   ],
+   "auds": [],
+   "cat": "fellowship",
+   "start": "09:00",
+   "end": "11:00",
+   "loc": "Gym",
+   "desc": "",
+   "url": ""
+  },
+  {
+   "id": "emw41ok9naog5",
+   "title": "Thanks & Praise Service",
+   "date": "2026-11-25",
+   "cats": [
+    "worship",
+    "fellowship"
+   ],
+   "auds": [
+    "all"
+   ],
+   "cat": "worship",
+   "start": "18:30",
+   "end": "",
+   "loc": "Gym",
+   "desc": "Meal and Service\nEveryone meets in Gym",
+   "url": "",
+   "cancels": {
+    "mode": "some",
+    "ids": [
+     "vertical",
+     "garas",
+     "seeds",
+     "mf"
+    ]
+   }
+  },
+  {
+   "id": "eu40a7wh0acu0x",
+   "title": "Hanging of the Greens Service",
+   "date": "2026-11-29",
+   "cat": "worship",
+   "start": "18:00",
+   "end": "",
+   "loc": "Sanctuary",
+   "desc": "The church will be decorated, the window candles will be shining brightly, and cookies & punch will be served in the Vestibule.",
+   "url": "",
+   "cats": [
+    "worship"
+   ],
+   "auds": [
+    "all"
+   ],
+   "cancels": {
+    "mode": "some",
+    "ids": [
+     "deepdive",
+     "wmvxceknqwzwr",
+     "wmvxceknqecrq"
+    ]
+   }
+  },
+  {
+   "title": "Camp Cale Senior Adult Christmas Luncheon",
+   "date": "2026-12-01",
+   "cat": "fellowship",
+   "start": "11:30",
+   "end": "13:00",
+   "loc": "",
+   "desc": "Held at Camp Cale. Tickets are $8 each.\nMenu: turkey, green beans, mashed potatoes, rolls and dessert.\nReserve by calling (252) 264-2513 or online at campcale.com.",
+   "url": "https://campcale.com",
+   "id": "e1a1a4b95024si2i",
+   "cats": [
+    "fellowship"
+   ],
+   "auds": [
+    "seniors"
+   ]
+  },
+  {
+   "id": "emwhc2zq0wl9e",
+   "title": "Lottie Moon Post Office",
+   "date": "2026-12-06",
+   "cats": [
+    "missions"
+   ],
+   "auds": [
+    "kids",
+    "all"
+   ],
+   "cat": "missions",
+   "start": "",
+   "end": "",
+   "loc": "",
+   "desc": "Lottie Moon Post Office – December 6 – 20 Let the GA’s deliver your Christmas cards to the Church Family for 40 cents per card. Please put the family or individual’s Sunday School Class name on the card if you know it. Mailbox is in the Connecting Corridor.",
+   "url": ""
+  },
+  {
+   "id": "emwhc2zq01p0i",
+   "title": "Children's Ministry Christmas Lights Outing & Holy Night Express",
+   "date": "2026-12-21",
+   "cats": [
+    "worship"
+   ],
+   "auds": [
+    "kids"
+   ],
+   "cat": "worship",
+   "start": "16:30",
+   "end": "21:30",
+   "loc": "",
+   "desc": "Children's Ministry Christmas Lights Outing & Holy Night Express - Monday, December 21, 2026 Come experience the story of Jesus' birth and enjoy the beauty of Christmas lights as we celebrate the true meaning of Christmas together! • Destination: Elizabethan Gardens Christmas Lights & Holy Night Express, Manteo, NC • Departure: 4:30 PM from Rocky Hock Baptist Church • Return: Approximately 9:30 PM • Meal: Provided • Transportation: Charter bus • Chaperones: Children younger than the K–5 group must be accompanied by an adult. • Parents are welcome to attend! Interested in joining us? Please contact Cache' Hapner if you haven't already been contacted. We are gathering an accurate headcount to ensure sufficient seating on the charter bus.",
+   "url": ""
+  },
+  {
+   "id": "emw1isx64276g",
+   "title": "Basketball: RHBC vs St Paul's/Open Door",
+   "date": "2027-01-02",
+   "cats": [
+    "fellowship"
+   ],
+   "cat": "fellowship",
+   "start": "16:30",
+   "end": "21:30",
+   "loc": "Multi-Purpose Building",
+   "desc": "Location: Rocky Hock Baptist Church\nGrade Groups & Game Times\nCo-Ed K-2: 4:30PM\nCo-Ed 3-5: 5:00PM\n6-8 Boys: 6:00PM\n6-12 Girls: 7:00PM\n9-12 Boys: 8:00PM",
+   "url": "",
+   "auds": [
+    "kids",
+    "students"
+   ]
+  },
+  {
+   "id": "emw1oa5jhr6ki",
+   "title": "Basketball: Ballard's Bridge vs RHBC",
+   "date": "2027-01-09",
+   "cats": [
+    "fellowship"
+   ],
+   "cat": "fellowship",
+   "start": "16:30",
+   "end": "21:30",
+   "loc": "",
+   "desc": "Location: Ballard's Bridge\nGrade Groups & Game Times\nCo-Ed K-2: 4:30PM\nCo-Ed 3-5: 5:00PM\n6-8 Boys: 6:00PM\n6-12 Girls: 7:00PM\n9-12 Boys: 8:00PM",
+   "url": "",
+   "auds": [
+    "kids",
+    "students"
+   ]
+  },
+  {
+   "id": "emw1og7esqn51",
+   "title": "Basketball: RHBC vs Edenton Baptist",
+   "date": "2027-01-16",
+   "cats": [
+    "fellowship"
+   ],
+   "cat": "fellowship",
+   "start": "16:30",
+   "end": "21:30",
+   "loc": "Multi-Purpose Building",
+   "desc": "Location: Rocky Hock Baptist Church\nGrade Groups & Game Times\nCo-Ed K-2: 4:30PM\nCo-Ed 3-5: 5:00PM\n6-8 Boys: 6:00PM\n6-12 Girls: 7:00PM\n9-12 Boys: 8:00PM",
+   "url": "",
+   "auds": [
+    "kids",
+    "students"
+   ]
+  },
+  {
+   "id": "emw1oj79gi7cg",
+   "title": "Basketball: RHBC vs St Paul's/Open Door",
+   "date": "2027-01-23",
+   "cats": [
+    "fellowship"
+   ],
+   "cat": "fellowship",
+   "start": "16:30",
+   "end": "21:30",
+   "loc": "Multi-Purpose Building",
+   "desc": "Location: Rocky Hock Baptist Church\nGrade Groups & Game Times\nCo-Ed K-2: 4:30PM\nCo-Ed 3-5: 5:00PM\n6-8 Boys: 6:00PM\n6-12 Girls: 7:00PM\n9-12 Boys: 8:00PM",
+   "url": "",
+   "auds": [
+    "kids",
+    "students"
+   ]
+  },
+  {
+   "id": "emw1om5xhqqzy",
+   "title": "Basketball: RHBC vs Ballard's Bridge",
+   "date": "2027-02-06",
+   "cats": [
+    "fellowship"
+   ],
+   "cat": "fellowship",
+   "start": "16:30",
+   "end": "21:30",
+   "loc": "Multi-Purpose Building",
+   "desc": "Location: Rocky Hock Baptist Church\nGrade Groups & Game Times\nCo-Ed K-2: 4:30PM\nCo-Ed 3-5: 5:00PM\n6-8 Boys: 6:00PM\n6-12 Girls: 7:00PM\n9-12 Boys: 8:00PM",
+   "url": "",
+   "auds": [
+    "kids",
+    "students"
+   ]
+  },
+  {
+   "id": "emw1ongpfyb1p",
+   "title": "Basketball: RHBC vs Edenton Baptist",
+   "date": "2027-02-13",
+   "cats": [
+    "fellowship"
+   ],
+   "cat": "fellowship",
+   "start": "16:30",
+   "end": "21:30",
+   "loc": "Multi-Purpose Building",
+   "desc": "Location: Rocky Hock Baptist Church\nGrade Groups & Game Times\nCo-Ed K-2: 4:30PM\nCo-Ed 3-5: 5:00PM\n6-8 Boys: 6:00PM\n6-12 Girls: 7:00PM\n9-12 Boys: 8:00PM",
+   "url": "",
+   "auds": [
+    "kids",
+    "students"
+   ]
+  }
+ ],
+ "bulletins": [
+  {
+   "d": "2026-11-29",
+   "t": "First Sunday of Advent",
+   "a": "bulletins/2026/20261129 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Are You Going to Hell? Who Can Go There, What It’s Like, and How Long You Have to Stay There",
+    "scr": "Luke 16:19–31",
+    "by": "Pastor Trey Rogers",
+    "series": ""
+   }
+  },
+  {
+   "d": "2026-11-22",
+   "t": "",
+   "a": "bulletins/2026/20261122 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Like a Gourd Neighbor: What a Withered Vine Can Teach Us about Having Compassion towards Others!",
+    "scr": "Jonah 4:6–11",
+    "by": "Pastor Trey Rogers",
+    "series": "Jonah"
+   }
+  },
+  {
+   "d": "2026-11-15",
+   "t": "",
+   "a": "bulletins/2026/20261115 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Doest Thy Well to Be Angry: How Anger Pulls Us Away from God and the People and the People He Calls Us to Reach",
+    "scr": "Jonah 4:1-5",
+    "by": "Pastor Trey Rogers",
+    "series": "Jonah: A Man Who Went Down, Down, Down, but Found His Way Up & Out by the Grace of God"
+   }
+  },
+  {
+   "d": "2026-11-08",
+   "t": "",
+   "a": "bulletins/2026/20261108 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Great Revival of Nineveh: How God Turned an Entire City Upside Down & Showed Them Mercy in the Ashes – Part 2",
+    "scr": "Jonah 3:5–10",
+    "by": "Pastor Trey Rogers",
+    "series": "Jonah: A Man Who Went Down, Down, Down, but Found His Way Up & Out by the Grace of God"
+   }
+  },
+  {
+   "d": "2026-11-01",
+   "t": "",
+   "a": "bulletins/2026/20261101 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Great Revival of Nineveh: How God Turned an Entire City Upside Down & Showed Them Mercy in the Ashes",
+    "scr": "Jonah 3:3–10",
+    "by": "Pastor Trey Rogers",
+    "series": "Jonah: A Man Who Went Down, Down, Down, but Found His Way Up & Out by the Grace of God"
+   }
+  },
+  {
+   "d": "2026-10-25",
+   "t": "",
+   "a": "bulletins/2026/20261025 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Taking It to the Streets: Where Willing Feet and Faithful Preaching Meet Believing Hearts",
+    "scr": "Jonah 3:2–5",
+    "by": "Pastor Trey Rogers",
+    "series": "Jonah: A Man Who Went Down, Down, Down, but Found His Way Up & Out by the Grace of God"
+   }
+  },
+  {
+   "d": "2026-10-18",
+   "t": "",
+   "a": "bulletins/2026/20261018 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The God of Second Chances: From the Mess of Yesterday to the Mission of Tomorrow",
+    "scr": "Jonah 2:9",
+    "by": "Pastor Trey Rogers",
+    "series": "Jonah: A Man Who Went Down, Down, Down, but Found His Way Up & Out by the Grace of God"
+   }
+  },
+  {
+   "d": "2026-10-11",
+   "t": "Senior Adults Sunday",
+   "a": "bulletins/2026/20261011 RHBC Bulletin.pdf",
+   "s": {
+    "title": "A Lifetime in His Hands: There Is No ‘Gray Area’ When It Comes to God’s Presence & Provision in Our Lives",
+    "scr": "Isaiah 46:4",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2026-10-04",
+   "t": "Revival",
+   "a": "bulletins/2026/20261004 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Recognizing THE Church Builder",
+    "scr": "Matthew 16:13–20",
+    "by": "Rev. Keith Nuckolls"
+   }
+  },
+  {
+   "d": "2026-09-27",
+   "t": "",
+   "a": "bulletins/2026/20260927 RHBC Bulletin.pdf",
+   "s": {
+    "title": "[a]Shored Deliverance: How Revival in the Deep Prepared Jonah for Deliverance on the Shore! – Part 7",
+    "scr": "Jonah 2:3–10",
+    "by": "Pastor Trey Rogers",
+    "series": "Jonah: A Man Who Went Down, Down, Down, but Found His Way Up & Out by the Grace of God"
+   }
+  },
+  {
+   "d": "2026-09-20",
+   "t": "Friends & Family Day",
+   "a": "bulletins/2026/20260920 RHBC Bulletin.pdf",
+   "s": {
+    "title": "A Voice from Beneath the Waves: How to Pray ‘Deep’ Prayers from Low Places – Part 6",
+    "scr": "Jonah 2:1–2",
+    "by": "Pastor Trey Rogers",
+    "series": "Jonah: A Man Who Went Down, Down, Down, but Found His Way Up & Out by the Grace of God"
+   }
+  },
+  {
+   "d": "2026-09-13",
+   "t": "",
+   "a": "bulletins/2026/20260913 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The [Un]Whalecome Intervention: How God Uses Strange Circumstances to Accomplish a Saving End – Part 5",
+    "scr": "Jonah 1:17",
+    "by": "Pastor Trey Rogers",
+    "series": "Jonah: A Man Who Went Down, Down, Down, but Found His Way Up & Out by the Grace of God"
+   }
+  },
+  {
+   "d": "2026-09-06",
+   "t": "",
+   "a": "bulletins/2026/20260906 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Better Jonah: How the Substitutionary Atonement of Christ Calms the Storm between God and Sinners",
+    "scr": "Jonah 1:11–16",
+    "by": "Pastor Trey Rogers",
+    "series": "Jonah: A Man Who Went Down, Down, Down, but Found His Way Up & Out by the Grace of God"
+   }
+  },
+  {
+   "d": "2026-08-30",
+   "t": "",
+   "a": "bulletins/2026/20260830 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Guilty Passenger: What to Do When Your Walk No Longer Matches Your Witness",
+    "scr": "Jonah 1:6–10",
+    "by": "Pastor Trey Rogers",
+    "series": "Jonah: A Man Who Went Down, Down, Down, but Found His Way Up & Out by the Grace of God"
+   }
+  },
+  {
+   "d": "2026-08-23",
+   "t": "Back to School Sunday",
+   "a": "bulletins/2026/20260823 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Master of the Sea: When God Turns Rough Waters into a Wake-Up Call",
+    "scr": "Jonah 1:4–5",
+    "by": "Pastor Trey Rogers",
+    "series": "Jonah: A Man Who Went Down, Down, Down, but Found His Way Up & Out by the Grace of God"
+   }
+  },
+  {
+   "d": "2026-08-16",
+   "t": "",
+   "a": "bulletins/2026/20260816 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Lure of Joppa: The First Step Down Is Easier than You Think – Part 1",
+    "scr": "Jonah 1:1–3",
+    "by": "Pastor Trey Rogers",
+    "series": "Jonah: A Man Who Went Down, Down, Down, but Found His Way Up & Out by the Grace of God"
+   }
+  },
+  {
+   "d": "2026-08-09",
+   "t": "",
+   "a": "bulletins/2026/20260809 RHBC Bulletin.pdf",
+   "s": {
+    "by": "Rev. David Melber"
+   }
+  },
+  {
+   "d": "2026-08-02",
+   "t": "",
+   "a": "bulletins/2026/20260802 RHBC Bulletin.pdf",
+   "s": {
+    "title": "A Better Booth: The Joy of Forgiveness & How It Leads Us Home",
+    "scr": "Nehemiah 8:9–18",
+    "by": "Pastor Trey Rogers",
+    "series": "Nehemiah: Staying on Your Wall Until the Work Is Done"
+   }
+  },
+  {
+   "d": "2026-07-26",
+   "t": "",
+   "a": "bulletins/2026/20260726 RHBC Bulletin.pdf",
+   "s": {
+    "title": "People of the Book: Why God’s People Can Never Outgrow God’s Word",
+    "scr": "Nehemiah 8:1–8",
+    "by": "Pastor Trey Rogers",
+    "series": "Nehemiah: Staying on Your Wall Until the Work Is Done"
+   }
+  },
+  {
+   "d": "2026-07-19",
+   "t": "",
+   "a": "bulletins/2026/20260719 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Just Say No: The Courage to Say ‘No’ When It Looks Like You Should Say ‘Yes’",
+    "scr": "Nehemiah 6:10–15",
+    "by": "Pastor Trey Rogers",
+    "series": "Nehemiah: Staying on Your Wall Until the Work Is Done"
+   }
+  },
+  {
+   "d": "2026-07-12",
+   "t": "",
+   "a": "bulletins/2026/20260712 RHBC Bulletin.pdf",
+   "s": {
+    "title": "I Still Cannot Come Down! How to Rise Above the Fear Tactics of the Enemy",
+    "scr": "Nehemiah 6:5–9",
+    "by": "Pastor Trey Rogers",
+    "series": "Nehemiah: Staying on Your Wall Until the Work Is Done"
+   }
+  },
+  {
+   "d": "2026-07-05",
+   "t": "",
+   "a": "bulletins/2026/20260705 RHBC Bulletin.pdf",
+   "s": {
+    "title": "I Cannot Come Down! How to Finish What God Called You to Build",
+    "scr": "Nehemiah 6:1–19",
+    "by": "Pastor Trey Rogers",
+    "series": "Nehemiah: Staying on Your Wall Until the Work Is Done"
+   }
+  },
+  {
+   "d": "2026-06-28",
+   "t": "I Love America",
+   "a": "bulletins/2026/20260628 RHBC Bulletin.pdf",
+   "s": {}
+  },
+  {
+   "d": "2026-06-21",
+   "t": "Father’s Day",
+   "a": "bulletins/2026/20260621 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Middle Man: An Old Testament Picture of the Redeemer Who Restores – Part 8",
+    "scr": "Nehemiah 5:1–19",
+    "by": "Pastor Trey Rogers",
+    "series": "Nehemiah: Staying on Your Wall Until the Work Is Done"
+   }
+  },
+  {
+   "d": "2026-06-14",
+   "t": "",
+   "a": "bulletins/2026/20260614 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Nehemiah: Staying on Your Wall Until the Work Is Done – Part 7",
+    "scr": "Nehemiah 4:14–23",
+    "by": "Pastor Trey Rogers",
+    "series": "Nehemiah: Staying on Your Wall Until the Work Is Done"
+   }
+  },
+  {
+   "d": "2026-06-07",
+   "t": "",
+   "a": "bulletins/2026/20260607 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Up: How to Put Up with Discouragement While Working on the Wall – Part 6",
+    "scr": "Nehemiah 4:7–15",
+    "by": "Pastor Trey Rogers",
+    "series": "Nehemiah: Staying on Your Wall Until the Work Is Done"
+   }
+  },
+  {
+   "d": "2026-05-31",
+   "t": "Graduate Sunday",
+   "a": "bulletins/2026/20260531 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Nehemiah: Staying on Your Wall Until the Work Is Done – Part 5",
+    "scr": "Nehemiah 4:1–6",
+    "by": "Pastor Trey Rogers",
+    "series": "Nehemiah: Staying on Your Wall Until the Work Is Done"
+   }
+  },
+  {
+   "d": "2026-05-24",
+   "t": "",
+   "a": "bulletins/2026/20260524 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Nehemiah: Staying on Your Wall Until the Work Is Done – Part 4",
+    "scr": "Nehemiah 3:1–32",
+    "by": "Pastor Trey Rogers",
+    "series": "Nehemiah: Staying on Your Wall Until the Work Is Done"
+   }
+  },
+  {
+   "d": "2026-05-10",
+   "t": "Mother’s Day",
+   "a": "bulletins/2026/20260510 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The King’s Letter: What to Do When God Turns Your Burden into a Mission – Part 2",
+    "scr": "Nehemiah 2:1–11",
+    "by": "Pastor Trey Rogers",
+    "series": "Nehemiah: Staying on Your Wall Until the Work Is Done"
+   }
+  },
+  {
+   "d": "2026-05-03",
+   "t": "",
+   "a": "bulletins/2026/20260503 RHBC Bulletin.pdf",
+   "s": {
+    "title": "God’s Not Called You to Just Sit Around! – Part 1",
+    "scr": "Nehemiah 1:1–11",
+    "by": "Pastor Trey Rogers",
+    "series": "Nehemiah: Staying on Your Wall Until the Work Is Done"
+   }
+  },
+  {
+   "d": "2026-04-26",
+   "t": "",
+   "a": "bulletins/2026/20260426 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Laodicea: The Lukewarm Church – Part VII",
+    "scr": "Revelation 3:14–22",
+    "by": "Pastor Trey Rogers",
+    "series": "You’ve Got Mail: Divine Echoes from Revelation to Rocky Hock"
+   }
+  },
+  {
+   "d": "2026-04-19",
+   "t": "Revival",
+   "a": "bulletins/2026/20260419 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Claiming The Promises Of God",
+    "scr": "2 Chronicles 7:14",
+    "by": "Rev. Johnny Foster"
+   }
+  },
+  {
+   "d": "2026-04-12",
+   "t": "",
+   "a": "bulletins/2026/20260412 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Philadelphia: The Open Door Church – Part VI",
+    "scr": "Revelation 3:7–13",
+    "by": "Pastor Trey Rogers",
+    "series": "You’ve Got Mail: Divine Echoes from Revelation to Rocky Hock"
+   }
+  },
+  {
+   "d": "2026-04-05",
+   "t": "Easter",
+   "a": "bulletins/2026/20260405 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Folded Napkin: What a Piece of Cloth Revealed about Our Coming King",
+    "scr": "John 20:1–10",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2026-03-29",
+   "t": "",
+   "a": "bulletins/2026/20260329 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Sardis: The Dead Church – Part V",
+    "scr": "Revelation 3:1–6",
+    "by": "Pastor Trey Rogers",
+    "series": "You’ve Got Mail: Divine Echoes from Revelation to Rocky Hock"
+   }
+  },
+  {
+   "d": "2026-03-22",
+   "t": "",
+   "a": "bulletins/2026/20260322 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Thyatira: The Jezebel Church – Part IV",
+    "scr": "Revelation 2:18–29",
+    "by": "Pastor Trey Rogers",
+    "series": "You’ve Got Mail: Divine Echoes from Revelation to Rocky Hock"
+   }
+  },
+  {
+   "d": "2026-03-15",
+   "t": "",
+   "a": "bulletins/2026/20260315 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Pergamos: The Compromising Church – Part III",
+    "scr": "Revelation 2:12–17",
+    "by": "Pastor Trey Rogers",
+    "series": "You’ve Got Mail: Divine Echoes from Revelation to Rocky Hock"
+   }
+  },
+  {
+   "d": "2026-03-08",
+   "t": "",
+   "a": "bulletins/2026/20260308 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Smyrna: The Suffering Church – Part II",
+    "scr": "Revelation 2:8–11",
+    "by": "Pastor Trey Rogers",
+    "series": "You’ve Got Mail: Divine Echoes from Revelation to Rocky Hock"
+   }
+  },
+  {
+   "d": "2026-03-01",
+   "t": "",
+   "a": "bulletins/2026/20260301 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Ephesus: The Loveless Church – Part I",
+    "scr": "Revelation 2:1–7",
+    "by": "Pastor Trey Rogers",
+    "series": "You’ve Got Mail: Divine Echoes from Revelation to Rocky Hock"
+   }
+  },
+  {
+   "d": "2026-02-22",
+   "t": "",
+   "a": "bulletins/2026/20260222 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Light for the Darkness",
+    "scr": "Matthew 4:12–25",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2026-02-15",
+   "t": "",
+   "a": "bulletins/2026/20260215 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Eternal Gospel",
+    "scr": "Colossians 2:13–23",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2026-02-08",
+   "t": "",
+   "a": "bulletins/2026/20260208 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Koinōnia: The Biblical Blueprint For A Healthy Church – Part 2",
+    "scr": "Acts 2:42–47",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2026-02-01",
+   "t": "",
+   "a": "bulletins/2026/20260201 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Finally",
+    "scr": "Ephesians 6:10–20",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2026-01-25",
+   "t": "",
+   "a": "bulletins/2026/20260125 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Finally",
+    "scr": "Ephesians 6:10–20",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2026-01-18",
+   "t": "",
+   "a": "bulletins/2026/20260118 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Two Schools of Thought",
+    "scr": "Ephesians 4:17–24",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2026-01-11",
+   "t": "",
+   "a": "bulletins/2026/20260111 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Calling Which Has Called You",
+    "scr": "Ephesians 4:1–6",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2026-01-04",
+   "t": "Deacon Ordination",
+   "a": "bulletins/2026/20260104 RHBC Bulletin.pdf",
+   "s": {
+    "title": "THE DEACONS: Called by God, Affirmed by the Church, and Commissioned to Serve our Congregation",
+    "scr": "Acts 6:1–7 & 1 Timothy 3:8–13",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2025-12-28",
+   "t": "",
+   "a": "bulletins/2025/20251228 RHBC Bulletin.pdf",
+   "s": {
+    "title": "A Stewardship of Grace",
+    "scr": "Ephesians 3:1–13",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2025-12-21",
+   "t": "Fourth Sunday of Advent",
+   "a": "bulletins/2025/20251221 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Home by Another Way: Three Gifts that Proclaimed the Full Work of Christ — From the Cradle to the Cross",
+    "scr": "Matthew 2:1–12",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2025-12-14",
+   "t": "Third Sunday of Advent",
+   "a": "bulletins/2025/20251214 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Koinōnia: The Biblical Blueprint For A Healthy Church",
+    "scr": "Acts 2:42–47",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2025-12-07",
+   "t": "Second Sunday of Advent",
+   "a": "bulletins/2025/20251207 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Christmas in Revelation",
+    "scr": "Revelation 12:1–17",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2025-11-30",
+   "t": "First Sunday of Advent",
+   "a": "bulletins/2025/20251130 RHBC Bulletin.pdf",
+   "s": {
+    "title": "John the Baptist",
+    "scr": "Luke 3:1–18",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2025-11-23",
+   "t": "",
+   "a": "bulletins/2025/20251123 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Forbearance of God",
+    "scr": "Romans 2:1–4",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2025-11-16",
+   "t": "",
+   "a": "bulletins/2025/20251116 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Resurrection and Responses",
+    "scr": "John 11:38–57",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-11-09",
+   "t": "Revival",
+   "a": "bulletins/2025/20251109 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Remembering the Faith of the Past",
+    "scr": "2 Timothy 1:1–7",
+    "by": "Rev. Charles Rikard"
+   }
+  },
+  {
+   "d": "2025-11-02",
+   "t": "",
+   "a": "bulletins/2025/20251102 RHBC Bulletin.pdf",
+   "s": {
+    "title": "I Am the Resurrection and the Life",
+    "scr": "John 11:17–44",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-10-26",
+   "t": "",
+   "a": "bulletins/2025/20251026 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Walking in the Light of the Day",
+    "scr": "John 11:6–16",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-10-19",
+   "t": "",
+   "a": "bulletins/2025/20251019 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Come Before Winter: The Final Words of an Apostle to a Faithful Friend in a Freezing World",
+    "scr": "2 Timothy 4:6–21a",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2025-10-12",
+   "t": "Homecoming",
+   "a": "bulletins/2025/20251012 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Coming Home to What?",
+    "by": "Dr. Ron Cava"
+   }
+  },
+  {
+   "d": "2025-10-05",
+   "t": "",
+   "a": "bulletins/2025/20251005 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Jesus Loves Me, This I Know!",
+    "scr": "John 11:1–6",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-09-28",
+   "t": "",
+   "a": "bulletins/2025/20250928 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Jars of Clay",
+    "scr": "2 Corinthians 3:18–4:7",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-09-21",
+   "t": "",
+   "a": "bulletins/2025/20250921 RHBC Bulletin.pdf",
+   "s": {
+    "title": "I and the Father Are One",
+    "scr": "John 10:30–39",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-09-14",
+   "t": "",
+   "a": "bulletins/2025/20250914 RHBC Bulletin.pdf",
+   "s": {
+    "title": "His Sheep Are in His Hands",
+    "scr": "John 10:19–30",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-09-07",
+   "t": "",
+   "a": "bulletins/2025/20250907 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Holy Hem Discovering the Fullness of His Grace in the Fringes of His Garment",
+    "scr": "Mark 5:25–34",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2025-08-31",
+   "t": "",
+   "a": "bulletins/2025/20250831 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Jesus Is the Good Shepherd",
+    "scr": "John 10:1–18",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-08-24",
+   "t": "Back to School Sunday",
+   "a": "bulletins/2025/20250824 RHBC Bulletin.pdf",
+   "s": {
+    "title": "I Am the Door",
+    "scr": "John 10:1–10",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-08-17",
+   "t": "",
+   "a": "bulletins/2025/20250817 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Coming to Him with Blind Eyes",
+    "scr": "John 9:35–41",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-08-10",
+   "t": "",
+   "a": "bulletins/2025/20250810 RHBC Bulletin.pdf",
+   "s": {
+    "by": "Rev. David Melber",
+    "title": "With Residents of Cameron Boys Camp"
+   }
+  },
+  {
+   "d": "2025-08-03",
+   "t": "Youth Sunday",
+   "a": "bulletins/2025/20250803 RHBC Bulletin.pdf",
+   "s": {
+    "title": "I Am Mephibosheth: A Story of Grace & Glory – From Lo-Debar, to the Lord’s Table",
+    "scr": "2 Samuel 9:1–13",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2025-07-27",
+   "t": "",
+   "a": "bulletins/2025/20250727 RHBC Bulletin.pdf",
+   "s": {
+    "title": "I Was Blind, But Now I See!",
+    "scr": "John 9:7–34",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-07-20",
+   "t": "",
+   "a": "bulletins/2025/20250720 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Light Shines on Blind Eyes",
+    "scr": "John 9:1–7",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-07-13",
+   "t": "",
+   "a": "bulletins/2025/20250713 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Abraham Rejoiced to See My Day",
+    "scr": "John 8:47–59",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-07-06",
+   "t": "",
+   "a": "bulletins/2025/20250706 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Father’s Words",
+    "scr": "John 8:35–47",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-06-29",
+   "t": "",
+   "a": "bulletins/2025/20250629 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Truth Will Set You Free",
+    "scr": "John 8:30–36",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-06-22",
+   "t": "",
+   "a": "bulletins/2025/20250622 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Lifting Up the Light",
+    "scr": "John 8:12–29",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-06-15",
+   "t": "Father’s Day",
+   "a": "bulletins/2025/20250615 RHBC Bulletin.pdf",
+   "s": {
+    "title": "A Smoky Summons: Divine Echoes of Hope for Those Who Lost It All in the Ashes of Ziklag!",
+    "scr": "1 Samuel 30:1–20",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2025-06-08",
+   "t": "",
+   "a": "bulletins/2025/20250608 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Light of the World",
+    "scr": "John 8:12",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-06-01",
+   "t": "",
+   "a": "bulletins/2025/20250601 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Writing in the Sand",
+    "scr": "John 8:1–11",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-05-25",
+   "t": "Memorial Day Tribute",
+   "a": "bulletins/2025/20250525 RHBC Bulletin.pdf",
+   "s": {
+    "title": "No One Speaks Like Jesus",
+    "scr": "John 7:40–53",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-05-18",
+   "t": "Graduate Sunday",
+   "a": "bulletins/2025/20250518 RHBC Bulletin.pdf",
+   "s": {
+    "title": "O Brothers, Where Art Thou?",
+    "scr": "Luke 15:11–32",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2025-05-11",
+   "t": "Mother’s Day",
+   "a": "bulletins/2025/20250511 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Faith for Mothers",
+    "scr": "John 7:10–39",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-05-04",
+   "t": "",
+   "a": "bulletins/2025/20250504 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Graveyard Shift: The Hope-Filled Rescue of a Haunted Man Who Lived Among the Dead — Until Jesus Showed Up",
+    "scr": "Mark 5:1–20",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2025-04-27",
+   "t": "",
+   "a": "bulletins/2025/20250427 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Unbelieving Brothers",
+    "scr": "John 7:1–9",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-04-20",
+   "t": "Easter",
+   "a": "bulletins/2025/20250420 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Do Not Fear, He Is Risen!",
+    "scr": "Matthew 28:1–12",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-04-13",
+   "t": "",
+   "a": "bulletins/2025/20250413 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Can These Bones Live?",
+    "scr": "Ezekiel 37:1–14",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-04-06",
+   "t": "Revival",
+   "a": "bulletins/2025/20250406 RHBC Bulletin.pdf",
+   "s": {
+    "title": "God’s Presence and Human Desperation",
+    "scr": "Mark 2:1–5",
+    "by": "Rev. Jordan Drake"
+   }
+  },
+  {
+   "d": "2025-03-30",
+   "t": "",
+   "a": "bulletins/2025/20250330 RHBC Bulletin.pdf",
+   "s": {
+    "title": "You Have the Words of Eternal Life",
+    "scr": "John 6:51–71",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-03-23",
+   "t": "",
+   "a": "bulletins/2025/20250323 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Eaters of Jesus",
+    "scr": "John 6:41–58",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-03-16",
+   "t": "",
+   "a": "bulletins/2025/20250316 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Come to Jesus and Never Thirst Again",
+    "scr": "John 6:30–40",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-03-09",
+   "t": "",
+   "a": "bulletins/2025/20250309 RHBC Bulletin.pdf",
+   "s": {
+    "title": "True Bread",
+    "scr": "John 26:22–29",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-03-02",
+   "t": "",
+   "a": "bulletins/2025/20250302 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Walking on Water",
+    "scr": "John 6:14–24",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-02-16",
+   "t": "",
+   "a": "bulletins/2025/20250216 RHBC Bulletin.pdf",
+   "s": {
+    "title": "5 Things the Lord Does for Us: The Faithful Works of a God Who Sees, Saves, and Sustains",
+    "scr": "Psalm 34:15–22",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2025-02-09",
+   "t": "",
+   "a": "bulletins/2025/20250209 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Proof of Christ",
+    "scr": "John 5:31–47",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-02-02",
+   "t": "",
+   "a": "bulletins/2025/20250202 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Son of God, The Son of Man",
+    "scr": "John 5:21–30",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-01-26",
+   "t": "",
+   "a": "bulletins/2025/20250126 RHBC Bulletin.pdf",
+   "s": {
+    "title": "In Him Was Life",
+    "scr": "John 5:21–26",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-01-19",
+   "t": "",
+   "a": "bulletins/2025/20250119 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Following the Father",
+    "scr": "John 5:17–29",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-01-12",
+   "t": "",
+   "a": "bulletins/2025/20250112 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Arise! Pick Up Your Mat and Walk!",
+    "scr": "John 5:1–17",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2025-01-05",
+   "t": "",
+   "a": "bulletins/2025/20250105 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Believe the Words of Jesus",
+    "scr": "John 4:43–54",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-12-29",
+   "t": "",
+   "a": "bulletins/2024/20241229 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Prince of Peace",
+    "scr": "Isaiah 9:6",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-12-22",
+   "t": "Fourth Sunday of Advent",
+   "a": "bulletins/2024/20241222 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Everlasting Father",
+    "scr": "Isaiah 9:6",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-12-15",
+   "t": "Third Sunday of Advent",
+   "a": "bulletins/2024/20241215 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Mighty God",
+    "scr": "Isaiah 9:6",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-12-08",
+   "t": "Second Sunday of Advent",
+   "a": "bulletins/2024/20241208 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Wonderful Counselor",
+    "scr": "Isaiah 9:6",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-12-01",
+   "t": "First Sunday of Advent",
+   "a": "bulletins/2024/20241201 RHBC Bulletin.pdf",
+   "s": {
+    "title": "A Child Is Born",
+    "scr": "Isaiah 9:1–7",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-11-24",
+   "t": "",
+   "a": "bulletins/2024/20241124 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Fields Are White",
+    "scr": "John 4:27–42",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-11-17",
+   "t": "",
+   "a": "bulletins/2024/20241117 RHBC Bulletin.pdf",
+   "s": {
+    "title": "True Worshippers",
+    "scr": "John 4:19–26",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-11-10",
+   "t": "",
+   "a": "bulletins/2024/20241110 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Don’t Drink from the Wrong Well!",
+    "scr": "John 4:16–19",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-11-03",
+   "t": "",
+   "a": "bulletins/2024/20241103 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Living Water",
+    "scr": "John 4:1–15",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-10-27",
+   "t": "",
+   "a": "bulletins/2024/20241027 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Humble Yourself Before Him",
+    "scr": "John 3:22–36",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-10-20",
+   "t": "",
+   "a": "bulletins/2024/20241020 RHBC Bulletin.pdf",
+   "s": {
+    "title": "For the World So Loved Darkness",
+    "scr": "John 3:16–21",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-10-13",
+   "t": "",
+   "a": "bulletins/2024/20241013 RHBC Bulletin.pdf",
+   "s": {
+    "title": "He Must Be Lifted Up",
+    "scr": "John 3:12–16",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-10-06",
+   "t": "Life Action Revival",
+   "a": "bulletins/2024/20241006 RHBC Bulletin.pdf",
+   "s": {}
+  },
+  {
+   "d": "2024-09-29",
+   "t": "Life Action Revival",
+   "a": "bulletins/2024/20240929 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Encountering the Holy One",
+    "by": "Rev. Shane Black"
+   }
+  },
+  {
+   "d": "2024-09-22",
+   "t": "",
+   "a": "bulletins/2024/20240922 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Exaltation of Christ and The Work of the Spirit",
+    "scr": "John 3:8–16",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-09-15",
+   "t": "",
+   "a": "bulletins/2024/20240915 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The 10 Commandments: How to Worship God & Love Your Neighbor, in light of the Gospel of Jesus Christ! – Part 2",
+    "scr": "Exodus 20:1–21",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2024-09-08",
+   "t": "",
+   "a": "bulletins/2024/20240908 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The 10 Commandments: How to Worship God & Love Your Neighbor, in light of the Gospel of Jesus Christ! – Part 1 of 2",
+    "scr": "Exodus 20:1–21",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2024-09-01",
+   "t": "",
+   "a": "bulletins/2024/20240901 RHBC Bulletin.pdf",
+   "s": {
+    "title": "You Must Be Born Again",
+    "scr": "John 3:1–9",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-08-25",
+   "t": "Back to School Sunday",
+   "a": "bulletins/2024/20240825 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Why Are You Here?",
+    "scr": "John 2:12–25",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-08-18",
+   "t": "",
+   "a": "bulletins/2024/20240818 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Transforming Power of Christ",
+    "scr": "John 2:1–11",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-08-11",
+   "t": "NC Baptist Children’s Homes Sunday",
+   "a": "bulletins/2024/20240811 RHBC Bulletin.pdf",
+   "s": {
+    "by": "Ms. Brenda Gray & Residents from The NC Baptist Children’s Homes"
+   }
+  },
+  {
+   "d": "2024-08-04",
+   "t": "",
+   "a": "bulletins/2024/20240804 RHBC Bulletin.pdf",
+   "s": {}
+  },
+  {
+   "d": "2024-07-28",
+   "t": "",
+   "a": "bulletins/2024/20240728 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Stillness Principle: How to Press the Pause Button and Still See God Work in Your Life",
+    "scr": "Psalm 46:1–11",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2024-07-21",
+   "t": "",
+   "a": "bulletins/2024/20240721 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The One Who Comes",
+    "scr": "John 1:29–35",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-07-14",
+   "t": "",
+   "a": "bulletins/2024/20240714 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Behold the Lamb of God",
+    "scr": "John 1:19–28",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-07-07",
+   "t": "",
+   "a": "bulletins/2024/20240707 RHBC Bulletin.pdf",
+   "s": {
+    "title": "God Made Known",
+    "scr": "John 1:18",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-06-30",
+   "t": "",
+   "a": "bulletins/2024/20240630 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Grace Upon Grace",
+    "scr": "John 1:14–17",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-06-23",
+   "t": "",
+   "a": "bulletins/2024/20240623 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Grace and Truth of the Incarnation",
+    "scr": "John 1:12–14",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-06-16",
+   "t": "Father’s Day",
+   "a": "bulletins/2024/20240616 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Children, Receive the Light",
+    "scr": "John 1:6–13",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-06-09",
+   "t": "",
+   "a": "bulletins/2024/20240609 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Follow the Light",
+    "scr": "John 1:5",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-06-02",
+   "t": "Graduate Sunday",
+   "a": "bulletins/2024/20240602 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Juicy Fruit: Finding Evidence of our Faith Beneath the Peel (Part 2)",
+    "scr": "Galatians 5:22–25",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2024-05-26",
+   "t": "",
+   "a": "bulletins/2024/20240526 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Know That He Is God",
+    "scr": "John 1:3–4",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-05-19",
+   "t": "",
+   "a": "bulletins/2024/20240519 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Worship Him",
+    "scr": "John 1:1–3",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-05-12",
+   "t": "Mother’s Day",
+   "a": "bulletins/2024/20240512 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Redemption for Mother’s Day",
+    "scr": "Ruth 4",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-05-05",
+   "t": "",
+   "a": "bulletins/2024/20240505 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Juicy Fruit: Finding Evidence of our Faith Beneath the Peel (Part 1 of 2)",
+    "scr": "Galatians 5:22–25",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2024-04-28",
+   "t": "",
+   "a": "bulletins/2024/20240428 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Trusting in Providence",
+    "scr": "Ruth 3",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-04-21",
+   "t": "",
+   "a": "bulletins/2024/20240421 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Shadow of His Wings",
+    "scr": "Ruth 1:22–2:23",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-04-14",
+   "t": "",
+   "a": "bulletins/2024/20240414 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Unlikely Redemption",
+    "scr": "Ruth 1",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-04-07",
+   "t": "Revival",
+   "a": "bulletins/2024/20240407 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Thinking Biblically about God",
+    "scr": "Psalm 50",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2024-03-31",
+   "t": "Easter",
+   "a": "bulletins/2024/20240331 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Angelic Pictures",
+    "scr": "John 20:1–18",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-03-24",
+   "t": "",
+   "a": "bulletins/2024/20240324 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The King and His Donkey",
+    "scr": "John 12:12–19",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-03-17",
+   "t": "",
+   "a": "bulletins/2024/20240317 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Rebuilt in Three Days",
+    "scr": "John 2:13–22",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-03-10",
+   "t": "",
+   "a": "bulletins/2024/20240310 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The [Be]attitude Adjustment – Part 2 A Kingdom Mindset for an Earthly Mission",
+    "scr": "Matthew 5:1–12",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2024-03-03",
+   "t": "",
+   "a": "bulletins/2024/20240303 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Worship of Giving",
+    "scr": "Philippians 4:10–23",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-02-25",
+   "t": "",
+   "a": "bulletins/2024/20240225 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Through Christ Who Strengthens Me",
+    "scr": "Philippians 4:10–13",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-02-18",
+   "t": "",
+   "a": "bulletins/2024/20240218 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The [Be]atitude Adjustment: A Kingdom Mindset for an Earthly Mission",
+    "scr": "Matthew 5:1–11",
+    "by": "Pastor Trey Rogers"
+   }
+  },
+  {
+   "d": "2024-02-11",
+   "t": "",
+   "a": "bulletins/2024/20240211 RHBC Bulletin.pdf",
+   "s": {
+    "title": "God-Centered Thinking",
+    "scr": "Philippians 4:8–9",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-02-04",
+   "t": "",
+   "a": "bulletins/2024/20240204 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Peace That Passes Worry",
+    "scr": "Philippians 4:6–7",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-01-28",
+   "t": "",
+   "a": "bulletins/2024/20240128 RHBC Bulletin.pdf",
+   "s": {
+    "title": "God Centered Joy",
+    "scr": "Philippians 4:4–6",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-01-21",
+   "t": "Sanctity of Human Life Sunday",
+   "a": "bulletins/2024/20240121 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Life and the Gospel",
+    "scr": "Jeremiah 1:5",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-01-14",
+   "t": "",
+   "a": "bulletins/2024/20240114 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Stand Firm and Stand Together",
+    "scr": "Philippians 4:1–3",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2024-01-07",
+   "t": "",
+   "a": "bulletins/2024/20240107 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Heavenly Homes and Earthly Transformations",
+    "scr": "Philippians 3:20–21",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-12-31",
+   "t": "",
+   "a": "bulletins/2023/20231231 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Stand Firm",
+    "scr": "Philippians 3:12–4:1",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-12-24",
+   "t": "Fourth Sunday of Advent",
+   "a": "bulletins/2023/20231224 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Angels from the Realms of Glory",
+    "scr": "Luke 2:1–20",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-12-17",
+   "t": "Third Sunday of Advent",
+   "a": "bulletins/2023/20231217 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Other Christmas Journey",
+    "scr": "Matthew 2:13–23",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-12-10",
+   "t": "Second Sunday of Advent",
+   "a": "bulletins/2023/20231210 RHBC Bulletin.pdf",
+   "s": {
+    "title": "How Do You Respond?",
+    "scr": "Matthew 2:1–11",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-12-03",
+   "t": "First Sunday of Advent",
+   "a": "bulletins/2023/20231203 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Son of David",
+    "scr": "Matthew 1:18–25",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-11-26",
+   "t": "",
+   "a": "bulletins/2023/20231126 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Pressing Onward to the Prize",
+    "scr": "Philippians 3:11–14",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-11-19",
+   "t": "",
+   "a": "bulletins/2023/20231119 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Count It All Loss",
+    "scr": "Philippians 3:1–11",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-11-12",
+   "t": "",
+   "a": "bulletins/2023/20231112 RHBC Bulletin.pdf",
+   "s": {
+    "title": "True Joy in True Surrender",
+    "scr": "Philippians 3:1–11",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-11-05",
+   "t": "",
+   "a": "bulletins/2023/20231105 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Gospel Pictures",
+    "scr": "Philippians 2:19–30",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-10-29",
+   "t": "",
+   "a": "bulletins/2023/20231029 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Holding Fast the Word of God",
+    "scr": "Philippians 2:14–17",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-10-22",
+   "t": "",
+   "a": "bulletins/2023/20231022 RHBC Bulletin.pdf",
+   "s": {
+    "title": "United in the Work of God",
+    "scr": "Philippians 2:12–13",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-10-15",
+   "t": "Deacon-Led Service",
+   "a": "bulletins/2023/20231015 RHBC Bulletin.pdf",
+   "s": {}
+  },
+  {
+   "d": "2023-10-08",
+   "t": "Revival",
+   "a": "bulletins/2023/20231008 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Every Knee Will Bow",
+    "scr": "Philippians 2:6–11",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-10-01",
+   "t": "",
+   "a": "bulletins/2023/20231001 RHBC Bulletin.pdf",
+   "s": {
+    "title": "He Humbled Himself",
+    "scr": "Philippians 2:6–8",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-09-24",
+   "t": "",
+   "a": "bulletins/2023/20230924 RHBC Bulletin.pdf",
+   "s": {
+    "by": "Rev. Wade Parker"
+   }
+  },
+  {
+   "d": "2023-09-17",
+   "t": "",
+   "a": "bulletins/2023/20230917 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Impossible Call to Humility",
+    "scr": "Philippians 2:3–5",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-09-10",
+   "t": "",
+   "a": "bulletins/2023/20230910 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Gospel Unites",
+    "scr": "Philippians 2:1–2",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-09-03",
+   "t": "",
+   "a": "bulletins/2023/20230903 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Humble Thyself in the Sight of the Lord",
+    "scr": "Philippians 2:1–11",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-08-27",
+   "t": "NC Baptist Children’s Homes Sunday",
+   "a": "bulletins/2023/20230827 RHBC Bulletin.pdf",
+   "s": {
+    "by": "Ms. Brenda Gray & Residents from The NC Baptist Children’s Homes"
+   }
+  },
+  {
+   "d": "2023-08-20",
+   "t": "Back to School Sunday",
+   "a": "bulletins/2023/20230820 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Standing and Striving as One",
+    "scr": "Philippians 1:27–30",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-08-13",
+   "t": "",
+   "a": "bulletins/2023/20230813 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Standing and Striving as One",
+    "scr": "Philippians 1:27–30",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-08-06",
+   "t": "",
+   "a": "bulletins/2023/20230806 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Kingdom and the Glory",
+    "scr": "Philippians 1:19–25",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-07-30",
+   "t": "",
+   "a": "bulletins/2023/20230730 RHBC Bulletin.pdf",
+   "s": {
+    "title": "To Die Is Gain",
+    "scr": "Philippians 1:19–21",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-07-23",
+   "t": "",
+   "a": "bulletins/2023/20230723 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Progress of the Gospel",
+    "scr": "Philippians 1:12–18",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-07-16",
+   "t": "",
+   "a": "bulletins/2023/20230716 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Love with Knowledge and Discernment",
+    "scr": "Philippians 1:6–11",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-07-09",
+   "t": "",
+   "a": "bulletins/2023/20230709 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Security of Fellowship",
+    "scr": "Philippians 1:1–6",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-07-02",
+   "t": "",
+   "a": "bulletins/2023/20230702 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Sign of Jonah",
+    "scr": "Matthew 12:38–42",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-06-25",
+   "t": "",
+   "a": "bulletins/2023/20230625 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Unloving Prophet",
+    "scr": "Jonah 4",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-06-18",
+   "t": "Father’s Day",
+   "a": "bulletins/2023/20230618 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Most Effective Sermon Ever Preached",
+    "scr": "Jonah 3",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-06-11",
+   "t": "",
+   "a": "bulletins/2023/20230611 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Strange Providence",
+    "scr": "Jonah 2",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-06-04",
+   "t": "Graduate Sunday",
+   "a": "bulletins/2023/20230604 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Prophet Who Wouldn’t Speak",
+    "scr": "Jonah 1",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-05-28",
+   "t": "",
+   "a": "bulletins/2023/20230528 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Supreme Christ and His Commission",
+    "scr": "Matthew 28:18–20",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-05-21",
+   "t": "",
+   "a": "bulletins/2023/20230521 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Tasting The Gospel",
+    "scr": "Romans 12:1–2",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-05-14",
+   "t": "Mother’s Day",
+   "a": "bulletins/2023/20230514 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Worship the Lord in Faithfulness",
+    "scr": "Jeremiah 7:1–15",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-05-07",
+   "t": "",
+   "a": "bulletins/2023/20230507 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Worship of the King",
+    "scr": "Isaiah 6:1–13",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-04-30",
+   "t": "",
+   "a": "bulletins/2023/20230430 RHBC Bulletin.pdf",
+   "s": {
+    "title": "In His Name",
+    "scr": "Colossians 3:17, Acts 19:11–17",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2023-04-23",
+   "t": "",
+   "a": "bulletins/2023/20230423 RHBC Bulletin.pdf",
+   "s": {
+    "title": "By the Sea of Galilee",
+    "scr": "John 21:1–17",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2023-04-16",
+   "t": "",
+   "a": "bulletins/2023/20230416 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Sunday Evenings in Jerusalem",
+    "scr": "John 20:19–31",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2023-04-09",
+   "t": "Easter",
+   "a": "bulletins/2023/20230409 RHBC Bulletin.pdf",
+   "s": {
+    "title": "At the Tomb",
+    "scr": "Matthew 28:1–10",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2023-04-02",
+   "t": "",
+   "a": "bulletins/2023/20230402 RHBC Bulletin.pdf",
+   "s": {
+    "title": "At the Cross",
+    "scr": "Matthew 27:45–54",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2023-03-26",
+   "t": "",
+   "a": "bulletins/2023/20230326 RHBC Bulletin.pdf",
+   "s": {
+    "title": "At the Cross",
+    "scr": "Matthew 27:38–44",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2023-03-19",
+   "t": "",
+   "a": "bulletins/2023/20230319 RHBC Bulletin.pdf",
+   "s": {
+    "title": "At the Cross",
+    "scr": "Matthew 27:32–38",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2023-03-12",
+   "t": "",
+   "a": "bulletins/2023/20230312 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Gift of Love, for a World that’s Perishing",
+    "scr": "John 3:16–21",
+    "by": "Rev. Matt Dupuy"
+   }
+  },
+  {
+   "d": "2023-03-05",
+   "t": "",
+   "a": "bulletins/2023/20230305 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Revelation of God’s Glory",
+    "scr": "Psalm 19",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2023-02-26",
+   "t": "",
+   "a": "bulletins/2023/20230226 RHBC Bulletin.pdf",
+   "s": {
+    "title": "A Parable on Preparation",
+    "scr": "Matthew 25:1–13",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2023-02-19",
+   "t": "",
+   "a": "bulletins/2023/20230219 RHBC Bulletin.pdf",
+   "s": {
+    "title": "A Father Had Two Sons",
+    "scr": "Luke 15:11–32",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2023-02-12",
+   "t": "",
+   "a": "bulletins/2023/20230212 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Parables of the Kingdom",
+    "scr": "Matthew 13:44–52",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2023-02-05",
+   "t": "",
+   "a": "bulletins/2023/20230205 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Parables of the Kingdom",
+    "scr": "Matthew 13:24–43",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2023-01-29",
+   "t": "",
+   "a": "bulletins/2023/20230129 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Why Do You Speak in Parables?",
+    "scr": "Matthew 13:10–17",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2023-01-22",
+   "t": "",
+   "a": "bulletins/2023/20230122 RHBC Bulletin.pdf",
+   "s": {
+    "title": "A Parable of the Word of God",
+    "scr": "Matthew 13:1–9; 18–23",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2023-01-15",
+   "t": "",
+   "a": "bulletins/2023/20230115 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Lord’s Supper",
+    "scr": "Luke 22:14–23",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2023-01-08",
+   "t": "Deacon Ordination",
+   "a": "bulletins/2023/20230108 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Difference a Deacon Makes",
+    "scr": "1 Timothy 3:8–13",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2023-01-01",
+   "t": "New Year’s Day",
+   "a": "bulletins/2023/20230101 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Prayer",
+    "scr": "Luke 18:1–14",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-12-25",
+   "t": "Christmas Day",
+   "a": "bulletins/2022/20221225 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Gift",
+    "scr": "John 1:1–18",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-12-18",
+   "t": "Fourth Sunday of Advent",
+   "a": "bulletins/2022/20221218 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Shepherds",
+    "scr": "Luke 2:8–20",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-12-11",
+   "t": "Third Sunday of Advent",
+   "a": "bulletins/2022/20221211 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Birth of Jesus",
+    "scr": "Luke 2:1–7",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-12-04",
+   "t": "Second Sunday of Advent",
+   "a": "bulletins/2022/20221204 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Joseph",
+    "scr": "Matthew 1:18–25",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-11-27",
+   "t": "First Sunday of Advent",
+   "a": "bulletins/2022/20221127 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Mary",
+    "scr": "Luke 1:26–38",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-11-20",
+   "t": "",
+   "a": "bulletins/2022/20221120 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Zacharias",
+    "scr": "Luke 1:5–25",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-11-13",
+   "t": "Veterans Day Service",
+   "a": "bulletins/2022/20221113 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Matthew’s Genealogy",
+    "scr": "Matthew 1:1–2, 5–6, 11–12, 16–17",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-11-06",
+   "t": "",
+   "a": "bulletins/2022/20221106 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Great Divide",
+    "scr": "Mark 3:20–35",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-10-30",
+   "t": "",
+   "a": "bulletins/2022/20221030 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Hectic Days and Critical Choices",
+    "scr": "Mark 3:7–19",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-10-23",
+   "t": "",
+   "a": "bulletins/2022/20221023 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Lord of the Sabbath",
+    "scr": "Mark 2:23–3:6",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-10-16",
+   "t": "",
+   "a": "bulletins/2022/20221016 RHBC Bulletin.pdf",
+   "s": {
+    "title": "God’s New Thing",
+    "scr": "Mark 2:13–22",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-10-09",
+   "t": "",
+   "a": "bulletins/2022/20221009 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Throughout Galilee",
+    "scr": "Mark 1:35–2:12",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-10-02",
+   "t": "",
+   "a": "bulletins/2022/20221002 RHBC Bulletin.pdf",
+   "s": {
+    "title": "One Day in Capernaum",
+    "scr": "Mark 1:21–34",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-09-25",
+   "t": "",
+   "a": "bulletins/2022/20220925 RHBC Bulletin.pdf",
+   "s": {
+    "title": "After John",
+    "scr": "Mark 1:14–20",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-09-18",
+   "t": "",
+   "a": "bulletins/2022/20220918 RHBC Bulletin.pdf",
+   "s": {
+    "by": "Dr. Steve Hankins"
+   }
+  },
+  {
+   "d": "2022-09-11",
+   "t": "",
+   "a": "bulletins/2022/20220911 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Identity Restored",
+    "scr": "Mark 1:9–13",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-09-04",
+   "t": "",
+   "a": "bulletins/2022/20220904 RHBC Bulletin.pdf",
+   "s": {
+    "title": "A Gospel Beginning",
+    "scr": "Mark 1:1–8",
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-08-28",
+   "t": "Back to School Sunday",
+   "a": "bulletins/2022/20220828 RHBC Bulletin.pdf",
+   "s": {
+    "by": "Dr. Tanya Turner"
+   }
+  },
+  {
+   "d": "2022-08-21",
+   "t": "",
+   "a": "bulletins/2022/20220821 RHBC Bulletin.pdf",
+   "s": {
+    "by": "Dr. Howard Robertson"
+   }
+  },
+  {
+   "d": "2022-08-14",
+   "t": "NC Baptist Children’s Homes Sunday",
+   "a": "bulletins/2022/20220814 RHBC Bulletin.pdf",
+   "s": {
+    "by": "Ms. Brenda Gray & Residents from The NC Baptist Children’s Homes"
+   }
+  },
+  {
+   "d": "2022-08-07",
+   "t": "",
+   "a": "bulletins/2022/20220807 RHBC Bulletin.pdf",
+   "s": {
+    "by": "Mr. Adam Hardy"
+   }
+  },
+  {
+   "d": "2022-07-31",
+   "t": "",
+   "a": "bulletins/2022/20220731 RHBC Bulletin.pdf",
+   "s": {
+    "by": "Rev. Bob Young"
+   }
+  },
+  {
+   "d": "2022-07-24",
+   "t": "",
+   "a": "bulletins/2022/20220724 RHBC Bulletin.pdf",
+   "s": {
+    "by": "Rev. Ron Parr"
+   }
+  },
+  {
+   "d": "2022-07-17",
+   "t": "",
+   "a": "bulletins/2022/20220717 RHBC Bulletin.pdf",
+   "s": {
+    "by": "Mr. Dmytro Yakym"
+   }
+  },
+  {
+   "d": "2022-07-10",
+   "t": "",
+   "a": "bulletins/2022/20220710 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Here I Am",
+    "scr": "Genesis 22:1–19",
+    "by": "Mr. Andrew Bass"
+   }
+  },
+  {
+   "d": "2022-07-03",
+   "t": "",
+   "a": "bulletins/2022/20220703 RHBC Bulletin.pdf",
+   "s": {
+    "by": "Mr. Andrew Bass"
+   }
+  },
+  {
+   "d": "2022-06-26",
+   "t": "",
+   "a": "bulletins/2022/20220626 RHBC Bulletin.pdf",
+   "s": {
+    "by": "Mr. Joey Nixon"
+   }
+  },
+  {
+   "d": "2022-06-19",
+   "t": "Father’s Day",
+   "a": "bulletins/2022/20220619 RHBC Bulletin.pdf",
+   "s": {
+    "by": "Mr. Tanner Thach"
+   }
+  },
+  {
+   "d": "2022-06-12",
+   "t": "",
+   "a": "bulletins/2022/20220612 RHBC Bulletin.pdf",
+   "s": {
+    "by": "Dr. Steve Hankins"
+   }
+  },
+  {
+   "d": "2022-06-05",
+   "t": "Graduate Sunday",
+   "a": "bulletins/2022/20220605 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Getting From Here To There",
+    "scr": "Proverbs 3:5–6",
+    "by": "Dr. Rusty Womack"
+   }
+  },
+  {
+   "d": "2022-05-29",
+   "t": "",
+   "a": "bulletins/2022/20220529 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Influence of Difference Makers",
+    "scr": "Acts 2:41–47",
+    "by": "Dr. Rusty Womack",
+    "series": "The Church: An Unstoppable Force"
+   }
+  },
+  {
+   "d": "2022-05-22",
+   "t": "",
+   "a": "bulletins/2022/20220522 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Influence of Praying in Jesus’ Name",
+    "scr": "Acts 4:23–31",
+    "by": "Dr. Rusty Womack",
+    "series": "The Church: An Unstoppable Force"
+   }
+  },
+  {
+   "d": "2022-05-15",
+   "t": "",
+   "a": "bulletins/2022/20220515 RHBC Bulletin.pdf",
+   "s": {
+    "scr": "Luke 9:1–9",
+    "by": "Mr. Andrew Bass"
+   }
+  },
+  {
+   "d": "2022-05-08",
+   "t": "Mother’s Day",
+   "a": "bulletins/2022/20220508 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Influence of Using Jesus’ Name",
+    "scr": "Acts 3:6;12–21",
+    "by": "Dr. Rusty Womack",
+    "series": "The Church: An Unstoppable Force"
+   }
+  },
+  {
+   "d": "2022-05-01",
+   "t": "",
+   "a": "bulletins/2022/20220501 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Influence of Spiritual Power",
+    "scr": "Acts 2",
+    "by": "Dr. Rusty Womack",
+    "series": "The Church: An Unstoppable Force"
+   }
+  },
+  {
+   "d": "2022-04-24",
+   "t": "",
+   "a": "bulletins/2022/20220424 RHBC Bulletin.pdf",
+   "s": {
+    "title": "The Influence of Encouragement",
+    "scr": "Acts 1:1–12",
+    "by": "Dr. Rusty Womack",
+    "series": "The Church: An Unstoppable Force"
+   }
+  },
+  {
+   "d": "2022-04-17",
+   "t": "Easter",
+   "a": "bulletins/2022/20220417 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Jesus Christ: His Resurrection",
+    "scr": "Mark 16:1–11",
+    "by": "Dr. Rusty Womack",
+    "series": "The Gospel: God Reveals Himself To Us"
+   }
+  },
+  {
+   "d": "2022-04-10",
+   "t": "",
+   "a": "bulletins/2022/20220410 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Jesus Christ: His Burial",
+    "scr": "Matthew 27:57–61; Romans 6:1–5",
+    "by": "Dr. Rusty Womack",
+    "series": "The Gospel: God Reveals Himself To Us"
+   }
+  },
+  {
+   "d": "2022-04-03",
+   "t": "",
+   "a": "bulletins/2022/20220403 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Jesus Christ: His Death",
+    "scr": "Isaiah 53:4–6; 1 Peter 3:18",
+    "by": "Dr. Rusty Womack",
+    "series": "The Gospel: God Reveals Himself To Us"
+   }
+  },
+  {
+   "d": "2022-03-27",
+   "t": "",
+   "a": "bulletins/2022/20220327 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Jesus Christ: His Life",
+    "scr": "Mark 10:45",
+    "by": "Dr. Rusty Womack",
+    "series": "The Gospel: God Reveals Himself To Us"
+   }
+  },
+  {
+   "d": "2022-03-20",
+   "t": "",
+   "a": "bulletins/2022/20220320 RHBC Bulletin.pdf",
+   "s": {
+    "title": "How To Get Ahead",
+    "scr": "Exodus 20:17; 1 Timothy 6:6–10",
+    "by": "Dr. Rusty Womack",
+    "series": "New Year’s Revelation"
+   }
+  },
+  {
+   "d": "2022-03-13",
+   "t": "",
+   "a": "bulletins/2022/20220313 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Understanding Our Mustness",
+    "scr": "Luke 2:48",
+    "by": "Dr. Lee Sheppard"
+   }
+  },
+  {
+   "d": "2022-03-06",
+   "t": "",
+   "a": "bulletins/2022/20220306 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Getting Back to the Truth",
+    "scr": "Exodus 20:16; John 8:44",
+    "by": "Dr. Rusty Womack",
+    "series": "New Year’s Revelation"
+   }
+  },
+  {
+   "d": "2022-02-27",
+   "t": "",
+   "a": "bulletins/2022/20220227 RHBC Bulletin.pdf",
+   "s": {
+    "scr": "John 3:30",
+    "by": "Pastor Mike Denny"
+   }
+  },
+  {
+   "d": "2022-02-20",
+   "t": "",
+   "a": "bulletins/2022/20220220 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Three Things At Work",
+    "scr": "Exodus 20:15; Ephesians 4:28",
+    "by": "Dr. Rusty Womack",
+    "series": "New Year’s Revelation"
+   }
+  },
+  {
+   "d": "2022-02-13",
+   "t": "",
+   "a": "bulletins/2022/20220213 RHBC Bulletin.pdf",
+   "s": {
+    "title": "God’s Playground of Purity",
+    "scr": "Exodus 20:14; Ephesians 5:22–28",
+    "by": "Dr. Rusty Womack",
+    "series": "New Year’s Revelation"
+   }
+  },
+  {
+   "d": "2022-02-06",
+   "t": "",
+   "a": "bulletins/2022/20220206 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Preparing the Table of Peace",
+    "scr": "Psalm 23:5",
+    "by": "Dr. Rusty Womack"
+   }
+  },
+  {
+   "d": "2022-01-30",
+   "t": "",
+   "a": "bulletins/2022/20220130 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Jesus Died For You To Live",
+    "scr": "Exodus 20:13; John 10:10",
+    "by": "Dr. Rusty Womack",
+    "series": "New Year’s Revelation"
+   }
+  },
+  {
+   "d": "2022-01-23",
+   "t": "",
+   "a": "bulletins/2022/20220123 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Honor Your Father and Mother",
+    "scr": "Exodus 20:12",
+    "by": "Dr. Rusty Womack",
+    "series": "New Year’s Revelation"
+   }
+  },
+  {
+   "d": "2022-01-16",
+   "t": "",
+   "a": "bulletins/2022/20220116 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Be Your Best in God’s Rest",
+    "scr": "Exodus 20:8–11",
+    "by": "Dr. Rusty Womack",
+    "series": "New Year’s Revelation"
+   }
+  },
+  {
+   "d": "2022-01-09",
+   "t": "",
+   "a": "bulletins/2022/20220109 RHBC Bulletin.pdf",
+   "s": {
+    "title": "Don’t Take His Wonderful Name In Vain",
+    "scr": "Exodus 20:4–7",
+    "by": "Dr. Rusty Womack",
+    "series": "New Year’s Revelation"
+   }
+  },
+  {
+   "d": "2022-01-02",
+   "t": "",
+   "a": "bulletins/2022/20220102 RHBC Bulletin.pdf",
+   "s": {
+    "title": "No Other Gods Before Me",
+    "scr": "Exodus 20:1–6",
+    "by": "Dr. Rusty Womack",
+    "series": "New Year’s Revelation"
+   }
+  }
+ ],
+ "newsletters": [
+  {
+   "d": "2026-11",
+   "t": "",
+   "a": "newsletters/2026/202611 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2026-10",
+   "t": "",
+   "a": "newsletters/2026/202610 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2026-09",
+   "t": "",
+   "a": "newsletters/2026/202609 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2026-08",
+   "t": "",
+   "a": "newsletters/2026/202608 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2026-07",
+   "t": "",
+   "a": "newsletters/2026/202607 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2026-05",
+   "t": "",
+   "a": "newsletters/2026/202605 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2026-04",
+   "t": "",
+   "a": "newsletters/2026/202604 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2026-03",
+   "t": "",
+   "a": "newsletters/2026/202603 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2026-02",
+   "t": "",
+   "a": "newsletters/2026/202602 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2026-01",
+   "t": "",
+   "a": "newsletters/2026/202601 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2025-12",
+   "t": "",
+   "a": "newsletters/2025/202512 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2025-11",
+   "t": "",
+   "a": "newsletters/2025/202511 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2025-10",
+   "t": "",
+   "a": "newsletters/2025/202510 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2025-09",
+   "t": "",
+   "a": "newsletters/2025/202509 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2025-08",
+   "t": "",
+   "a": "newsletters/2025/202508 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2025-07",
+   "t": "",
+   "a": "newsletters/2025/202507 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2025-06",
+   "t": "",
+   "a": "newsletters/2025/202506 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2025-05",
+   "t": "",
+   "a": "newsletters/2025/202505 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2025-04",
+   "t": "",
+   "a": "newsletters/2025/202504 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2025-03",
+   "t": "",
+   "a": "newsletters/2025/202503 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2025-02",
+   "t": "",
+   "a": "newsletters/2025/202502 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2025-01",
+   "t": "",
+   "a": "newsletters/2025/202501 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2024-12",
+   "t": "",
+   "a": "newsletters/2024/202412 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2024-11",
+   "t": "",
+   "a": "newsletters/2024/202411 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2024-10",
+   "t": "",
+   "a": "newsletters/2024/202410 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2024-09",
+   "t": "",
+   "a": "newsletters/2024/202409 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2024-08",
+   "t": "",
+   "a": "newsletters/2024/202408 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2024-07",
+   "t": "",
+   "a": "newsletters/2024/202407 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2024-06",
+   "t": "",
+   "a": "newsletters/2024/202406 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2024-05",
+   "t": "",
+   "a": "newsletters/2024/202405 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2024-04",
+   "t": "",
+   "a": "newsletters/2024/202404 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2024-03",
+   "t": "",
+   "a": "newsletters/2024/202403 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2024-02",
+   "t": "",
+   "a": "newsletters/2024/202402 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2024-01",
+   "t": "",
+   "a": "newsletters/2024/202401 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2023-12",
+   "t": "",
+   "a": "newsletters/2023/202312 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2023-11",
+   "t": "",
+   "a": "newsletters/2023/202311 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2023-10",
+   "t": "",
+   "a": "newsletters/2023/202310 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2023-09",
+   "t": "",
+   "a": "newsletters/2023/202309 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2023-08",
+   "t": "",
+   "a": "newsletters/2023/202308 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2023-07",
+   "t": "",
+   "a": "newsletters/2023/202307 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2023-06",
+   "t": "",
+   "a": "newsletters/2023/202306 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2023-05",
+   "t": "",
+   "a": "newsletters/2023/202305 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2023-04",
+   "t": "",
+   "a": "newsletters/2023/202304 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2023-03",
+   "t": "",
+   "a": "newsletters/2023/202303 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2023-02",
+   "t": "",
+   "a": "newsletters/2023/202302 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2023-01",
+   "t": "",
+   "a": "newsletters/2023/202301 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2022-12",
+   "t": "",
+   "a": "newsletters/2022/202212 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2022-11",
+   "t": "",
+   "a": "newsletters/2022/202211 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2022-10",
+   "t": "",
+   "a": "newsletters/2022/202210 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2022-09",
+   "t": "",
+   "a": "newsletters/2022/202209 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2022-08",
+   "t": "",
+   "a": "newsletters/2022/202208 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2022-07",
+   "t": "",
+   "a": "newsletters/2022/202207 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2022-06",
+   "t": "",
+   "a": "newsletters/2022/202206 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2022-05",
+   "t": "",
+   "a": "newsletters/2022/202205 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2022-04",
+   "t": "",
+   "a": "newsletters/2022/202204 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2022-03",
+   "t": "",
+   "a": "newsletters/2022/202203 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2022-02",
+   "t": "",
+   "a": "newsletters/2022/202202 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2022-01",
+   "t": "",
+   "a": "newsletters/2022/202201 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2021-12",
+   "t": "",
+   "a": "newsletters/2021/202112 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2021-11",
+   "t": "",
+   "a": "newsletters/2021/202111 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2021-10",
+   "t": "",
+   "a": "newsletters/2021/202110 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2021-09",
+   "t": "",
+   "a": "newsletters/2021/202109 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2021-08",
+   "t": "",
+   "a": "newsletters/2021/202108 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2021-07",
+   "t": "",
+   "a": "newsletters/2021/202107 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2021-06",
+   "t": "",
+   "a": "newsletters/2021/202106 RHBC Newsletter.pdf"
+  },
+  {
+   "d": "2021-05",
+   "t": "",
+   "a": "newsletters/2021/202105 RHBC Newsletter.pdf"
+  }
+ ],
+ "careers": [
+  {
+   "t": "Associate Pastor of Worship and Discipleship",
+   "n": "",
+   "u": "https://justchurchjobs.com/job/3394/associate-pastor-of-worship-and-discipleship-rocky-hock-baptist-church"
+  },
+  {
+   "t": "Associate Pastor of Student Ministries",
+   "n": "",
+   "u": "https://justchurchjobs.com/job/6284/associate-pastor-of-student-ministries"
+  }
+ ],
+ "notices": [
+  {
+   "text": "Give blood in memory of Chase Bateman at the RHBC Red Cross blood drive.",
+   "url": "https://www.redcrossblood.org/give.html/drive-results?zipSponsor=RHBC",
+   "until": "2026-11-17"
+  },
+  {
+   "text": "Order your RHBC apparel now!",
+   "url": "https://docs.google.com/forms/d/e/1FAIpQLScEtp21mTpJLidJzHSL7LauOgSr9CG39i9Uxy8uhBijSDjxlg/viewform?pli=1",
+   "until": "2026-11-17"
+  }
+ ],
+ "weekly": [
+  {
+   "id": "ss",
+   "dow": 0,
+   "start": "09:45",
+   "end": "",
+   "title": "Sunday School",
+   "loc": "",
+   "note": "",
+   "cats": [
+    "bible"
+   ],
+   "auds": [
+    "all"
+   ],
+   "cat": "bible"
+  },
+  {
+   "id": "worship",
+   "dow": 0,
+   "start": "11:00",
+   "end": "",
+   "title": "Morning Worship",
+   "loc": "Sanctuary",
+   "note": "Nursery and Children’s Church Provided",
+   "cats": [
+    "worship"
+   ],
+   "auds": [
+    "all"
+   ],
+   "cat": "worship"
+  },
+  {
+   "id": "wmvxceknqwzwr",
+   "dow": 0,
+   "start": "18:00",
+   "end": "19:00",
+   "title": "Vertical Student Ministry",
+   "loc": "Youth Suite",
+   "note": "Middle & High School Youth",
+   "cats": [
+    "bible"
+   ],
+   "auds": [
+    "students"
+   ],
+   "cat": "bible"
+  },
+  {
+   "id": "deepdive",
+   "dow": 0,
+   "start": "18:00",
+   "end": "",
+   "title": "Deep Dive",
+   "loc": "Sanctuary",
+   "note": "Nursery Provided",
+   "cats": [
+    "bible"
+   ],
+   "auds": [
+    "adults"
+   ],
+   "cat": "bible"
+  },
+  {
+   "id": "wmvxceknqecrq",
+   "dow": 0,
+   "start": "18:00",
+   "end": "19:00",
+   "title": "Foundations Kids Ministry",
+   "loc": "Multi-Purpose Building",
+   "note": "Ages 3 – 5th Grade",
+   "cats": [
+    "bible"
+   ],
+   "auds": [
+    "kids"
+   ],
+   "cat": "bible"
+  },
+  {
+   "id": "yah",
+   "dow": 2,
+   "start": "10:00",
+   "end": "",
+   "title": "Young at Heart Adult Bible Study",
+   "loc": "Senior Adult Building",
+   "note": "Room 312",
+   "cats": [
+    "bible"
+   ],
+   "auds": [
+    "seniors"
+   ],
+   "cat": "bible"
+  },
+  {
+   "id": "vertical",
+   "dow": 3,
+   "start": "18:45",
+   "end": "",
+   "title": "Vertical Student Ministry",
+   "loc": "Youth Suite",
+   "note": "Middle & High School Youth\nMeal Provided",
+   "cats": [
+    "bible"
+   ],
+   "auds": [
+    "students"
+   ],
+   "cat": "bible"
+  },
+  {
+   "id": "garas",
+   "dow": 3,
+   "start": "18:45",
+   "end": "",
+   "title": "GAs & RAs",
+   "loc": "Multi-Purpose Building",
+   "note": "1st – 5th Grade Girls and Boys\nMeal in the Special Function Room",
+   "cats": [
+    "missions"
+   ],
+   "auds": [
+    "kids"
+   ],
+   "cat": "missions"
+  },
+  {
+   "id": "seeds",
+   "dow": 3,
+   "start": "19:00",
+   "end": "",
+   "title": "Worship Seeds",
+   "loc": "Sanctuary",
+   "note": "Nursery Provided",
+   "cats": [
+    "worship"
+   ],
+   "auds": [
+    "adults"
+   ],
+   "cat": "worship"
+  },
+  {
+   "id": "mf",
+   "dow": 3,
+   "start": "19:00",
+   "end": "",
+   "title": "Mission Friends",
+   "loc": "Multi-Purpose Building",
+   "note": "Ages 3 – 5",
+   "cats": [
+    "missions"
+   ],
+   "auds": [
+    "kids"
+   ],
+   "cat": "missions"
+  },
+  {
+   "id": "choir",
+   "dow": 3,
+   "start": "20:00",
+   "end": "21:00",
+   "title": "Sanctuary Choir Practice",
+   "loc": "Choir Room",
+   "note": "",
+   "cats": [
+    "music"
+   ],
+   "auds": [
+    "adults"
+   ],
+   "cat": "music"
+  }
+ ],
+ "alert": null,
+ "photos": [
+  {
+   "id": "phmvukd3sh0",
+   "a": "photos/imported-fabfb8bb.jpg",
+   "cap": "Rocky Hock Baptist Church 2026",
+   "year": "2026"
+  }
+ ],
+ "specials": [
+  {
+   "id": "sp-bb",
+   "title": "Church League Basketball",
+   "desc": "A chance for kids, youth and parents to play basketball in a church setting that honors God, with good Christian fellowship as the main goal. Teams for K–2 co-ed, 3–5 co-ed, middle school boys, middle and high school girls, and high school boys.",
+   "reg": null,
+   "links": [
+    {
+     "text": "League Rules (PDF)",
+     "a": "files/2026-11-03-2026-church-basketball-league-schedule.pdf"
+    },
+    {
+     "text": "Church Calendar",
+     "url": "#calendar"
+    },
+    {
+     "text": "2026 League Schedule",
+     "a": "files/2026-11-03-1-2026-church-basketball-league-schedule.pdf"
+    }
+   ]
+  },
+  {
+   "id": "sp-cf",
+   "title": "CentriFuge Camp",
+   "desc": "For 6th – 12th graders. Every part of camp points back to God’s Word, led by trained staff, with program, meals and lodging provided so leaders can focus on their students.",
+   "reg": {
+    "text": "Register for CentriFuge",
+    "url": "https://app.sharefaith.com/App/Form/83ac6f0f-0d99-419f-b8ad-8d891014149c"
+   },
+   "links": [],
+   "hidden": true
+  },
+  {
+   "id": "sp-ck",
+   "title": "CentriKid Camp",
+   "desc": "A high-energy, gospel-centered overnight camp for 2nd – 6th graders, with track times, recreation, worship, Bible study and church group time.",
+   "reg": {
+    "text": "Register for CentriKid",
+    "url": "https://app.sharefaith.com/App/Form/2d4e8e7a-f7b2-402d-bfaf-3a7bf36268f9"
+   },
+   "links": []
+  }
+ ],
+ "staff": [
+  {
+   "id": "str",
+   "name": "James Richard Rogers III (Trey)",
+   "ini": "TR",
+   "role": "Senior Pastor",
+   "phone": "(252) 221-4133",
+   "email": "trogers@rhbce.org",
+   "bio": "Pastor Trey comes from the mountains of Western North Carolina, where faith and ministry were part of his life from an early age. A fourth-generation minister, he sensed God’s call to preach at 14, was licensed in 2011 and ordained in 2016.\n\nHe holds a B.A. in Religious Studies from Young Harris College, where he met his wife, Julianna. They married in 2018. “Mrs. Juli” teaches 3rd grade at D.F. Walker Elementary School.\n\nOver 15 years he has served in pastoral, youth and children’s, and music ministry. He came to Rocky Hock as Associate Pastor of Youth and Children in 2024 and was called as Senior Pastor in March 2026.",
+   "photo": ""
+  },
+  {
+   "id": "sch",
+   "name": "Dr. Cache’ Hapner",
+   "ini": "CH",
+   "role": "Director of Family & Children’s Ministries",
+   "phone": "(252) 221-4133",
+   "email": "chapner@rhbce.org",
+   "bio": "Dr. Hapner is an educator, mentor and retired U.S. Navy Chief Petty Officer with more than 20 years of experience teaching, training and building teams. In the Navy she held leadership roles including Instructor and Senior Training Leader.\n\nShe holds a Doctor of Education in Organizational Leadership and teaches at College of the Albemarle, where she develops curriculum and mentors students. Her community service includes Drug Education for Youth (DEFY), school volunteer programs, GED instruction, and support for senior citizens and homeless veterans, earning her two Military Outstanding Volunteer Service Medals. She and her husband, Dan, have three children, and the family has served at Rocky Hock through Vacation Bible School, Hand Bells and more.\n\nRaised in the Baptist church, she accepted Christ at 13. She joined the staff in October 2026. Her heart is to partner with parents and families so every child comes to know Jesus, grows as His disciple, and feels safe, loved and rooted in the church family.",
+   "photo": ""
+  },
+  {
+   "id": "slb",
+   "name": "Linda Bunch",
+   "ini": "LB",
+   "role": "Administrative Assistant",
+   "phone": "(252) 221-4133",
+   "email": "lbunch@rhbce.org",
+   "bio": "Linda joined the staff in 2007. She grew up in Perquimans County and has lived in Rocky Hock for more than three decades. She sees her work as a calling as much as a job.",
+   "photo": ""
+  },
+  {
+   "id": "sdl",
+   "name": "Deborah Long",
+   "ini": "DL",
+   "role": "Custodian",
+   "phone": "(252) 221-4133",
+   "email": "",
+   "bio": "Deborah has served full-time since 2015. She has lived in Rocky Hock most of her life and has been a member since she was 12.",
+   "photo": ""
+  }
+ ],
+ "live": {
+  "mode": "auto",
+  "before": 5,
+  "after": 90,
+  "url": "https://vimeo.com/event/1270700"
+ },
+ "svcNotes": {
+  "1232785249": {
+   "t": "Revival",
+   "by": "Rev. Keith Nuckolls"
+  },
+  "1232850153": {
+   "t": "Revival",
+   "by": "Rev. Keith Nuckolls"
+  },
+  "1233208015": {
+   "t": "Revival",
+   "by": "Rev. Keith Nuckolls"
+  },
+  "1233557711": {
+   "t": "Revival",
+   "by": "Rev. Keith Nuckolls"
+  },
+  "485117793": {
+   "t": "First Sunday of Advent"
+  },
+  "487816330": {
+   "t": "Second Sunday of Advent"
+  },
+  "490451404": {
+   "t": "Third Sunday of Advent"
+  },
+  "493069644": {
+   "t": "Fourth Sunday of Advent"
+  },
+  "648302699": {
+   "t": "First Sunday of Advent"
+  },
+  "650851443": {
+   "t": "Third Sunday of Advent"
+  },
+  "655850262": {
+   "t": "Third Sunday of Advent"
+  },
+  "655873295": {
+   "t": "Fourth Sunday of Advent"
+  }
+ },
+ "locations": [],
+ "monthly": [
+  {
+   "id": "mmw1o412felqw",
+   "title": "Deacon's Meeting",
+   "mode": "nth",
+   "cats": [
+    "meetings"
+   ],
+   "auds": [
+    "adults"
+   ],
+   "cat": "meetings",
+   "start": "19:00",
+   "end": "",
+   "loc": "Conference Room",
+   "note": "",
+   "from": "",
+   "until": "",
+   "skip": [],
+   "moves": [],
+   "n": 4,
+   "dow": 1
+  },
+  {
+   "id": "mmw41lqqrnkia",
+   "title": "Finance Committee Meeting",
+   "mode": "nth",
+   "cats": [
+    "meetings"
+   ],
+   "auds": [
+    "adults"
+   ],
+   "cat": "meetings",
+   "start": "19:00",
+   "end": "",
+   "loc": "Conference Room",
+   "note": "",
+   "from": "2026-11",
+   "until": "",
+   "skip": [],
+   "moves": [],
+   "n": 3,
+   "dow": 1
+  },
+  {
+   "id": "mmw4g2ktwnobc",
+   "title": "Church Conference",
+   "mode": "nth",
+   "cats": [
+    "meetings"
+   ],
+   "auds": [
+    "adults"
+   ],
+   "cat": "meetings",
+   "start": "19:00",
+   "end": "",
+   "loc": "Sanctuary",
+   "note": "",
+   "from": "2026-12",
+   "until": "",
+   "skip": [],
+   "moves": [],
+   "cancels": {
+    "mode": "some",
+    "ids": [
+     "seeds"
+    ]
+   },
+   "n": -1,
+   "dow": 3
+  }
+ ],
+ "schedChanges": [],
+ "overrides": [],
+ "bulletinSkip": [
+  "RHBC Apparel Orders (last day)",
+  "Basketball Meeting",
+  "Creative Ministries Team begins decorating Church Campus for Christmas"
+ ],
+ "pageSched": {
+  "kids": [
+   {
+    "wid": "ss",
+    "custom": true,
+    "name": "Sunday School",
+    "aud": "kids",
+    "loc": "Multi-Purpose Building",
+    "note": "Classes for All Ages"
+   },
+   {
+    "wid": "worship",
+    "custom": true,
+    "name": "Children’s Church",
+    "aud": "kids",
+    "loc": "Multi-Purpose Building",
+    "note": "Ages 3 – 5th Grade\nDismissed during worship.\nPick-up from Children's Church after service."
+   },
+   {
+    "wid": "wmvxceknqecrq"
+   },
+   {
+    "wid": "garas"
+   },
+   {
+    "wid": "mf"
+   }
+  ],
+  "students": [
+   {
+    "wid": "ss",
+    "custom": true,
+    "name": "Sunday School",
+    "aud": "students",
+    "loc": "Youth Suite",
+    "note": "Middle & High School Youth"
+   },
+   {
+    "wid": "wmvxceknqwzwr"
+   },
+   {
+    "wid": "vertical"
+   }
+  ]
+ }
+}
