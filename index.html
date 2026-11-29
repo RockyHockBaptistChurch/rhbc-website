@@ -3983,11 +3983,11 @@ var SERVICES=[],picked=null,svcLimit=8;
 /* Special Service filter groups: "First Sunday of Advent" … "Fourth Sunday of Advent" are one choice, "Advent";
    the full name still shows as the service's label */
 const spGroup=t=>/\bAdvent\b/i.test(t||"")?"Advent":t;
-/* Advent Sundays are saved as "First Sunday of Advent (Hope)", "Second … (Peace)", "Third … (Joy)", "Fourth … (Love)" (Sam's choice),
+/* Advent Sundays are saved as "1st Sunday of Advent (Hope)", "2nd … (Peace)", "3rd … (Joy)", "4th … (Love)" (Sam's choice; the endings show as superscript),
    whether typed, picked or read from a bulletin PDF ("1st Sunday of Advent" works too) */
 function advName(t){t=(t||"").trim();const m=/^(first|second|third|fourth|1st|2nd|3rd|4th)\s+sunday\s+(of|in)\s+advent\b(\s*[-–—(:].*)?$/i.exec(t);if(!m)return t;
   const i={first:0,"1st":0,second:1,"2nd":1,third:2,"3rd":2,fourth:3,"4th":3}[m[1].toLowerCase()];
-  return ["First","Second","Third","Fourth"][i]+" Sunday of Advent ("+["Hope","Peace","Joy","Love"][i]+")"}
+  return ["1st","2nd","3rd","4th"][i]+" Sunday of Advent ("+["Hope","Peace","Joy","Love"][i]+")"}
 const vimeoSrc=(v,auto)=>"https://player.vimeo.com/video/"+encodeURIComponent(v.id)+"?"+(v.h?"h="+encodeURIComponent(v.h)+"&":"")+(auto?"autoplay=1&":"")+"title=0&byline=0&portrait=0";
 const validSvc=v=>v&&/^\d+$/.test(v.id||"")&&/^\d{4}-\d{2}-\d{2}$/.test(v.date||"");
 /* recordings are saved when the stream ends, so a morning service is saved before about 3 PM */
