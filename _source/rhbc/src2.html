@@ -1522,24 +1522,9 @@ textarea{min-height:84px;resize:vertical}
     <p>Life is better together, and so is Bible study. Join a Sunday School class, go deeper at Deep Dive, or recharge midweek at Worship Seeds. Wherever you are in your faith, you belong here.</p>
     <div class="ps-head"><h2>When We Meet</h2><button class="btn ghost small ps-edit" type="button" data-page="adults" hidden>Edit When We Meet</button></div>
     <div class="week" data-pagesched="adults"></div>
-    <div class="linkrow"><a class="btn ghost" href="#seniors">Senior Adults</a><a class="btn ghost" href="#adult-discipleship">Adult Discipleship</a></div>
-  </div><aside class="side"></aside></div>
-</div>
-
-<div class="view" data-route="adult-discipleship" data-sec="ministries" data-title="Adult Discipleship" hidden>
-  <section class="phero"><div class="wrap"><p class="eyebrow">Our ministries</p><h1>Adult Discipleship</h1><p class="lede">Classes for every area of the Christian life.</p></div></section>
-  <div class="wrap pbody"><div class="prose">
-    <p>Discipleship is a vital and significant part of equipping for ministry. We offer classes that cover every area of spiritual life, for learning, growth and improvement. Classes meet at convenient times and are open to all ages.</p>
-    <h2>Ways to Grow</h2>
-    <div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-      <div class="fact"><b>Sunday School</b><span data-wk="ss" data-fmt="day">Sunday, 9:45 AM</span><small>Small-group Bible study classes</small></div>
-      <div class="fact"><b>Deep Dive</b><span data-wk="deepdive" data-fmt="day">Sunday, 6:00 PM</span><small>Adult Bible study taught by the pastor</small></div>
-      <div class="fact"><b>Worship Seeds</b><span data-wk="seeds" data-fmt="day">Wednesday, 7:00 PM</span><small>Adult Bible study</small></div>
-      <div class="fact"><b>Young at Heart</b><span data-wk="yah" data-fmt="days">Tuesdays, 10:00 AM</span><small>Senior adult Bible study, Room 312</small></div>
-    </div>
     <h2>New Classes and Training</h2>
     <p>New discipleship and training opportunities are added throughout the year. Check the calendar, or call the church office at (252) 221-4133 to find out what’s starting next.</p>
-    <div class="linkrow"><a class="btn primary" href="#calendar">See the Calendar</a><a class="btn ghost" href="#adults">Adults</a><a class="btn ghost" href="#seniors">Senior Adults</a></div>
+    <div class="linkrow"><a class="btn primary" href="#calendar">See the Calendar</a><a class="btn ghost" href="#seniors">Senior Adults</a></div>
   </div><aside class="side"></aside></div>
 </div>
 
@@ -2252,7 +2237,7 @@ let dirty=false, editing=false, art=null, assetsApi=null, saving=false, doneAfte
 /* ---------- routing ---------- */
 const SECTIONS={
   about:{label:"About Us",items:[["about","About RHBC"],["welcome","Welcome"],["beliefs","Our Beliefs"],["mission","Our Mission"],["history","Our History"],["complete-history","Complete History"],["photos","Photos"],["staff","Our Staff"],["schedule","Our Schedule"],["directions","Directions"]]},
-  ministries:{label:"Our ministries",items:[["ministries","All Ministries"],["kids","Foundations Kids"],["students","Vertical Students"],["adults","Adults"],["adult-discipleship","Adult Discipleship"],["seniors","Senior Adults"],["creative","Creative Ministry"],["special-events","Special Events"]]},
+  ministries:{label:"Our ministries",items:[["ministries","All Ministries"],["kids","Foundations Kids"],["students","Vertical Students"],["adults","Adults"],["seniors","Senior Adults"],["creative","Creative Ministry"],["special-events","Special Events"]]},
   missions:{label:"Our missions",items:[["missions","Our Missions"],["baptist-men","Baptist Men"],["baptist-women","Baptist Women"],["prayer-shawl","Prayer Shawl"],["joy-group","Joy Group"]]},
   music:{label:"Music",items:[["music","Music Ministry"],["childrens-choirs","Children’s Choirs"],["sanctuary-choir","Sanctuary Choir"],["hand-bells","Hand Bell Choir"],["praise-band","Praise Band"]]},
   resources:{label:"Resources",items:[["resources","All Resources"],["worship","Worship Services"],["bulletins","Weekly Bulletins"],["newsletters","Monthly Newsletters"],["careers","Careers"],["links","Recommended Links"],["contact","Contact Us"]]},
@@ -2303,6 +2288,7 @@ const views=[...document.querySelectorAll(".view")];
 const ROUTES=new Set(views.map(v=>v.dataset.route));
 function show(){
   let r=(location.hash||"").slice(1)||"home";
+  if(r==="adult-discipleship"){r="adults";history.replaceState(null,"","#adults")}
   if(!ROUTES.has(r))r="home";
   let cur=null;
   for(const v of views){const on=v.dataset.route===r;v.hidden=!on;if(on)cur=v}
