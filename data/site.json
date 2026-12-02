@@ -3884,6 +3884,38 @@
    {
     "wid": "vertical"
    }
+  ],
+  "adults": [
+   {
+    "wid": "ss",
+    "custom": true,
+    "name": "Sunday School",
+    "aud": "adults",
+    "loc": "",
+    "note": "Small-Group Bible Study Classes"
+   },
+   {
+    "wid": "worship"
+   },
+   {
+    "wid": "deepdive",
+    "custom": true,
+    "name": "Deep Dive",
+    "aud": "adults",
+    "loc": "Sanctuary",
+    "note": "Adult Bible Study Taught by the Pastor\nNursery Provided"
+   },
+   {
+    "wid": "seeds",
+    "custom": true,
+    "name": "Worship Seeds",
+    "aud": "adults",
+    "loc": "Sanctuary",
+    "note": "Adult Bible Study\nNursery Provided"
+   },
+   {
+    "wid": "yah"
+   }
   ]
  }
 }
