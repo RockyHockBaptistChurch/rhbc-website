@@ -193,7 +193,7 @@ export function describeChanges(oldData, newData) {
   }
   if (!same(A.locations, B.locations)) out.push("Changed the list of saved locations");
   if (!same(A.bulletinSkip, B.bulletinSkip)) out.push("Changed bulletin events not to suggest");
-  const PS = { kids: "Foundations Kids", students: "Vertical Students" };
+  const PS = { kids: "Foundations Kids", students: "Vertical Students", adults: "Adults" };
   for (const k of new Set([...Object.keys(A.pageSched || {}), ...Object.keys(B.pageSched || {})])) {
     if (!same((A.pageSched || {})[k], (B.pageSched || {})[k])) out.push("Changed When We Meet on the " + (PS[k] || k) + " page");
   }
