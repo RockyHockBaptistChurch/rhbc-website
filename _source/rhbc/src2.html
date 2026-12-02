@@ -1053,7 +1053,7 @@ textarea{min-height:84px;resize:vertical}
       <div class="mins">
         <article class="min"><h3>Foundations Kids</h3><small class="min-sub">Nursery – 5th Grade</small><p>A place where kids feel safe, loved, and excited to learn about Jesus, built on the solid foundation of God’s Word.</p><a href="#kids">Foundations Kids →</a></article>
         <article class="min"><h3>Vertical Students</h3><small class="min-sub">Middle & High School Youth</small><p>A place for teenagers to ask tough questions, build real friendships, and learn what it means to follow Jesus.</p><a href="#students">Vertical Students →</a></article>
-        <article class="min"><h3>Adults & Senior Adults</h3><small class="min-sub">Sunday School, Deep Dive, Worship Seeds & Young at Heart</small><p>Grow in relationship with God, and with each other, through Bible study, worship and fellowship.</p><a href="#adults">Adult Ministries →</a></article>
+        <article class="min"><h3>Adults & Senior Adults</h3><small class="min-sub">Sunday School, Deep Dive, Worship Seeds & Young at Heart</small><p>Whatever season of life you’re in, you don’t have to walk it alone.</p><a href="#adults">Adult Ministries →</a></article>
         <article class="min"><h3>Music</h3><small class="min-sub">Sanctuary Choir, Heaven’s Bells, Praise Band & Children’s Choirs</small><p>Worship God in sincerity and in truth, with excellence, through many musical styles.</p><a href="#music">Music Ministry →</a></article>
         <article class="min"><h3>Missions</h3><small class="min-sub">Baptist Men, Baptist Women, Prayer Shawl & Joy Group</small><p>Bringing glory to God in our community and around the world.</p><a href="#missions">Our Missions →</a></article>
         <article class="min"><h3>Special Events</h3><small class="min-sub">CentriFuge & CentriKid Camps, Church League Basketball & More</small><p>Camps, leagues and gatherings throughout the year.</p><a href="#special-events">Special Events →</a></article>
@@ -1517,34 +1517,12 @@ textarea{min-height:84px;resize:vertical}
 </div>
 
 <div class="view" data-route="adults" data-sec="ministries" data-title="Adults" hidden>
-  <section class="phero"><div class="wrap"><p class="eyebrow">Our ministries</p><h1>Adults</h1><p class="lede">Grow in relationship with God, and with each other.</p></div></section>
+  <section class="phero"><div class="wrap"><p class="eyebrow">Our ministries</p><h1>Adults</h1><p class="lede">Whatever season of life you’re in, you don’t have to walk it alone. Our adult ministries are a place to study God’s Word, pray for one another, and grow in faith with friends who care.</p></div></section>
   <div class="wrap pbody"><div class="prose">
-    <div class="facts">
-      <div class="fact"><b>Sunday School</b><span data-wk="ss" data-fmt="time">9:45 AM</span><small>Small-group Bible study classes</small></div>
-      <div class="fact"><b>Worship</b><span data-wk="worship" data-fmt="time">11:00 AM</span><small>Hymns, praise songs and a message from the pastor</small></div>
-      <div class="fact"><b>Deep Dive</b><span data-wk="deepdive" data-fmt="day">Sunday, 6:00 PM</span><small>Adult Bible study taught by the pastor</small></div>
-      <div class="fact"><b>Worship Seeds</b><span data-wk="seeds" data-fmt="day">Wednesday, 7:00 PM</span><small>Adult Bible study</small></div>
-    </div>
-    <p>Sunday School is a time to look into the Bible for understanding and inspiration. Age-appropriate classes help newcomers and members get to know one another while they learn, pray and seek direction from God’s Word.</p>
-    <p>We also hold revival services twice a year, in the spring and fall.</p>
-    <div class="linkrow"><a class="btn ghost" href="#seniors">Senior Adults</a><a class="btn ghost" href="#adult-discipleship">Adult Discipleship</a></div>
-  </div><aside class="side"></aside></div>
-</div>
-
-<div class="view" data-route="adult-discipleship" data-sec="ministries" data-title="Adult Discipleship" hidden>
-  <section class="phero"><div class="wrap"><p class="eyebrow">Our ministries</p><h1>Adult Discipleship</h1><p class="lede">Classes for every area of the Christian life.</p></div></section>
-  <div class="wrap pbody"><div class="prose">
-    <p>Discipleship is a vital and significant part of equipping for ministry. We offer classes that cover every area of spiritual life, for learning, growth and improvement. Classes meet at convenient times and are open to all ages.</p>
-    <h2>Ways to Grow</h2>
-    <div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-      <div class="fact"><b>Sunday School</b><span data-wk="ss" data-fmt="day">Sunday, 9:45 AM</span><small>Small-group Bible study classes</small></div>
-      <div class="fact"><b>Deep Dive</b><span data-wk="deepdive" data-fmt="day">Sunday, 6:00 PM</span><small>Adult Bible study taught by the pastor</small></div>
-      <div class="fact"><b>Worship Seeds</b><span data-wk="seeds" data-fmt="day">Wednesday, 7:00 PM</span><small>Adult Bible study</small></div>
-      <div class="fact"><b>Young at Heart</b><span data-wk="yah" data-fmt="days">Tuesdays, 10:00 AM</span><small>Senior adult Bible study, Room 312</small></div>
-    </div>
-    <h2>New Classes and Training</h2>
-    <p>New discipleship and training opportunities are added throughout the year. Check the calendar, or call the church office at (252) 221-4133 to find out what’s starting next.</p>
-    <div class="linkrow"><a class="btn primary" href="#calendar">See the Calendar</a><a class="btn ghost" href="#adults">Adults</a><a class="btn ghost" href="#seniors">Senior Adults</a></div>
+    <p>Life is better together, and so is Bible study. Join a Sunday School class, go deeper at Deep Dive, or recharge midweek at Worship Seeds. Wherever you are in your faith, you belong here.</p>
+    <div class="ps-head"><h2>When We Meet</h2><button class="btn ghost small ps-edit" type="button" data-page="adults" hidden>Edit When We Meet</button></div>
+    <div class="week" data-pagesched="adults"></div>
+    <div class="linkrow"><a class="btn ghost" href="#seniors">Senior Adults</a></div>
   </div><aside class="side"></aside></div>
 </div>
 
@@ -2257,7 +2235,7 @@ let dirty=false, editing=false, art=null, assetsApi=null, saving=false, doneAfte
 /* ---------- routing ---------- */
 const SECTIONS={
   about:{label:"About Us",items:[["about","About RHBC"],["welcome","Welcome"],["beliefs","Our Beliefs"],["mission","Our Mission"],["history","Our History"],["complete-history","Complete History"],["photos","Photos"],["staff","Our Staff"],["schedule","Our Schedule"],["directions","Directions"]]},
-  ministries:{label:"Our ministries",items:[["ministries","All Ministries"],["kids","Foundations Kids"],["students","Vertical Students"],["adults","Adults"],["adult-discipleship","Adult Discipleship"],["seniors","Senior Adults"],["creative","Creative Ministry"],["special-events","Special Events"]]},
+  ministries:{label:"Our ministries",items:[["ministries","All Ministries"],["kids","Foundations Kids"],["students","Vertical Students"],["adults","Adults"],["seniors","Senior Adults"],["creative","Creative Ministry"],["special-events","Special Events"]]},
   missions:{label:"Our missions",items:[["missions","Our Missions"],["baptist-men","Baptist Men"],["baptist-women","Baptist Women"],["prayer-shawl","Prayer Shawl"],["joy-group","Joy Group"]]},
   music:{label:"Music",items:[["music","Music Ministry"],["childrens-choirs","Children’s Choirs"],["sanctuary-choir","Sanctuary Choir"],["hand-bells","Hand Bell Choir"],["praise-band","Praise Band"]]},
   resources:{label:"Resources",items:[["resources","All Resources"],["worship","Worship Services"],["bulletins","Weekly Bulletins"],["newsletters","Monthly Newsletters"],["careers","Careers"],["links","Recommended Links"],["contact","Contact Us"]]},
@@ -2308,6 +2286,7 @@ const views=[...document.querySelectorAll(".view")];
 const ROUTES=new Set(views.map(v=>v.dataset.route));
 function show(){
   let r=(location.hash||"").slice(1)||"home";
+  if(r==="adult-discipleship"){r="adults";history.replaceState(null,"","#adults")}
   if(!ROUTES.has(r))r="home";
   let cur=null;
   for(const v of views){const on=v.dataset.route===r;v.hidden=!on;if(on)cur=v}
@@ -3278,7 +3257,7 @@ let q=false;const run=()=>{q=false;obs.disconnect();try{fix(document.body)}catch
 const obs=new MutationObserver(()=>{if(!q){q=true;requestAnimationFrame(run)}});
 if(document.body)run();else document.addEventListener("DOMContentLoaded",run);})();
 /* When We Meet on ministry pages: lines linked to weekly activities (day and time always from the schedule) */
-const PS_PAGES={kids:"Foundations Kids",students:"Vertical Students"};let psPage=null,psId=0;
+const PS_PAGES={kids:"Foundations Kids",students:"Vertical Students",adults:"Adults"};let psPage=null,psId=0;
 function psRows(pg){return((state.pageSched||{})[pg])||[]}
 function psItem(r){const w=(state.weekly||[]).find(x=>x.id===r.wid);if(!w)return null;return r.custom?{...w,title:r.name||w.title,loc:r.loc||"",note:r.note||"",auds:r.aud?[r.aud]:[]}:w}
 function renderPageSched(){document.querySelectorAll("[data-pagesched]").forEach(box=>{const rows=psRows(box.dataset.pagesched),items=rows.map(psItem).filter(Boolean);box.replaceChildren();
