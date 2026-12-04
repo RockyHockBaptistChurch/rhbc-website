@@ -969,6 +969,60 @@ textarea{min-height:84px;resize:vertical}
   --c-worship:#2F5C8A; --c-kids:#C2602C; --c-students:#7A4E9E; --c-adults:#2E7A57; --c-missions:#A87720; --c-music:#A93D57; --c-fellowship:#3F7880; --c-bible:#2E7A57; --c-prayer:#7A4E9E; --c-outreach:#C2602C; --c-meetings:#5F6B7A;
   --m-worship:#1D5FC4; --m-bible:#2F7D1E; --m-music:#C2187A; --m-missions:#9A5B00; --m-fellowship:#780374; --m-prayer:#7B2FD0; --m-outreach:#00838F; --m-meetings:#52525B;
 }
+
+/* ---------- site search (header button + search panel) ---------- */
+.srch-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;min-width:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:600 .92rem/1 var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent;order:2;flex:none}
+.srch-btn:hover{border-color:var(--muted);background:var(--wash)}
+.srch-btn svg{flex:none}
+.top .nav{order:1}
+@media (max-width:980px){.srch-btn{order:0}.srch-btn .sb-l{display:none}.srch-btn{padding:0;width:42px}}
+@media (min-width:981px) and (max-width:1120px){.srch-btn .sb-l{display:none}.srch-btn{padding:0;width:42px}}
+.srch{position:fixed;inset:0;z-index:40;background:rgb(20 18 22 / .55);display:flex;justify-content:center;align-items:flex-start;padding:max(6vh,env(safe-area-inset-top,0px)) 16px 16px;overscroll-behavior:contain}
+.srch-box{width:min(720px,100%);max-height:calc(100dvh - 12vh);display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 60px rgb(0 0 0 / .35);overflow:hidden}
+.srch-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.srch-head svg{flex:none;color:var(--muted)}
+.srch-head input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:500 1.1rem/1.3 var(--body);padding:8px 2px;outline:none}
+.srch-head input::-webkit-search-cancel-button{display:none}
+.srch-head input:focus-visible{outline:none}
+.srch-clear{border:0;background:transparent;color:var(--muted);font:600 .85rem/1 var(--body);padding:8px;cursor:pointer;border-radius:6px}
+.srch-clear:hover{background:var(--wash);color:var(--ink)}
+.srch-x{flex:none}
+.srch-body{overflow:auto;padding:6px 0 12px;-webkit-overflow-scrolling:touch}
+.srch-hint{padding:16px 18px;color:var(--muted);font-size:.95rem;display:grid;gap:12px}
+.srch-hint p{margin:0}
+.srch-try{display:flex;flex-wrap:wrap;gap:8px}
+.srch-try button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;font:600 .85rem/1 var(--body);cursor:pointer}
+.srch-try button:hover{border-color:var(--muted)}
+.srch-grp{padding:6px 8px 4px}
+.srch-grp h3{font:700 .74rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--brand-hi);margin:10px 10px 6px;display:flex;justify-content:space-between;gap:8px}
+.srch-grp h3 span{color:var(--muted);font-weight:600;letter-spacing:.02em;text-transform:none}
+.srch-res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:start;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);text-decoration:none;padding:10px;border-radius:8px;cursor:pointer;font:inherit}
+.srch-res:hover,.srch-res:focus-visible{background:var(--wash);outline:none}
+.srch-res:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.srch-ic{grid-row:span 3;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--wash);color:var(--brand-hi);font:700 .7rem/1 var(--body);text-align:center}
+.srch-ic.dt{background:var(--brand);color:var(--on-brand);flex-direction:column;line-height:1}
+.srch-ic.dt small{font-size:.56rem;letter-spacing:.04em;text-transform:uppercase;opacity:.9}
+.srch-ic.dt b{font-size:.92rem}
+.srch-t{font-weight:600;font-size:.98rem;line-height:1.3;overflow-wrap:anywhere}
+.srch-s{font-size:.84rem;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
+.srch-n{font-size:.86rem;line-height:1.4;color:var(--ink);opacity:.85;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.srch mark,.srch-flash mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;border-radius:2px;padding:0 1px}
+.srch-more{margin:2px 10px 4px;border:0;background:transparent;color:var(--brand-hi);font:600 .88rem/1 var(--body);padding:8px 0;cursor:pointer}
+.srch-more:hover{text-decoration:underline}
+.srch-none{padding:22px 18px;color:var(--muted)}
+.srch-none b{color:var(--ink)}
+.srch-foot{border-top:1px solid var(--line);padding:9px 16px;font-size:.78rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.srch-foot kbd{font:600 .74rem/1 var(--body);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:2px 5px;background:var(--bg)}
+@media (max-width:640px){
+  .srch{padding:0;align-items:stretch}
+  .srch-box{max-height:none;height:100dvh;border-radius:0;border:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .srch-foot{display:none}
+}
+@keyframes srchFlash{0%,35%{background:color-mix(in srgb,var(--gold) 30%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 30%,transparent)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+.srch-flash{animation:srchFlash 2.6s ease-out 1;border-radius:6px}
+@media (prefers-reduced-motion: reduce){.srch-flash{animation:none;outline:3px solid color-mix(in srgb,var(--gold) 60%,transparent);outline-offset:3px}}
+body.srch-open{overflow:hidden}
+@media print{.srch-btn,.srch{display:none!important}}
 </style>
 
 <div id="testBanner" style="background:#D4A017;color:#1d1b1f;font:14px/1.4 system-ui,sans-serif;padding:10px 14px;text-align:center"><b>TEST SITE · Wording Review</b> · Approved wording changes so far. Not live yet. Saving here changes the real site data.</div><style>@media print{#testBanner{display:none!important}}</style>
@@ -977,6 +1031,7 @@ textarea{min-height:84px;resize:vertical}
     <a class="brand" href="#home" aria-label="Rocky Hock Baptist Church home">
       <img class="lg-light" src="images/logo-wide.png" alt="Rocky Hock Baptist Church" width="590" height="216"><img class="lg-dark" src="images/logo-wide-dark.png" alt="Rocky Hock Baptist Church" width="590" height="216">
     </a>
+    <button type="button" class="srch-btn" id="srchBtn" aria-label="Search the Website" aria-haspopup="dialog" aria-controls="srch" title="Search (press /)"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span class="sb-l">Search</span></button>
     <input type="checkbox" id="navToggle" class="nav-toggle" aria-controls="nav" aria-label="Show menu">
     <label for="navToggle" class="menu-btn" id="menuBtn" aria-hidden="true">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path class="l1" d="M2 4.5h14"/><path class="l2" d="M2 9h14"/><path class="l3" d="M2 13.5h14"/></svg>
@@ -1013,6 +1068,19 @@ textarea{min-height:84px;resize:vertical}
 <section class="alert" id="alert" hidden aria-live="polite"></section>
 <a class="livebar" id="livebar" href="#worship" hidden><span class="ldot" aria-hidden="true"></span><b>LIVE NOW</b><span class="lt" id="liveText">Sunday worship is streaming</span><span class="lgo">Watch on our website →</span></a>
 <div class="notice" id="notice" hidden></div>
+
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Search the Website" hidden>
+  <div class="srch-box">
+    <div class="srch-head">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <input type="search" id="srchQ" placeholder="Search Pages, Events, Sermons, Bulletins…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search" aria-controls="srchBody">
+      <button type="button" class="srch-clear" id="srchClear" hidden>Clear</button>
+      <button type="button" class="btn ghost small srch-x" id="srchClose">Close</button>
+    </div>
+    <div class="srch-body" id="srchBody" aria-live="polite"></div>
+    <div class="srch-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> Move</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span><span><kbd>/</kbd> Search From Any Page</span></div>
+  </div>
+</div>
 
 <main>
 <!-- ============ HOME ============ -->
@@ -4238,6 +4306,210 @@ $("saveBtn").onclick=async()=>{
   r.onclick=()=>{state=normalize(parsed);dirty=true;editing=true;box.remove();renderAll()};x.onclick=()=>box.remove();
   box.append(r,x);$("restoreSlot").append(box);
 })();
+
+/* ---------- site search ----------
+   The Search button in the header opens one panel that searches, as you type:
+   Pages (the words on every page), Calendar & Events (upcoming one-time events, weekly and monthly activities, special events),
+   Worship Services (sermon title, Scripture, speaker, series, special day), Bulletins, Newsletters and Our Staff.
+   Every word typed must match (in any order); quotes, accents and dashes are ignored. Nothing is stored and nothing is sent anywhere. */
+var srchPages=null,srchSel=-1,srchMoreOpen=new Set(),srchLastFocus=null;
+const SRCH_STOP=new Set(["the","a","an","of","and","to","in","for","on","at","is","are","our","my","with","by","or","what","when","where","how"]);
+/* sample searches (Sam's choice, Option A): Nursery, Luke, Youth, two seasonal words, Deep Dive; only as many as fit on one line show
+   (all six on computers, the first four on phones), so the first seasonal word is the one phones see and is kept short */
+const SRCH_SEASON=[["01-01","New Year","Basketball"],["01-16","Basketball","Missions"],["03-01","Easter","Revival"],["05-01","Graduate","Mother’s Day"],["06-01","Camp","Father’s Day"],["07-01","Camp","Vacation Bible"],["08-01","Missions","Back to School"],["09-16","Revival","Missions"],["11-01","Revival","Thanksgiving"],["11-15","Advent","Christmas"],["12-26","Christmas","New Year"]];
+function srchTry(){const md=TODAY.slice(5);let s=SRCH_SEASON[0];for(const x of SRCH_SEASON)if(md>=x[0])s=x;return["Nursery","Luke","Youth",s[1],s[2],"Deep Dive"]}
+const srchNorm=t=>String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[‘’ʼ`´]/g,"'").replace(/[“”]/g,'"').replace(/[–—‑]/g,"-").toLowerCase();
+function srchWords(q){const all=srchNorm(q).replace(/[^a-z0-9':&-]+/g," ").split(" ").map(w=>w.replace(/^['-]+|['-]+$/g,"")).filter(Boolean);
+  const keep=all.filter(w=>!SRCH_STOP.has(w));return keep.length?keep:all}
+/* a word matches at the start of a word in the text ("bapt" finds "Baptist", "luke" doesn't find "fluke");
+   numbers match anywhere a number starts ("16" finds "3:16") */
+function srchHas(hay,w){let i=hay.indexOf(w);while(i>-1){if(i===0||!/[a-z0-9]/.test(hay[i-1])||(/^\d/.test(w)&&!/\d/.test(hay[i-1])))return true;i=hay.indexOf(w,i+1)}return false}
+/* title matches count most; a whole word ("Luke") beats the start of a longer one ("Lukewarm") */
+function srchSc(tn,words){let sc=0;for(const w of words){if(srchHas(tn,w)){sc+=6;if(new RegExp("(^|[^a-z0-9])"+srchEsc(w)+"($|[^a-z0-9])").test(tn))sc+=3}}return sc}
+const srchEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+/* wrap matched words in <mark>, working on the original text (curly quotes, accents and dashes still match) */
+function srchMark(text,words){
+  const node=document.createDocumentFragment();text=String(text||"");if(!text)return node;
+  const pats=words.map(w=>srchEsc(w).replace(/'/g,"['‘’ʼ]").replace(/-/g,"[-–—‑]").replace(/[a-z]/g,c=>{const m={a:"aàáâäã",e:"eèéêë",i:"iìíîï",o:"oòóôöõ",u:"uùúûü",n:"nñ",c:"cç"}[c];return m?"["+m+"]":c}));
+  if(!pats.length){node.append(text);return node}
+  const rx=new RegExp("(?:^|(?<=[^A-Za-z0-9À-ɏ]))("+pats.sort((a,b)=>b.length-a.length).join("|")+")","gi");
+  let i=0,m;while((m=rx.exec(text))){if(!m[1]){rx.lastIndex++;continue}const s=m.index+m[0].length-m[1].length;node.append(text.slice(i,s),el("mark",{textContent:m[1]}));i=s+m[1].length}
+  node.append(text.slice(i));return node}
+/* a short piece of a long text around the first matched word */
+function srchClip(text,words,len){
+  text=String(text||"").replace(/\s+/g," ").trim();len=len||150;if(text.length<=len)return text;
+  const n=srchNorm(text);let at=-1;for(const w of words){const i=n.indexOf(w);if(i>-1&&(at<0||i<at))at=i}
+  if(at<0)return text.slice(0,len).replace(/\s\S*$/,"")+"…";
+  let s=Math.max(0,at-Math.round(len*.3));if(s>0){const sp=text.indexOf(" ",s);if(sp>-1&&sp<at)s=sp+1}
+  let e=Math.min(text.length,s+len);if(e<text.length){const sp=text.lastIndexOf(" ",e);if(sp>at)e=sp}
+  return(s>0?"…":"")+text.slice(s,e)+(e<text.length?"…":"")}
+
+/* Pages: the words on every page, read once from the page itself (lists filled in from the data are searched in their own groups) */
+const SRCH_SKIP="script,style,select,option,textarea,input,button,[hidden],aside.side,.staff-only,.ms-edit,.ps-edit,.hero-add,.doc-add,#nextUp,#filters,#grid,#agView,#dayList,#upList,#gallery,#staffList,#specialList,#svcList,#svcWrap,#lpSermon,#livePlayer,#bulletinList,#bulletinArchive,#newsList,#newsArchive,#jobList";
+const SRCH_BLOCK="h1,h2,h3,h4,p,li,dt,dd,td,th,blockquote,figcaption,summary,label,.card,a,div";
+function srchBuildPages(){
+  srchPages=[];
+  for(const v of views){
+    const route=v.dataset.route,title=route==="home"?"Home":(v.dataset.title||route);
+    const segs=[],byEl=new Map();
+    const w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||!n.nodeValue.trim())return NodeFilter.FILTER_SKIP;
+      for(let x=p;x&&x!==v;x=x.parentElement){if(x.matches(SRCH_SKIP)&&!(x.hasAttribute("hidden")&&x.classList.contains("view")))return NodeFilter.FILTER_REJECT}return NodeFilter.FILTER_ACCEPT}});
+    while(w.nextNode()){const n=w.currentNode,b=n.parentElement.closest(SRCH_BLOCK)||v;let sg=byEl.get(b);if(!sg){sg={el:b,text:"",head:/^H[1-4]$/.test(b.tagName)};byEl.set(b,sg);segs.push(sg)}sg.text+=n.nodeValue}
+    for(const sg of segs){sg.text=sg.text.replace(/\s+/g," ").trim();sg.n=srchNorm(sg.text)}
+    const keep=segs.filter(sg=>sg.text);
+    srchPages.push({route,title,segs:keep,all:srchNorm(title+" "+keep.map(s=>s.text).join(" ")),tn:srchNorm(title)});
+  }
+}
+function srchPageHits(words){
+  if(!srchPages)srchBuildPages();
+  const out=[];
+  for(const p of srchPages){
+    if(!words.every(w=>srchHas(p.all,w)))continue;
+    let best=null,bs=-1;
+    for(const sg of p.segs){let c=0;for(const w of words)if(srchHas(sg.n,w))c++;if(!c)continue;const sc=c*10+(sg.head?3:0)-Math.min(sg.text.length,600)/200;if(sc>bs){bs=sc;best=sg}}
+    let score=srchSc(p.tn,words);
+    if(best)score+=bs/4;
+    if(p.tn===words.join(" "))score+=20;
+    out.push({grp:"pages",score,title:p.title,sub:best&&best.head&&best.text!==p.title?best.text:"",note:best&&!best.head?srchClip(best.text,words):"",ic:"page",
+      go:()=>srchGoPage(p.route,best,words)});
+  }
+  return out.sort((a,b)=>b.score-a.score);
+}
+/* open a page, scroll to the matching words and flash them gold for a moment */
+function srchGoPage(route,seg,words){
+  srchRoute(route,()=>{let t=seg&&seg.el&&seg.el.isConnected&&!seg.el.closest("[hidden]")?seg.el:null;
+    if(t&&t.classList&&t.classList.contains("view"))t=null;
+    if(!t)return;srchFlash(t)})}
+function srchFlash(t){
+  const r=t.getBoundingClientRect(),hd=document.querySelector("header.top"),top=(hd?hd.getBoundingClientRect().height:0)+8;
+  if(r.top<top||r.bottom>innerHeight-40)scrollToEl(t);
+  t.classList.remove("srch-flash");void t.offsetWidth;t.classList.add("srch-flash");setTimeout(()=>t.classList.remove("srch-flash"),2800)}
+function srchRoute(route,after){
+  if((location.hash||"#home").slice(1)===route||(!location.hash&&route==="home")){show();setTimeout(after,30);return}
+  window.addEventListener("hashchange",()=>setTimeout(after,30),{once:true});location.hash="#"+route}
+
+/* Calendar & Events */
+function srchNextMonthly(m){const d=new Date(now);for(let i=0;i<400;i++){const k=keyOf(d);if(moOn(m,k))return k;d.setDate(d.getDate()+1)}return null}
+function srchNextWeekly(w){const d=new Date(now);d.setDate(d.getDate()+((w.dow-d.getDay()+7)%7));return keyOf(d)}
+const srchHay=parts=>srchNorm(parts.filter(Boolean).join(" "));
+function srchDateIc(k){const d=fromKey(k);const i=el("span",{className:"srch-ic dt"},el("small",{textContent:MONTHS[d.getMonth()].slice(0,3)}),el("b",{textContent:String(d.getDate())}));return i}
+const srchCat=e=>evCats(e).map(c=>(CATS[c]||{}).label||c).concat(evAuds(e).map(a=>AUDS[a]||a));
+function srchEventHits(words){
+  const out=[],add=(it,hay,titleN)=>{if(!words.every(w=>srchHas(hay,w)))return;let sc=srchSc(titleN,words);it.score=(it.score||0)+sc;out.push(it)};
+  for(const e of state.events||[]){if(!e.title||e.date<TODAY||e.hidden)continue;
+    const when=longDate(e.date)+(e.start?" · "+calRange(e):"");
+    add({grp:"events",title:e.title,sub:when+(e.loc?" · "+e.loc:""),note:e.desc?srchClip(e.desc,words,120):"",dt:e.date,ic:"date",score:-(fromKey(e.date)-now)/864e5/60,go:()=>srchGoDate(e.date)},
+      srchHay([e.title,e.loc,e.desc,longDate(e.date),fromKey(e.date).getFullYear(),...srchCat(e),"event"]),srchNorm(e.title))}
+  for(const w of state.weekly||[]){if(!w.title)continue;const k=srchNextWeekly(w);
+    add({grp:"events",title:w.title,sub:"Every "+DAYNAMES[w.dow]+(w.start?" · "+calRange(w):"")+(w.loc?" · "+w.loc:""),note:w.note?srchClip(w.note,words,120):"",ic:"wk",icT:DAYNAMES[w.dow].slice(0,3),score:2,go:()=>srchGoDate(k)},
+      srchHay([w.title,w.loc,w.note,DAYNAMES[w.dow],"weekly every week",...srchCat(w)]),srchNorm(w.title))}
+  for(const m of state.monthly||[]){if(!m.title)continue;const k=srchNextMonthly(m);if(!k)continue;
+    const rule=moRule(m);
+    add({grp:"events",title:m.title,sub:rule+(m.start?" · "+calRange(m):"")+(m.loc?" · "+m.loc:""),note:"Next: "+longDate(k),ic:"mo",icT:"Mo",score:1.5,go:()=>srchGoDate(k)},
+      srchHay([m.title,m.loc,m.note,rule,"monthly",...srchCat(m)]),srchNorm(m.title))}
+  for(const sp of state.specials||[]){if(!sp.title||sp.hidden)continue;
+    add({grp:"events",title:sp.title,sub:"Special Events",note:sp.desc?srchClip(sp.desc,words,120):"",ic:"sp",icT:"★",score:1,go:()=>srchRoute("special-events",()=>{const n=[...document.querySelectorAll("#specialList h3, #specialList b, #specialList h2")].find(x=>x.textContent.trim()===sp.title);if(n)srchFlash(n.closest(".card,article,li,div")||n)})},
+      srchHay([sp.title,sp.desc,"special event"]),srchNorm(sp.title))}
+  return out.sort((a,b)=>b.score-a.score||(a.dt||"").localeCompare(b.dt||""));
+}
+/* show one date on the Calendar: Month view selects the day and scrolls to its details; the other views move to that date */
+function srchGoDate(k){
+  srchRoute("calendar",()=>{goDate(k);
+    if(calMode==="month"){renderGrid();renderDay();const p=$("dayPanel");if(p)srchFlash(p)}
+    else{setCalMode(calMode);renderDay();const lab=longDate(k);
+      const n=calMode==="day"?document.querySelector("#agView .dyview"):calMode==="week"?[...document.querySelectorAll("#agView .wk-col")].find(c=>(c.querySelector("[aria-label]")||c).getAttribute("aria-label")==="Show "+lab):[...document.querySelectorAll("#agView .ag-day")].find(c=>c.getAttribute("aria-label")===lab);
+      srchFlash(n||$("agView"))}})}
+
+/* Worship Services (Vimeo recordings with their bulletin's sermon) */
+function srchSermonHits(words){
+  const out=[];
+  for(const v of SERVICES||[]){if(!validSvc(v))continue;const b=svcSermon(v),s=(b&&b.s)||{},day=b&&b.t||"";
+    const hay=srchHay([s.title,s.scr,s.by,s.series,day,spGroup(day),svcName(v),longDate(v.date),fromKey(v.date).getFullYear(),"sermon worship service video"]);
+    if(!words.every(w=>srchHas(hay,w)))continue;
+    const tn=srchNorm([s.title,s.scr,s.by,s.series,day].join(" "));let sc=srchSc(tn,words);
+    out.push({grp:"sermons",title:s.title?"“"+s.title+"”":svcName(v),sub:[longDate(v.date)+", "+fromKey(v.date).getFullYear(),day].filter(Boolean).join(" · "),note:[s.scr,s.by,s.series?"Series: "+s.series.split(":")[0].trim():""].filter(Boolean).join(" · "),dt:v.date,ic:"date",score:sc,
+      go:()=>srchRoute("worship",()=>{picked=v;setDateBtn(v);renderLive();renderServices();const p=$("livePlayer");if(p)scrollToEl(p)})})}
+  return out.sort((a,b)=>b.score-a.score||b.dt.localeCompare(a.dt));
+}
+/* Bulletins and Newsletters open the PDF in a new tab */
+function srchDocHits(words,kind){
+  const out=[];
+  (state[kind]||[]).forEach(it=>{if(!it.d)return;const s=it.s||{},href=docHref(it);if(!href)return;
+    let title,hay,tn;
+    if(kind==="bulletins"){const dt=fromKey(it.d.slice(0,10));title=dt.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})+" Bulletin";
+      hay=srchHay([title,DAYNAMES[dt.getDay()],it.t,spGroup(it.t),s.title,s.scr,s.by,s.series,"bulletin"]);tn=srchNorm([it.t,s.title,s.scr,s.by,s.series].join(" "))}
+    else{const [y,m]=it.d.split("-").map(Number);title=MONTHS[m-1]+" "+y+" Newsletter"+(it.t?": "+it.t:"");hay=srchHay([title,"newsletter"]);tn=srchNorm(title)}
+    if(!words.every(w=>srchHas(hay,w)))return;
+    let sc=srchSc(tn,words);
+    out.push({grp:kind,title,sub:kind==="bulletins"?[it.t,s.title?"“"+s.title+"”":""].filter(Boolean).join(" · "):"",note:kind==="bulletins"?[s.scr,s.by].filter(Boolean).join(" · "):"",dt:it.d,ic:"pdf",icT:"PDF",href,score:sc})});
+  return out.sort((a,b)=>b.score-a.score||b.dt.localeCompare(a.dt));
+}
+function srchStaffHits(words){
+  const out=[];
+  for(const p of state.staff||[]){if(!p.name)continue;const hay=srchHay([p.name,p.role,p.email,p.bio,"staff"]);if(!words.every(w=>srchHas(hay,w)))continue;
+    const tn=srchNorm(p.name+" "+(p.role||""));let sc=srchSc(tn,words);
+    out.push({grp:"staff",title:p.name,sub:p.role||"",note:srchClip(p.bio||"",words,120),ic:"ini",icT:p.ini||p.name.split(/\s+/).map(x=>x[0]).join("").slice(0,2),score:sc,
+      go:()=>srchRoute("staff",()=>{const n=[...document.querySelectorAll("#staffList *")].find(x=>x.children.length===0&&x.textContent.trim()===p.name);if(n)srchFlash(n.closest(".staff,.card,article,li")||n.parentElement)})})}
+  return out.sort((a,b)=>b.score-a.score);
+}
+const SRCH_GROUPS=[["pages","Pages",srchPageHits,"page","pages"],["events","Calendar & Events",srchEventHits,"event","events"],["sermons","Worship Services",srchSermonHits,"service","services"],["bulletins","Bulletins",w=>srchDocHits(w,"bulletins"),"bulletin","bulletins"],["newsletters","Newsletters",w=>srchDocHits(w,"newsletters"),"newsletter","newsletters"],["staff","Our Staff",srchStaffHits,"person","people"]];
+const SRCH_SHOW=4;
+const SRCH_PAGE_IC='<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.5h6.5L14 5v11.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.5 1.5V5H14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+function srchRow(r,words){
+  const ic=r.ic==="date"?srchDateIc(r.dt):el("span",{className:"srch-ic"});
+  if(r.ic==="page")ic.innerHTML=SRCH_PAGE_IC;else if(r.ic!=="date")ic.textContent=r.icT||"";
+  const kids=[ic,el("span",{className:"srch-t"},srchMark(r.title,words))];
+  if(r.sub)kids.push(el("span",{className:"srch-s"},srchMark(r.sub,words)));
+  if(r.note)kids.push(el("span",{className:"srch-n"},srchMark(r.note,words)));
+  let n;
+  if(r.href){n=el("a",{className:"srch-res",href:r.href,target:"_blank",rel:"noopener"},...kids);n.addEventListener("click",()=>setTimeout(srchClose,0))}
+  else{n=el("button",{type:"button",className:"srch-res"},...kids);n.onclick=()=>{srchClose(true);r.go()}}
+  return n}
+function srchRun(){
+  const q=$("srchQ").value,body=$("srchBody");body.replaceChildren();srchSel=-1;$("srchClear").hidden=!q;
+  const words=srchWords(q);
+  if(!q.trim()||!words.length){
+    const tr=el("div",{className:"srch-try"});srchTry().forEach(t=>{const b=el("button",{type:"button",textContent:t});b.onclick=()=>{$("srchQ").value=t;srchMoreOpen.clear();srchRun();$("srchQ").focus()};tr.append(b)});
+    body.append(el("div",{className:"srch-hint"},el("p",{textContent:"Search pages, events, sermons, bulletins and newsletters. Try a name, a day, a book of the Bible or a speaker."}),tr));srchFitTry();return}
+  let total=0;
+  for(const [key,label,fn,noun,nouns] of SRCH_GROUPS){
+    let hits=[];try{hits=fn(words)}catch(e){hits=[]}
+    if(!hits.length)continue;total+=hits.length;
+    const g=el("section",{className:"srch-grp"},el("h3",{},label,el("span",{textContent:hits.length+" "+(hits.length===1?noun:nouns)})));
+    const open=srchMoreOpen.has(key),shown=open?hits.slice(0,60):hits.slice(0,SRCH_SHOW);
+    shown.forEach(r=>g.append(srchRow(r,words)));
+    if(!open&&hits.length>SRCH_SHOW){const m=el("button",{type:"button",className:"srch-more",textContent:"Show All "+hits.length+" "+label+" →"});m.onclick=()=>{srchMoreOpen.add(key);srchRun();const h=[...$("srchBody").querySelectorAll(".srch-grp h3")].find(x=>x.firstChild.nodeValue===label);if(h)h.scrollIntoView({block:"start"})};g.append(m)}
+    else if(open&&hits.length>60)g.append(el("p",{className:"srch-s",style:"margin:4px 10px",textContent:"Showing the first 60. Add another word to narrow it down."}));
+    body.append(g)}
+  if(!total)body.append(el("div",{className:"srch-none"},"Nothing found for ",el("b",{textContent:"“"+q.trim()+"”"}),". Check the spelling, try fewer words, or ",el("a",{href:"#contact",textContent:"contact the church office"}),"."));
+}
+/* keep the sample searches on one line: hide any that would wrap */
+function srchFitTry(){const tr=document.querySelector("#srchBody .srch-try");if(!tr)return;const b=[...tr.children];b.forEach(x=>x.hidden=false);if(!b.length)return;const top=b[0].offsetTop;b.forEach(x=>{if(x.offsetTop>top+2)x.hidden=true})}
+window.addEventListener("resize",()=>{if(!$("srch").hidden)srchFitTry()});
+function srchOpen(){
+  const p=$("srch");if(!p.hidden)return;srchLastFocus=document.activeElement;closeMenus();
+  p.hidden=false;document.body.classList.add("srch-open");srchMoreOpen.clear();srchRun();
+  const q=$("srchQ");q.focus();q.select()}
+function srchClose(nav){const p=$("srch");if(p.hidden)return;p.hidden=true;document.body.classList.remove("srch-open");
+  if(!nav&&srchLastFocus&&srchLastFocus.focus)try{srchLastFocus.focus()}catch(e){}}
+$("srchBtn").onclick=srchOpen;
+$("srchClose").onclick=()=>srchClose();
+$("srchClear").onclick=()=>{$("srchQ").value="";srchMoreOpen.clear();srchRun();$("srchQ").focus()};
+$("srch").addEventListener("click",e=>{if(e.target===$("srch"))srchClose()});
+let srchT;$("srchQ").addEventListener("input",()=>{clearTimeout(srchT);srchMoreOpen.clear();srchT=setTimeout(srchRun,120)});
+$("srch").addEventListener("keydown",e=>{
+  const items=[...$("srchBody").querySelectorAll(".srch-res")];
+  if(e.key==="Escape"){e.preventDefault();e.stopPropagation();srchClose();return}
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(!items.length)return;e.preventDefault();const cur=items.indexOf(document.activeElement);
+    let i=e.key==="ArrowDown"?cur+1:cur-1;if(i<-1)i=items.length-1;if(i>=items.length)i=items.length-1;if(i===-1){$("srchQ").focus();return}items[i].focus();return}
+  if(e.key==="Enter"&&document.activeElement===$("srchQ")){e.preventDefault();clearTimeout(srchT);srchRun();const f=$("srchBody").querySelector(".srch-res");if(f)f.click();return}
+  if(e.key==="Tab"){const f=[...$("srch").querySelectorAll("input,button:not([hidden]),a[href]")].filter(x=>!x.closest("[hidden]"));if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+},true);
+/* press / (or Ctrl+K / ⌘K) on any page to search, unless typing in a box */
+document.addEventListener("keydown",e=>{const t=e.target,typing=t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+  if(!$("srch").hidden)return;
+  if((e.key==="/"&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey)||((e.ctrlKey||e.metaKey)&&(e.key==="k"||e.key==="K"))){if(document.querySelector(".overlay:not([hidden])"))return;e.preventDefault();srchOpen()}});
 
 renderAll();show();
 
