@@ -476,6 +476,32 @@
    }
   },
   {
+   "id": "emx981i3bggtj",
+   "title": "Sanctuary Choir Program",
+   "date": "2026-12-20",
+   "cats": [
+    "worship",
+    "music"
+   ],
+   "auds": [
+    "all"
+   ],
+   "cat": "worship",
+   "start": "18:00",
+   "end": "",
+   "loc": "Sanctuary",
+   "desc": "",
+   "url": "",
+   "cancels": {
+    "mode": "some",
+    "ids": [
+     "wmvxceknqwzwr",
+     "deepdive",
+     "wmvxceknqecrq"
+    ]
+   }
+  },
+  {
    "id": "emwhc2zq01p0i",
    "title": "Children's Ministry Christmas Lights Outing & Holy Night Express",
    "date": "2026-12-21",
