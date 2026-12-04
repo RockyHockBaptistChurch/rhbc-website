@@ -3722,7 +3722,14 @@
    "cat": "music"
   }
  ],
- "alert": null,
+ "alert": {
+  "kind": "cancel",
+  "title": "All services canceled due to weather.",
+  "details": "",
+  "url": "",
+  "urlText": "",
+  "until": "2026-12-05"
+ },
  "photos": [
   {
    "id": "phmvukd3sh0",
