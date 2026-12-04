@@ -597,16 +597,16 @@
    "cats": [
     "fellowship"
    ],
-   "cat": "fellowship",
-   "start": "16:30",
-   "end": "21:30",
-   "loc": "Multi-Purpose Building",
-   "desc": "Location: Rocky Hock Baptist Church\nGrade Groups & Game Times\nCo-Ed K-2: 4:30PM\nCo-Ed 3-5: 5:00PM\n6-8 Boys: 6:00PM\n6-12 Girls: 7:00PM\n9-12 Boys: 8:00PM",
-   "url": "",
    "auds": [
     "kids",
     "students"
-   ]
+   ],
+   "cat": "fellowship",
+   "start": "16:30",
+   "end": "",
+   "loc": "Multi-Purpose Building",
+   "desc": "Location: Rocky Hock Baptist Church\nGrade Groups & Game Times\nCo-Ed K-2: 4:30PM\nCo-Ed 3-5: 5:00PM\n6-8 Boys: 6:00PM\n6-12 Girls: 7:00PM\n9-12 Boys: 8:00PM",
+   "url": ""
   },
   {
    "id": "emw1ongpfyb1p",
