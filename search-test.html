@@ -4314,7 +4314,10 @@ $("saveBtn").onclick=async()=>{
    Every word typed must match (in any order); quotes, accents and dashes are ignored. Nothing is stored and nothing is sent anywhere. */
 var srchPages=null,srchSel=-1,srchMoreOpen=new Set(),srchLastFocus=null;
 const SRCH_STOP=new Set(["the","a","an","of","and","to","in","for","on","at","is","are","our","my","with","by","or","what","when","where","how"]);
-const SRCH_TRY=["Nursery","Christmas","Deep Dive","Wednesday","Revival","Luke","Baptist Men","Directions"];
+/* sample searches (Sam's choice, Option A): Nursery, Luke, Youth, two seasonal words, Deep Dive; only as many as fit on one line show
+   (all six on computers, the first four on phones), so the first seasonal word is the one phones see and is kept short */
+const SRCH_SEASON=[["01-01","New Year","Basketball"],["01-16","Basketball","Missions"],["03-01","Easter","Revival"],["05-01","Graduate","Mother’s Day"],["06-01","Camp","Father’s Day"],["07-01","Camp","Vacation Bible"],["08-01","Missions","Back to School"],["09-16","Revival","Missions"],["11-01","Revival","Thanksgiving"],["11-15","Advent","Christmas"],["12-26","Christmas","New Year"]];
+function srchTry(){const md=TODAY.slice(5);let s=SRCH_SEASON[0];for(const x of SRCH_SEASON)if(md>=x[0])s=x;return["Nursery","Luke","Youth",s[1],s[2],"Deep Dive"]}
 const srchNorm=t=>String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[‘’ʼ`´]/g,"'").replace(/[“”]/g,'"').replace(/[–—‑]/g,"-").toLowerCase();
 function srchWords(q){const all=srchNorm(q).replace(/[^a-z0-9':&-]+/g," ").split(" ").map(w=>w.replace(/^['-]+|['-]+$/g,"")).filter(Boolean);
   const keep=all.filter(w=>!SRCH_STOP.has(w));return keep.length?keep:all}
@@ -4449,7 +4452,7 @@ function srchStaffHits(words){
       go:()=>srchRoute("staff",()=>{const n=[...document.querySelectorAll("#staffList *")].find(x=>x.children.length===0&&x.textContent.trim()===p.name);if(n)srchFlash(n.closest(".staff,.card,article,li")||n.parentElement)})})}
   return out.sort((a,b)=>b.score-a.score);
 }
-const SRCH_GROUPS=[["pages","Pages",srchPageHits,"page"],["events","Calendar & Events",srchEventHits,"event"],["sermons","Worship Services",srchSermonHits,"service"],["bulletins","Bulletins",w=>srchDocHits(w,"bulletins"),"bulletin"],["newsletters","Newsletters",w=>srchDocHits(w,"newsletters"),"newsletter"],["staff","Our Staff",srchStaffHits,"person"]];
+const SRCH_GROUPS=[["pages","Pages",srchPageHits,"page","pages"],["events","Calendar & Events",srchEventHits,"event","events"],["sermons","Worship Services",srchSermonHits,"service","services"],["bulletins","Bulletins",w=>srchDocHits(w,"bulletins"),"bulletin","bulletins"],["newsletters","Newsletters",w=>srchDocHits(w,"newsletters"),"newsletter","newsletters"],["staff","Our Staff",srchStaffHits,"person","people"]];
 const SRCH_SHOW=4;
 const SRCH_PAGE_IC='<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.5h6.5L14 5v11.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.5 1.5V5H14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 function srchRow(r,words){
@@ -4466,13 +4469,13 @@ function srchRun(){
   const q=$("srchQ").value,body=$("srchBody");body.replaceChildren();srchSel=-1;$("srchClear").hidden=!q;
   const words=srchWords(q);
   if(!q.trim()||!words.length){
-    const tr=el("div",{className:"srch-try"});SRCH_TRY.forEach(t=>{const b=el("button",{type:"button",textContent:t});b.onclick=()=>{$("srchQ").value=t;srchMoreOpen.clear();srchRun();$("srchQ").focus()};tr.append(b)});
-    body.append(el("div",{className:"srch-hint"},el("p",{textContent:"Search pages, events, sermons, bulletins and newsletters. Try a name, a day, a book of the Bible or a speaker."}),tr));return}
+    const tr=el("div",{className:"srch-try"});srchTry().forEach(t=>{const b=el("button",{type:"button",textContent:t});b.onclick=()=>{$("srchQ").value=t;srchMoreOpen.clear();srchRun();$("srchQ").focus()};tr.append(b)});
+    body.append(el("div",{className:"srch-hint"},el("p",{textContent:"Search pages, events, sermons, bulletins and newsletters. Try a name, a day, a book of the Bible or a speaker."}),tr));srchFitTry();return}
   let total=0;
-  for(const [key,label,fn,noun] of SRCH_GROUPS){
+  for(const [key,label,fn,noun,nouns] of SRCH_GROUPS){
     let hits=[];try{hits=fn(words)}catch(e){hits=[]}
     if(!hits.length)continue;total+=hits.length;
-    const g=el("section",{className:"srch-grp"},el("h3",{},label,el("span",{textContent:hits.length+" "+noun+(hits.length===1?"":"s")})));
+    const g=el("section",{className:"srch-grp"},el("h3",{},label,el("span",{textContent:hits.length+" "+(hits.length===1?noun:nouns)})));
     const open=srchMoreOpen.has(key),shown=open?hits.slice(0,60):hits.slice(0,SRCH_SHOW);
     shown.forEach(r=>g.append(srchRow(r,words)));
     if(!open&&hits.length>SRCH_SHOW){const m=el("button",{type:"button",className:"srch-more",textContent:"Show All "+hits.length+" "+label+" →"});m.onclick=()=>{srchMoreOpen.add(key);srchRun();const h=[...$("srchBody").querySelectorAll(".srch-grp h3")].find(x=>x.firstChild.nodeValue===label);if(h)h.scrollIntoView({block:"start"})};g.append(m)}
@@ -4480,6 +4483,9 @@ function srchRun(){
     body.append(g)}
   if(!total)body.append(el("div",{className:"srch-none"},"Nothing found for ",el("b",{textContent:"“"+q.trim()+"”"}),". Check the spelling, try fewer words, or ",el("a",{href:"#contact",textContent:"contact the church office"}),"."));
 }
+/* keep the sample searches on one line: hide any that would wrap */
+function srchFitTry(){const tr=document.querySelector("#srchBody .srch-try");if(!tr)return;const b=[...tr.children];b.forEach(x=>x.hidden=false);if(!b.length)return;const top=b[0].offsetTop;b.forEach(x=>{if(x.offsetTop>top+2)x.hidden=true})}
+window.addEventListener("resize",()=>{if(!$("srch").hidden)srchFitTry()});
 function srchOpen(){
   const p=$("srch");if(!p.hidden)return;srchLastFocus=document.activeElement;closeMenus();
   p.hidden=false;document.body.classList.add("srch-open");srchMoreOpen.clear();srchRun();
