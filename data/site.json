@@ -3862,7 +3862,19 @@
    "dow": 3
   }
  ],
- "schedChanges": [],
+ "schedChanges": [
+  {
+   "id": "cmx97t9cwsfqr",
+   "date": "2026-12-06",
+   "mode": "some",
+   "ids": [
+    "wmvxceknqwzwr",
+    "deepdive",
+    "wmvxceknqecrq"
+   ],
+   "note": "Children's Christmas Musical"
+  }
+ ],
  "overrides": [],
  "bulletinSkip": [
   "RHBC Apparel Orders (last day)",
