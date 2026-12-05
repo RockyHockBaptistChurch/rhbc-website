@@ -467,9 +467,14 @@ a.card:hover{border-color:var(--muted)}
 .svc-list li.has-ed{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
 .svc-list .svc-ed{margin-right:14px}
 .svc-list li+li{border-top:1px solid var(--line)}
-.svc-item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;padding:14px 18px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.svc-item:hover{background:var(--wash)}
-.svc-item[aria-current="true"]{background:color-mix(in srgb,var(--brand-hi) 7%,var(--surface));box-shadow:inset 3px 0 0 var(--brand-hi)}
+.svc-list li{position:relative}
+.svc-item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;padding:14px 18px;color:inherit;text-align:left}
+/* the whole row plays the service: an invisible button covers it; the series link and Edit sit above it */
+.svc-hit{position:absolute;inset:0;z-index:1;width:100%;border:0;margin:0;padding:0;background:transparent;cursor:pointer;border-radius:0}
+.svc-hit:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.svc-list li:hover .svc-item{background:var(--wash)}
+.svc-list .svc-ed,.ser-link{position:relative;z-index:2}
+.svc-item.cur{background:color-mix(in srgb,var(--brand-hi) 7%,var(--surface));box-shadow:inset 3px 0 0 var(--brand-hi)}
 .svc-date{display:grid;justify-items:center;gap:0;width:44px;max-width:100%;justify-self:center;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg);padding-bottom:2px;font-variant-numeric:tabular-nums}
 .svc-date small{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .svc-date b{font-family:var(--display);font-weight:400;font-size:1.2rem;line-height:1.25;color:var(--ink)}
@@ -479,6 +484,11 @@ a.card:hover{border-color:var(--muted)}
 .svc-body .t{font-weight:600;line-height:1.35}
 .svc-body .ser{font-size:.84rem;font-weight:600;color:var(--muted);line-height:1.35}
 .svc-body .ser b{color:var(--brand-hi);font-weight:700}
+.ser-link,.lp-sermon a.ser-link{font:inherit;font-weight:700;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.ser-link:hover{color:var(--brand-hi);text-decoration-color:currentColor}
+.ser-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.ser-part{font-weight:600;white-space:nowrap}
+.svc-count .ser-full{font-weight:700;color:var(--ink)}
 .svc-body .m{font-size:.86rem;color:var(--muted)}
 .svc-body .now{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-hi)}
 .svc-side{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.84rem;white-space:nowrap}
@@ -1797,8 +1807,8 @@ body.srch-open{overflow:hidden}
       <h2 id="svcHead">Earlier Services</h2>
       <div class="svc-filters" role="search" aria-label="Find a service">
         <div class="svc-dp"><span class="svc-lab" id="svcDateLab">Date of service</span><button type="button" class="svc-dpbtn" id="svcDateBtn" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="svcDateLab svcDateBtn">Choose a Date…</button><div class="svc-pop" id="svcPop" role="dialog" aria-label="Choose a service date" hidden></div></div>
-        <label>Speaker<select id="svcBy"><option value="">All Speakers</option></select></label>
-        <label>Special service<select id="svcDay"><option value="">All Services</option></select></label>
+        <label>Speaker &amp; Series<select id="svcBy"><option value="">All Speakers &amp; Series</option></select></label>
+        <label>Special Service<select id="svcDay"><option value="">All Services</option></select></label>
       </div>
       <p class="svc-count" id="svcCount" aria-live="polite"></p>
       <ul class="svc-list" id="svcList"></ul>
@@ -3972,7 +3982,9 @@ function renderSermon(dk,live,label,bo){
   if(b.t)box.append(el("p",{className:"lp-day",textContent:b.t}));
   if(s.title)box.append(el("h3",{textContent:"“"+s.title+"”"}));
   /* skip the series line when the title already starts with the series name (sermons with no title of their own) */
-  if(s.series&&!(s.title||"").toLowerCase().startsWith(s.series.toLowerCase()))box.append(el("p",{className:"series"},el("b",{textContent:"Series:"})," "+s.series));
+  const sk=serKey(s),part=sk?serPart(sk,dk):0,has=sk&&SERIES[sk]&&SERIES[sk].n;
+  if(s.series&&!(s.title||"").toLowerCase().startsWith(s.series.toLowerCase()))box.append(el("p",{className:"series"},el("b",{textContent:"Series:"})," ",has?serLink(sk,s.series):s.series,part?el("span",{className:"ser-part",textContent:" · Part "+part}):""));
+  else if(has)box.append(el("p",{className:"series"},serLink(sk,"See the Whole Series"),part?el("span",{className:"ser-part",textContent:" · Part "+part}):""));
   if(dl.children.length)box.append(dl);
 }
 
@@ -4003,6 +4015,26 @@ function lastServiceKey(){
 }
 /* earlier services: data/services.json is written by a scheduled GitHub job that reads Vimeo */
 var SERVICES=[],picked=null,svcLimit=8;
+/* sermon series: SERIES[short name] = {full, by (the speaker who preached most of it), dates (oldest first), n (recordings)}.
+   Parts are numbered from the bulletins (every Sunday preached, recorded or not), so "Part 6" stays Part 6 when a recording is missing.
+   The Speaker & Series dropdown's value is a speaker's name, or "series:" + the short name */
+var SERIES={};
+function serKey(s){return s&&s.series?s.series.split(":")[0].trim():""}
+var SER_PRE="series:";
+function buildSeries(all){
+  const S={},add=(k,full,by,d)=>{const x=S[k]||(S[k]={full,byc:{},dates:new Set(),n:0});if(full.length>x.full.length)x.full=full;if(by)x.byc[by]=(x.byc[by]||0)+1;if(d)x.dates.add(d)};
+  (state.bulletins||[]).forEach(b=>{const k=serKey(b.s);if(k&&b.d)add(k,b.s.series.trim(),b.s.by,b.d.slice(0,10))});
+  all.forEach(v=>{const b=svcSermon(v),k=b&&serKey(b.s);if(!k)return;add(k,b.s.series.trim(),"",v.date);S[k].n++});
+  for(const k in S){const x=S[k];x.by=Object.keys(x.byc).sort((a,b)=>x.byc[b]-x.byc[a])[0]||"";x.dates=[...x.dates].sort()}
+  SERIES=S;
+}
+function serPart(k,d){const x=SERIES[k];if(!x)return 0;const i=x.dates.indexOf(d);return i<0?0:i+1}
+/* show one series in Earlier Services, oldest first, and scroll the list into view */
+function showSeries(k){const sel=$("svcBy");if(!SERIES[k])return;sel.value=SER_PRE+k;$("svcDay").value="";svcLimit=8;renderServices();
+  const h=$("svcHead");if(h&&h.scrollIntoView)h.scrollIntoView({behavior:"smooth",block:"start"})}
+/* a link (not a button) so a long series name wraps with the text around it */
+function serLink(k,text){const b=el("a",{href:"#worship",className:"ser-link",textContent:text});b.title="See every sermon in this series";
+  b.setAttribute("aria-label","See every sermon in the "+k+" series");b.onclick=e=>{e.preventDefault();e.stopPropagation();showSeries(k)};return b}
 /* Special Service filter groups: "First Sunday of Advent" … "Fourth Sunday of Advent" are one choice, "Advent";
    the full name still shows as the service's label */
 const spGroup=t=>/\bAdvent\b/i.test(t||"")?"Advent":t;
@@ -4028,12 +4060,16 @@ function renderServices(){
   const all=SERVICES.filter(validSvc),latest=latestSvc();
   wrap.hidden=!all.length;ul.replaceChildren();if(!all.length)return;
   fillSvcFilters(all);
-  const fBy=$("svcBy").value,fDay=$("svcDay").value;
-  const list=all.filter(v=>{const b=svcSermon(v);return(!fBy||(b&&b.s&&b.s.by===fBy))&&(!fDay||(b&&spGroup(b.t)===fDay))});
+  const fv=$("svcBy").value,fSer=fv.startsWith(SER_PRE)?fv.slice(SER_PRE.length):"",fBy=fSer?"":fv,fDay=$("svcDay").value;
+  let list=all.filter(v=>{const b=svcSermon(v);return(!fBy||(b&&b.s&&b.s.by===fBy))&&(!fSer||(b&&serKey(b.s)===fSer))&&(!fDay||(b&&spGroup(b.t)===fDay))});
+  /* a series reads in order: oldest first, all of it at once */
+  if(fSer){list=list.slice().reverse();svcLimit=Math.max(svcLimit,list.length)}
   const cnt=$("svcCount");cnt.replaceChildren();
-  if(fBy||fDay){cnt.append(list.length+(list.length===1?" service":" services")+(fBy?" with "+fBy:"")+(fDay?(fBy?", ":" for ")+fDay:"")+".");
+  if(fSer){const x=SERIES[fSer]||{full:fSer};cnt.append(list.length+(list.length===1?" service":" services")+" in the series ",el("span",{className:"ser-full",textContent:x.full}),(x.by?" with "+x.by:"")+(fDay?", "+fDay:"")+", oldest first.");
     const c=el("button",{type:"button",textContent:"Show All Services"});c.onclick=()=>{$("svcBy").value="";$("svcDay").value="";svcLimit=8;renderServices()};cnt.append(c)}
-  if(!list.length){ul.append(el("li",{className:"meta",style:"padding:16px 18px",textContent:"No services match. Try another speaker or special service."}))}
+  else if(fBy||fDay){cnt.append(list.length+(list.length===1?" service":" services")+(fBy?" with "+fBy:"")+(fDay?(fBy?", ":" for ")+fDay:"")+".");
+    const c=el("button",{type:"button",textContent:"Show All Services"});c.onclick=()=>{$("svcBy").value="";$("svcDay").value="";svcLimit=8;renderServices()};cnt.append(c)}
+  if(!list.length){ul.append(el("li",{className:"meta",style:"padding:16px 18px",textContent:"No services match. Try another speaker, series or special service."}))}
   const showingRecent=!picked&&/^r/.test(liveShown||"");
   list.slice(0,svcLimit).forEach(v=>{
     const b=svcSermon(v),s=(b&&b.s)||{},dt=fromKey(v.date);
@@ -4043,21 +4079,25 @@ function renderServices(){
     if(cur||b&&b.t)body.append(el("span",{className:"now"},[cur?"Now showing":"",b&&b.t?b.t:""].filter(Boolean).join(" · ")));
     body.append(el("span",{className:"t",textContent:s.title?"“"+s.title+"”":svcName(v)}));
     /* short series name (the part before the colon) under the title */
-    if(s.series&&!(s.title||"").toLowerCase().startsWith(s.series.toLowerCase()))body.append(el("span",{className:"ser"},el("b",{textContent:"Series:"})," "+s.series.split(":")[0].trim()));
+    /* tapping the series name lists the whole series; "Part 3" comes from the bulletins */
+    const sk=serKey(s),part=sk?serPart(sk,v.date):0;
+    if(sk&&!(s.title||"").toLowerCase().startsWith(s.series.toLowerCase()))body.append(el("span",{className:"ser"},el("b",{textContent:"Series:"})," ",serLink(sk,sk),part?el("span",{className:"ser-part",textContent:" · Part "+part}):""));
+    else if(sk&&!fSer)body.append(el("span",{className:"ser"},serLink(sk,"See the Whole Series"),part?el("span",{className:"ser-part",textContent:" · Part "+part}):""));
     const meta=[s.scr,s.by].filter(Boolean).join(" · ");if(meta)body.append(el("span",{className:"m",textContent:meta}));
     const side=el("span",{className:"svc-side"});if(v.dur)side.append(fmtDur(v.dur));side.insertAdjacentHTML("beforeend",PLAY_ICON);
-    const btn=el("button",{type:"button",className:"svc-item"},date,body,side);
-    btn.setAttribute("aria-label","Watch the "+longDate(v.date)+" service"+(s.title?": "+s.title:""));
+    const row=el("div",{className:"svc-item"+(cur?" cur":"")},date,body,side);
+    const btn=el("button",{type:"button",className:"svc-hit"});
+    btn.setAttribute("aria-label","Watch the "+longDate(v.date)+" service"+(s.title?": "+s.title:"")+(part?", "+sk+" part "+part:""));
     if(cur)btn.setAttribute("aria-current","true");
     btn.onclick=()=>{picked=v;setDateBtn(v);renderLive();renderServices();const p=$("livePlayer");if(p&&p.scrollIntoView)p.scrollIntoView({behavior:"smooth",block:"start"})};
-    const li=el("li",{},btn);
+    const li=el("li",{},btn,row);
     if(canEditFlag){const eb=el("button",{type:"button",className:"btn ghost small svc-ed",textContent:"Edit"});eb.setAttribute("aria-label","Edit details for the "+longDate(v.date)+" service");eb.onclick=e=>{e.stopPropagation();openSvcEdit(v)};li.classList.add("has-ed");li.append(eb)}
     ul.append(li);
   });
   const more=$("svcMore");more.hidden=list.length<=svcLimit;more.textContent="Show More ("+(list.length-svcLimit)+" Earlier)";
 }
 $("svcMore").onclick=()=>{svcLimit+=12;renderServices()};
-let svcFilled="",svcAll=[],dp={step:"y",y:"",m:-1},svEditing=null;
+let svcFilled="",svcByWant="",svcAll=[],dp={step:"y",y:"",m:-1},svEditing=null;
 function openSvcEdit(v){
   svEditing=v;const b=svcSermon(v),s=(b&&b.s)||{};
   $("sv-when").textContent=longDate(v.date)+", "+fromKey(v.date).getFullYear()+(isMorning(v)?"":" (evening)")+(v.dur?" · "+fmtDur(v.dur):"");
@@ -4119,17 +4159,25 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("svcPop").hidden
 addEventListener("hashchange",closeDp);
 function fillSvcFilters(all){
   const sig=all.length+"|"+all[0].id+"|"+(state.bulletins||[]).length;if(sig===svcFilled)return;svcFilled=sig;
+  if($("svcBy").value.startsWith(SER_PRE))svcByWant=$("svcBy").value;
   svcAll=all;
   /* speakers and special services from the matching bulletins */
   const fill=(sel,first,vals)=>{const k=sel.value;sel.replaceChildren(el("option",{value:"",textContent:first}));
     [...vals.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).forEach(([n,c])=>sel.append(el("option",{value:n,textContent:n+" ("+c+")"})));sel.value=vals.has(k)?k:""};
   const by=new Map(),day=new Map();
   all.forEach(v=>{const b=svcSermon(v);if(!b)return;if(b.s&&b.s.by)by.set(b.s.by,(by.get(b.s.by)||0)+1);if(b.t){const g=spGroup(b.t);day.set(g,(day.get(g)||0)+1)}});
-  fill($("svcBy"),"All Speakers",by);fill($("svcDay"),"All Services",day);
+  fill($("svcBy"),"All Speakers & Series",by);fill($("svcDay"),"All Services",day);
+  /* each speaker's series sit under the speaker's name, newest series first */
+  buildSeries(all);const sel=$("svcBy"),keep=svcByWant||"";svcByWant="";
+  Object.keys(SERIES).filter(k=>SERIES[k].n).sort((a,b)=>SERIES[b].dates.slice(-1)[0].localeCompare(SERIES[a].dates.slice(-1)[0])).forEach(k=>{
+    const x=SERIES[k],o=el("option",{value:SER_PRE+k,textContent:"\u00a0\u00a0\u00a0Series: "+k+" ("+x.n+")"});
+    const after=[...sel.options].find(op=>op.value===x.by);
+    if(after){let n=after.nextElementSibling;while(n&&n.value.startsWith(SER_PRE))n=n.nextElementSibling;sel.insertBefore(o,n)}else sel.append(o)});
+  if(keep&&[...sel.options].some(o=>o.value===keep))sel.value=keep;
   $("svcBy").closest("label").hidden=!by.size;$("svcDay").closest("label").hidden=!day.size;
 }
 $("svcBy").onchange=$("svcDay").onchange=()=>{svcLimit=8;renderServices()};
-fetch("data/services.json?v="+Math.floor(Date.now()/3e5),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.videos)){SERVICES=d.videos;liveShown=null;renderLive();renderServices()}}).catch(()=>{});
+fetch("data/services.json?v="+Math.floor(Date.now()/3e5),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.videos)){SERVICES=d.videos;liveShown=null;renderServices();renderLive()}}).catch(()=>{});
 let liveShown=null;
 function renderLive(){
   const ls=liveState(),bar=$("livebar"),pl=$("livePlayer"),L=state.live||{};
