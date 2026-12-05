@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <link rel="icon" href="images/logo.png">
-<title>TEST · Bulletin Events · Rocky Hock Baptist Church</title>
+<title>Rocky Hock Baptist Church</title>
 <meta name="description" content="Rocky Hock Baptist Church, 113 Rocky Hock Church Road, Edenton, NC. Sunday School 9:45 AM, Worship 11:00 AM.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,6 +130,19 @@ p{margin:0}
 .wrow .nrow-head .w-sum{font-weight:600;font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--ink);min-width:0;flex:1 1 220px;overflow-wrap:anywhere}
 .wrow .nrow-tools{flex:none}
 @media (max-width:520px){.wrow .w-fields{grid-template-columns:minmax(0,1fr)}}
+.min .min-sub{display:block;color:var(--ink);opacity:.72;font-weight:600;font-size:.84rem;margin:-4px 0 8px}
+.ps-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ps-head h2{margin-bottom:0}
+.ps-row{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:10px}
+.ps-row label{display:grid;gap:6px;font-size:.85rem;font-weight:600;grid-template-columns:minmax(0,1fr)}
+.ps-mode{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}
+.ps-mode label{display:flex;gap:6px;align-items:center;font-weight:600}
+.ps-prev{color:var(--muted);font-size:.84rem;white-space:pre-line}
+.ps-custom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ps-custom .full{grid-column:1/-1}
+.ps-custom textarea{min-height:64px}
+@media (max-width:520px){.ps-custom{grid-template-columns:minmax(0,1fr)}}
+sup.ord{font-size:.62em;line-height:0;vertical-align:super;margin-left:.02em}
 .nrow .nrow-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .nrow-tools{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
 .nrow .nrow-head{flex-wrap:wrap}
@@ -463,16 +476,20 @@ a.card:hover{border-color:var(--muted)}
 .svc-item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;padding:14px 18px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .svc-item:hover{background:var(--wash)}
 .svc-item[aria-current="true"]{background:color-mix(in srgb,var(--brand-hi) 7%,var(--surface));box-shadow:inset 3px 0 0 var(--brand-hi)}
-.svc-date{display:grid;justify-items:center;gap:1px;color:var(--brand-hi)}
+.svc-date{display:grid;justify-items:center;gap:0;width:44px;max-width:100%;justify-self:center;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg);padding-bottom:2px;font-variant-numeric:tabular-nums}
 .svc-date small{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.svc-date b{font-family:var(--display);font-weight:400;font-size:1.6rem;line-height:1}
+.svc-date b{font-family:var(--display);font-weight:400;font-size:1.2rem;line-height:1.25;color:var(--ink)}
+.svc-date small:first-child{width:100%;text-align:center;font-size:.6rem;padding:2px 0;color:var(--on-brand);background:var(--brand)}
+.svc-date small:last-child{font-size:.56rem;letter-spacing:.06em;color:var(--muted)}
 .svc-body{display:grid;gap:3px;min-width:0}
 .svc-body .t{font-weight:600;line-height:1.35}
+.svc-body .ser{font-size:.84rem;font-weight:600;color:var(--muted);line-height:1.35}
+.svc-body .ser b{color:var(--brand-hi);font-weight:700}
 .svc-body .m{font-size:.86rem;color:var(--muted)}
 .svc-body .now{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-hi)}
 .svc-side{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.84rem;white-space:nowrap}
 .svc-side svg{color:var(--brand-hi)}
-@media (max-width:640px){.svc-item{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:12px 14px}.svc-side{grid-column:2}.svc-date b{font-size:1.35rem}}
+@media (max-width:640px){.svc-item{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:12px 14px}.svc-side{grid-column:2}}
 .lp-note-btn{margin-left:8px;font:600 .86rem/1 var(--body);color:var(--brand-hi);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .lp-head.recent b{color:var(--muted)}
 .lp-rec b{color:var(--muted)!important;font-weight:700;text-transform:uppercase}
@@ -486,7 +503,8 @@ a.card:hover{border-color:var(--muted)}
 .lp-sermon .bref{font:600 .95rem/1.4 var(--body);color:var(--brand-hi);background:color-mix(in srgb,var(--brand-hi) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--brand-hi) 22%,transparent);border-radius:999px;padding:3px 12px;cursor:pointer}
 .lp-sermon .bref:hover,.lp-sermon .bref[aria-expanded="true"]{background:var(--brand-hi);color:var(--surface);border-color:var(--brand-hi)}
 .lp-sermon dl>div{align-items:center}
-.lp-sermon .series{font-size:.88rem;color:var(--muted);font-style:italic}
+.lp-sermon .series{font-size:.88rem;font-weight:600;color:var(--muted)}
+.lp-sermon .series b{color:var(--brand-hi);font-weight:700}
 .lp-sermon a{font-size:.92rem;font-weight:600}
 .serm-box{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 .serm-box legend{font-size:.85rem;font-weight:600;padding:0 6px}
@@ -589,6 +607,27 @@ a.card:hover{border-color:var(--muted)}
 .fsw[aria-pressed="true"]{color:var(--ink)}
 .fsw[aria-pressed="true"] .fsw-track{background:var(--brand-hi)}
 .fsw[aria-pressed="true"] .fsw-track::after{left:14px}
+.frow-dd{gap:8px 10px}
+.fdd{position:relative}
+.fdd-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .85rem/1 var(--body);cursor:pointer;white-space:nowrap}
+.fdd-btn::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:4px;opacity:.6}
+.fdd-btn[aria-expanded="true"]::after{transform:rotate(-135deg) translateY(-1px)}
+.fdd-lab{color:var(--muted);font-weight:600}
+.fdd-btn:hover{border-color:var(--muted)}
+.fdd-btn.on{border-color:color-mix(in srgb,var(--brand-hi) 55%,var(--line));background:color-mix(in srgb,var(--brand-hi) 8%,var(--surface))}
+.fdd-btn.on .fdd-val{color:var(--brand-hi)}
+.fdd-menu{position:fixed;z-index:40;width:min(270px,calc(100vw - 32px));max-height:calc(100vh - 24px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:6px;text-align:left}
+.fdd-menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.fdd-opt{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;color:var(--ink);padding:8px 10px;border-radius:6px;font:600 .9rem var(--body);cursor:pointer;text-align:left}
+.fdd-opt:hover,.fdd-opt:focus-visible{background:var(--wash)}
+.fdd-box{width:17px;height:17px;flex:none;border:1.5px solid var(--muted);border-radius:4px;display:grid;place-items:center}
+.fdd-opt[aria-pressed="true"] .fdd-box{background:var(--brand-hi);border-color:var(--brand-hi)}
+.fdd-opt[aria-pressed="true"] .fdd-box::after{content:"";width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.fdd-opt .cat-ic{color:var(--dot)}.fdd-opt .aud-ic{display:inline-flex;color:var(--brand-hi)}
+.fdd-foot{display:flex;justify-content:flex-end;padding:4px 4px 2px}
+.fclear{border:0;background:none;color:var(--brand-hi);font:600 .82rem var(--body);cursor:pointer;padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
+.fsw-row{gap:6px 14px}
+.fdd-btn:focus-visible,.fdd-opt:focus-visible,.fclear:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .fsw:focus-visible,.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .dow{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -620,8 +659,8 @@ a.card:hover{border-color:var(--muted)}
 .ag-date{display:grid;justify-items:center;align-content:start;gap:2px;padding-top:10px;text-align:center}
 .ag-date small{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .ag-date b{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1}
-.ag-day.today .ag-date b{color:var(--brand-hi)}
-.ag-day.today .ag-date small{color:var(--brand-hi)}
+.ag-day.today .ag-date b{background:var(--brand);color:var(--on-brand);width:46px;height:46px;display:grid;place-items:center;border-radius:50%;margin:2px 0}
+@media (max-width:640px){.ag-day.today .ag-date b{width:40px;height:40px}}
 .ag-day.past{opacity:.6}
 .ag-day .ev-list{margin:0}
 .ag-day .ev:first-child{border-top:0}
@@ -629,6 +668,47 @@ a.card:hover{border-color:var(--muted)}
 .ag-tools{display:flex;justify-content:flex-end;padding:14px 0 0}
 @media (max-width:640px){.agview{padding:0 14px 8px}.ag-day{grid-template-columns:52px minmax(0,1fr);gap:12px}.ag-date b{font-size:1.6rem}}
 .cal.agmode #dows,.cal.agmode #grid,.cal.agmode #dayPanel{display:none}
+.ag-none{list-style:none;color:var(--muted);padding:14px 0;font-size:.95rem}
+/* month boxes grow to fit every event (no "+ more") */
+.cell .pill{flex:none;white-space:normal;overflow-wrap:anywhere}
+.pill .pt{font-weight:700;margin-right:4px;font-variant-numeric:tabular-nums}
+/* week view: seven columns on wide screens, a list of days on phones */
+.wkview{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line)}
+.wk-col{border-right:1px solid var(--line);min-width:0;display:flex;flex-direction:column}
+.wk-col:last-child{border-right:0}
+.wk-head{display:grid;justify-items:center;gap:2px;padding:10px 4px;border-bottom:1px solid var(--line);background:transparent;border-top:0;border-left:0;border-right:0;color:inherit;font:inherit;cursor:pointer;width:100%}
+.wk-head:hover{background:var(--wash)}
+.wk-head small{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.wk-head b{font-family:var(--display);font-weight:400;font-size:1.6rem;line-height:1;width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
+.wk-col.today .wk-head b{background:var(--brand);color:var(--on-brand)}
+.wk-col.past{opacity:.65}
+.wk-evs{list-style:none;margin:0;padding:6px;display:grid;gap:6px;align-content:start}
+.wk-ev{border-radius:6px;padding:6px 7px;background:color-mix(in srgb,var(--cat) 13%,transparent);border-left:3px solid var(--cat);font-size:.78rem;line-height:1.3;min-width:0;cursor:pointer}
+.wk-ev.weekly{background:transparent;border-left-style:dotted}
+.wk-ev .t{display:block;font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.72rem}
+.wk-ev .n{display:block;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.wk-ev .l{display:block;color:var(--brand-hi);font-weight:700;font-size:.72rem}
+.wk-ev .w{display:block;color:var(--muted);font-size:.72rem;overflow-wrap:anywhere}
+.wk-none{color:var(--muted);font-size:.78rem;padding:8px 4px;text-align:center}
+@media (max-width:900px){
+  .wkview{grid-template-columns:minmax(0,1fr)}
+  .wk-col{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:64px minmax(0,1fr)}
+  .wk-col:last-child{border-bottom:0}
+  .wk-head{border-bottom:0;align-content:start;padding:12px 4px}
+  .wk-evs{padding:10px 12px 10px 0}
+  .wk-ev{font-size:.88rem}.wk-ev .t,.wk-ev .l,.wk-ev .w{font-size:.8rem}
+  .wk-none{text-align:left;padding:14px 0}
+}
+/* day view: the whole day, grouped into Morning, Afternoon and Evening */
+.dyview{padding:4px 20px 12px}
+.dy-sec{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;border-bottom:1px solid var(--line);padding:6px 0}
+.dy-sec:last-of-type{border-bottom:0}
+.dy-sec>h4{margin:0;padding-top:16px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dy-sec .ev:first-child{border-top:0}
+.dy-sec .ev-list{margin:0}
+@media (max-width:640px){.dyview{padding:0 14px 8px}.dy-sec{grid-template-columns:minmax(0,1fr);gap:0}.dy-sec>h4{padding-top:14px}}
+.cal-bar h3 .wk-yr{color:var(--muted);font-weight:400}
+@media (max-width:640px){.seg button{padding:9px 4px}}
 .cal.agmode .agenda{grid-template-columns:minmax(0,1fr)}
 .agenda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;min-width:0}
 @media (max-width:860px){.agenda{grid-template-columns:minmax(0,1fr);gap:16px}}
@@ -924,14 +1004,69 @@ textarea{min-height:84px;resize:vertical}
   --c-worship:#2F5C8A; --c-kids:#C2602C; --c-students:#7A4E9E; --c-adults:#2E7A57; --c-missions:#A87720; --c-music:#A93D57; --c-fellowship:#3F7880; --c-bible:#2E7A57; --c-prayer:#7A4E9E; --c-outreach:#C2602C; --c-meetings:#5F6B7A;
   --m-worship:#1D5FC4; --m-bible:#2F7D1E; --m-music:#C2187A; --m-missions:#9A5B00; --m-fellowship:#780374; --m-prayer:#7B2FD0; --m-outreach:#00838F; --m-meetings:#52525B;
 }
+
+/* ---------- site search (header button + search panel) ---------- */
+.srch-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;min-width:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:600 .92rem/1 var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent;order:2;flex:none}
+.srch-btn:hover{border-color:var(--muted);background:var(--wash)}
+.srch-btn svg{flex:none}
+.top .nav{order:1}
+@media (max-width:980px){.srch-btn{order:0}.srch-btn .sb-l{display:none}.srch-btn{padding:0;width:42px}}
+@media (min-width:981px) and (max-width:1120px){.srch-btn .sb-l{display:none}.srch-btn{padding:0;width:42px}}
+.srch{position:fixed;inset:0;z-index:40;background:rgb(20 18 22 / .55);display:flex;justify-content:center;align-items:flex-start;padding:max(6vh,env(safe-area-inset-top,0px)) 16px 16px;overscroll-behavior:contain}
+.srch-box{width:min(720px,100%);max-height:calc(100dvh - 12vh);display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 60px rgb(0 0 0 / .35);overflow:hidden}
+.srch-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.srch-head svg{flex:none;color:var(--muted)}
+.srch-head input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:500 1.1rem/1.3 var(--body);padding:8px 2px;outline:none}
+.srch-head input::-webkit-search-cancel-button{display:none}
+.srch-head input:focus-visible{outline:none}
+.srch-clear{border:0;background:transparent;color:var(--muted);font:600 .85rem/1 var(--body);padding:8px;cursor:pointer;border-radius:6px}
+.srch-clear:hover{background:var(--wash);color:var(--ink)}
+.srch-x{flex:none}
+.srch-body{overflow:auto;padding:6px 0 12px;-webkit-overflow-scrolling:touch}
+.srch-hint{padding:16px 18px;color:var(--muted);font-size:.95rem;display:grid;gap:12px}
+.srch-hint p{margin:0}
+.srch-try{display:flex;flex-wrap:wrap;gap:8px}
+.srch-try button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;font:600 .85rem/1 var(--body);cursor:pointer}
+.srch-try button:hover{border-color:var(--muted)}
+.srch-grp{padding:6px 8px 4px}
+.srch-grp h3{font:700 .74rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--brand-hi);margin:10px 10px 6px;display:flex;justify-content:space-between;gap:8px}
+.srch-grp h3 span{color:var(--muted);font-weight:600;letter-spacing:.02em;text-transform:none}
+.srch-res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:start;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);text-decoration:none;padding:10px;border-radius:8px;cursor:pointer;font:inherit}
+.srch-res:hover,.srch-res:focus-visible{background:var(--wash);outline:none}
+.srch-res:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.srch-ic{grid-row:span 3;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--wash);color:var(--brand-hi);font:700 .7rem/1 var(--body);text-align:center}
+.srch-ic.dt{background:var(--brand);color:var(--on-brand);flex-direction:column;line-height:1}
+.srch-ic.dt small{font-size:.56rem;letter-spacing:.04em;text-transform:uppercase;opacity:.9}
+.srch-ic.dt b{font-size:.92rem}
+.srch-t{font-weight:600;font-size:.98rem;line-height:1.3;overflow-wrap:anywhere}
+.srch-s{font-size:.84rem;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
+.srch-n{font-size:.86rem;line-height:1.4;color:var(--ink);opacity:.85;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.srch mark,.srch-flash mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;border-radius:2px;padding:0 1px}
+.srch-more{margin:2px 10px 4px;border:0;background:transparent;color:var(--brand-hi);font:600 .88rem/1 var(--body);padding:8px 0;cursor:pointer}
+.srch-more:hover{text-decoration:underline}
+.srch-none{padding:22px 18px;color:var(--muted)}
+.srch-none b{color:var(--ink)}
+.srch-foot{border-top:1px solid var(--line);padding:9px 16px;font-size:.78rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.srch-foot kbd{font:600 .74rem/1 var(--body);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:2px 5px;background:var(--bg)}
+@media (max-width:640px){
+  .srch{padding:0;align-items:stretch}
+  .srch-box{max-height:none;height:100dvh;border-radius:0;border:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .srch-foot{display:none}
+}
+@keyframes srchFlash{0%,35%{background:color-mix(in srgb,var(--gold) 30%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 30%,transparent)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+.srch-flash{animation:srchFlash 2.6s ease-out 1;border-radius:6px}
+@media (prefers-reduced-motion: reduce){.srch-flash{animation:none;outline:3px solid color-mix(in srgb,var(--gold) 60%,transparent);outline-offset:3px}}
+body.srch-open{overflow:hidden}
+@media print{.srch-btn,.srch{display:none!important}}
 </style>
 
-<div id="testBanner" style="background:#D4A017;color:#1d1b1f;font:14px/1.4 system-ui,sans-serif;padding:10px 14px;text-align:center"><b>TEST SITE · Events From a Bulletin</b> · Sign in, go to Bulletins, press + Add Bulletin and upload this week’s bulletin. After Add, pick the events to add. Nothing is published until you press Save Changes, and saving here updates the real site.</div><style>@media print{#testBanner{display:none!important}}</style>
+<div id="testBanner" style="background:#D4A017;color:#1d1b1f;font:14px/1.4 system-ui,sans-serif;padding:10px 14px;text-align:center"><b>TEST SITE · Events From a Bulletin</b> · Sign in, go to Bulletins, press + Add Bulletin and upload this week’s bulletin. After Add, pick the events to add. Existing bulletins have Find New Events in their Edit box. Nothing is published until you press Save Changes, and saving here updates the real site.</div><style>@media print{#testBanner{display:none!important}}</style>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Rocky Hock Baptist Church home">
       <img class="lg-light" src="images/logo-wide.png" alt="Rocky Hock Baptist Church" width="590" height="216"><img class="lg-dark" src="images/logo-wide-dark.png" alt="Rocky Hock Baptist Church" width="590" height="216">
     </a>
+    <button type="button" class="srch-btn" id="srchBtn" aria-label="Search the Website" aria-haspopup="dialog" aria-controls="srch" title="Search (press /)"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span class="sb-l">Search</span></button>
     <input type="checkbox" id="navToggle" class="nav-toggle" aria-controls="nav" aria-label="Show menu">
     <label for="navToggle" class="menu-btn" id="menuBtn" aria-hidden="true">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path class="l1" d="M2 4.5h14"/><path class="l2" d="M2 9h14"/><path class="l3" d="M2 13.5h14"/></svg>
@@ -969,6 +1104,19 @@ textarea{min-height:84px;resize:vertical}
 <a class="livebar" id="livebar" href="#worship" hidden><span class="ldot" aria-hidden="true"></span><b>LIVE NOW</b><span class="lt" id="liveText">Sunday worship is streaming</span><span class="lgo">Watch on our website →</span></a>
 <div class="notice" id="notice" hidden></div>
 
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Search the Website" hidden>
+  <div class="srch-box">
+    <div class="srch-head">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <input type="search" id="srchQ" placeholder="Search Pages, Events, Sermons, Bulletins…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search" aria-controls="srchBody">
+      <button type="button" class="srch-clear" id="srchClear" hidden>Clear</button>
+      <button type="button" class="btn ghost small srch-x" id="srchClose">Close</button>
+    </div>
+    <div class="srch-body" id="srchBody" aria-live="polite"></div>
+    <div class="srch-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> Move</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span><span><kbd>/</kbd> Search From Any Page</span></div>
+  </div>
+</div>
+
 <main>
 <!-- ============ HOME ============ -->
 <div class="view" data-route="home">
@@ -977,7 +1125,7 @@ textarea{min-height:84px;resize:vertical}
       <div class="hero-copy">
         <svg class="hero-logo" viewBox="0 0 1544 699" role="img" aria-label="Rocky Hock Baptist Church, Edenton, North Carolina" xmlns="http://www.w3.org/2000/svg"><g font-family="'Open Sans',sans-serif" style="font-stretch:75%"><text x="0" y="207" font-size="273" font-weight="700" class="hl-name">Rocky Hock</text><text x="0" y="511" font-size="273" font-weight="700" class="hl-name">Baptist Church</text><text x="0.0 65.9 142.0 207.9 288.7 353.7 432.7 513.6 602.2 683.0 762.0 833.8 898.8 1013.9 1083.9 1155.8 1227.6 1306.6 1370.2 1421.9 1502.8" y="696" font-size="84" font-weight="600" class="hl-sub">EDENTON,NORTHCAROLINA</text></g></svg>
         <h1>Come grow in <em>God’s Word.</em></h1>
-        <p class="lede">A church family nine miles north of Edenton, gathering since 1835. Our mission is to magnify Christ and make disciples of all people, and there’s a seat for you this Sunday.</p>
+        <p class="lede">We’re a welcoming church family just north of Edenton, faithfully worshiping together since 1835. Whether you’re exploring Christianity for the first time or looking for a place to call home, there’s a seat saved for you this Sunday.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#welcome">Plan Your Visit</a>
           <a class="btn ghost" href="#calendar">See What’s Coming Up</a>
@@ -994,7 +1142,7 @@ textarea{min-height:84px;resize:vertical}
   <section class="band" aria-labelledby="nextHead">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">On the calendar</p><h2 id="nextHead">Coming up at RHBC</h2></div>
+        <div><p class="eyebrow">On the calendar</p><h2 id="nextHead">Coming Up at RHBC</h2></div>
         <a class="btn ghost" href="#calendar">Full Calendar</a>
       </div>
       <div class="nextup" id="nextUp"></div>
@@ -1004,7 +1152,7 @@ textarea{min-height:84px;resize:vertical}
   <section class="band wash" aria-labelledby="visitHead">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Weekly schedule</p><h2 id="visitHead">Plan Your Visit</h2><p class="lede">Come as you are. A greeter will meet you at the door, and there’s a nursery for little ones on Sundays and Wednesdays.</p></div>
+        <div><p class="eyebrow">Weekly schedule</p><h2 id="visitHead">Plan Your Visit</h2><p class="lede">Come as you are. A greeter or usher will meet you at the door to help you find your way around. If you have any questions—from finding the nursery for your little ones to locating the sanctuary—just ask. We want you to feel at home.</p></div>
         <div class="linkrow"><button class="btn ghost ms-edit" type="button" hidden>Manage Schedule</button><a class="btn ghost" href="#schedule">Full Schedule</a><a class="btn ghost" href="#directions">Directions</a></div>
       </div>
       <div class="week" data-weekly></div>
@@ -1013,14 +1161,14 @@ textarea{min-height:84px;resize:vertical}
 
   <section class="band" aria-labelledby="minHead">
     <div class="wrap">
-      <div class="sec-head"><div><p class="eyebrow">Get connected</p><h2 id="minHead">A place for every age</h2></div><a class="btn ghost" href="#ministries">All Ministries</a></div>
+      <div class="sec-head"><div><p class="eyebrow">Get connected</p><h2 id="minHead">A Place for Every Age</h2></div><a class="btn ghost" href="#ministries">All Ministries</a></div>
       <div class="mins">
-        <article class="min"><h3>Foundations Kids</h3><p>Sunday School, Children’s Church, and GAs, RAs and Mission Friends on Wednesdays.</p><a href="#kids">Foundations Kids →</a></article>
-        <article class="min"><h3>Vertical Students</h3><p>Middle and high schoolers meet Sunday and Wednesday evenings to grow toward God together.</p><a href="#students">Vertical Students →</a></article>
-        <article class="min"><h3>Adults & Senior Adults</h3><p>Sunday School, Deep Dive, Worship Seeds, and Young at Heart on Tuesday mornings.</p><a href="#adults">Adult Ministries →</a></article>
-        <article class="min"><h3>Music</h3><p>Sanctuary Choir, Heaven’s Bells handbells, Praise Band and children’s choirs.</p><a href="#music">Music Ministry →</a></article>
-        <article class="min"><h3>Missions</h3><p>Baptist Men, Baptist Women, the Prayer Shawl ministry and the Joy Group.</p><a href="#missions">Our Missions →</a></article>
-        <article class="min"><h3>Special Events</h3><p>CentriFuge and CentriKid camps, church league basketball, and more.</p><a href="#special-events">Special Events →</a></article>
+        <article class="min"><h3>Foundations Kids</h3><small class="min-sub">Nursery – 5th Grade</small><p>A place where kids feel safe, loved, and excited to learn about Jesus, built on the solid foundation of God’s Word.</p><a href="#kids">Foundations Kids →</a></article>
+        <article class="min"><h3>Vertical Students</h3><small class="min-sub">Middle & High School Youth</small><p>A place for teenagers to ask tough questions, build real friendships, and learn what it means to follow Jesus.</p><a href="#students">Vertical Students →</a></article>
+        <article class="min"><h3>Adults & Senior Adults</h3><small class="min-sub">Sunday School, Deep Dive, Worship Seeds & Young at Heart</small><p>Whatever season of life you’re in, you don’t have to walk it alone.</p><a href="#adults">Adult Ministries →</a></article>
+        <article class="min"><h3>Music</h3><small class="min-sub">Sanctuary Choir, Heaven’s Bells, Praise Band & Children’s Choirs</small><p>Worship God in sincerity and in truth, with excellence, through many musical styles.</p><a href="#music">Music Ministry →</a></article>
+        <article class="min"><h3>Missions</h3><small class="min-sub">Baptist Men, Baptist Women, Prayer Shawl & Joy Group</small><p>Bringing glory to God in our community and around the world.</p><a href="#missions">Our Missions →</a></article>
+        <article class="min"><h3>Special Events</h3><small class="min-sub">CentriFuge & CentriKid Camps, Church League Basketball & More</small><p>Camps, leagues and gatherings throughout the year.</p><a href="#special-events">Special Events →</a></article>
       </div>
     </div>
   </section>
@@ -1051,10 +1199,10 @@ textarea{min-height:84px;resize:vertical}
       <div class="cal-main">
         <div class="cal-bar">
           <h3 id="monthLabel" aria-live="polite"></h3>
-          <div class="seg" role="group" aria-label="Calendar view"><button type="button" id="vMonth" aria-pressed="true">Full Calendar</button><button type="button" id="vAgenda" aria-pressed="false">Agenda</button></div>
-          <button class="iconbtn" id="prevM" type="button" aria-label="Previous month"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="seg" role="group" aria-label="Calendar view"><button type="button" id="vMonth" aria-pressed="true">Month</button><button type="button" id="vWeek" aria-pressed="false">Week</button><button type="button" id="vDay" aria-pressed="false">Day</button><button type="button" id="vAgenda" aria-pressed="false">Agenda</button></div>
+          <button class="iconbtn" id="prevM" type="button" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button class="btn ghost small" id="todayBtn" type="button">Today</button>
-          <button class="iconbtn" id="nextM" type="button" aria-label="Next month"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="iconbtn" id="nextM" type="button" aria-label="Next"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="filters" id="filters" role="group" aria-label="Filter by ministry"></div>
         <div class="grid" id="dows"></div>
@@ -1070,7 +1218,7 @@ textarea{min-height:84px;resize:vertical}
           <ul class="ev-list" id="dayList"></ul>
         </div>
         <div class="panel">
-          <p class="eyebrow">Next eight weeks</p>
+          <p class="eyebrow">Next Four Weeks</p>
           <ul class="ev-list" id="upList"></ul>
         </div>
       </div>
@@ -1080,7 +1228,7 @@ textarea{min-height:84px;resize:vertical}
 
 <!-- ============ ABOUT ============ -->
 <div class="view" data-route="about" data-sec="about" data-title="About Us" hidden>
-  <section class="phero"><div class="wrap"><p class="eyebrow">About Us</p><h1>About Rocky Hock Baptist</h1><p class="lede">A Southern Baptist congregation that wants to be vibrant and intentional about following Jesus Christ.</p></div></section>
+  <section class="phero"><div class="wrap"><p class="eyebrow">About Us</p><h1>About Rocky Hock Baptist</h1><p class="lede">A Southern Baptist church family striving to follow Jesus Christ with intentional faith, and helping others do the same.</p></div></section>
   <div class="wrap pbody"><div class="prose">
     <p>Rocky Hock Baptist Church cooperates with the Southern Baptist Convention nationally and the Baptist State Convention of North Carolina, and partners with like-minded churches in the Chowan Baptist Association.</p>
     <div class="cards">
@@ -1095,27 +1243,27 @@ textarea{min-height:84px;resize:vertical}
 </div>
 
 <div class="view" data-route="welcome" data-sec="about" data-title="Welcome" hidden>
-  <section class="phero"><div class="wrap"><p class="eyebrow">About Us</p><h1>Welcome</h1><p class="lede">We’re glad you’re thinking about visiting, and we hope to see you soon.</p></div></section>
+  <section class="phero"><div class="wrap"><p class="eyebrow">About Us</p><h1>Welcome</h1><p class="lede">We’re so glad you’re here.</p></div></section>
   <div class="wrap pbody"><div class="prose">
-    <p>God has called us to go and make disciples who live deeper in Christ. Whether you’ve been in church all your life or you’re just curious, you’re welcome here.</p>
+    <p>Whether you’ve been in church your whole life or you’re just curious about faith, you’re welcome here. God has called us to make disciples who live deeper in Christ, and we’d love for you to be part of that journey.</p>
     <h2>Your First Sunday</h2>
     <div class="facts">
       <div class="fact"><b>Sunday School</b><span data-wk="ss" data-fmt="time">9:45 AM</span><small>Classes for every age</small></div>
-      <div class="fact"><b>Worship</b><span data-wk="worship" data-fmt="time">11:00 AM</span><small>Children’s Church for age 2 – 5th grade</small></div>
+      <div class="fact"><b>Worship</b><span data-wk="worship" data-fmt="time">11:00 AM</span><small>Children’s Church for Age 3 – 5th Grade</small></div>
       <div class="fact"><b>Nursery</b><span>Sundays & Wednesdays</span><small>Birth through toddler</small></div>
     </div>
-    <p>A greeter or usher will meet you when you arrive and help you find your way. Have a question? Just ask; we’re happy to help.</p>
-    <h2>Let Us Know You Visited</h2>
-    <p>Fill out a Connection Card from the back of any pew or the welcome desk. Hand it to a volunteer or the pastor, or drop it in the offering plate. You can also fill one out online.</p>
+    <p>Come as you are. A greeter or usher will meet you at the door to help you find your way around. If you have any questions—from finding the nursery for your little ones to locating the sanctuary—just ask. We want you to feel at home.</p>
+    <h2>We’d Love to Connect</h2>
+    <p>Thank you for visiting! Please fill out a Connection Card located on the back of any pew or at our welcome desk. You can hand it to our pastor, pass it to a volunteer, or simply drop it in the offering plate. Prefer to connect digitally? Use the Online Connection Card button below.</p>
     <div class="linkrow"><a class="btn primary" href="https://rhbce.sharefaithconnect.com/external/form/3c34d032-a6b2-4118-8ce7-8dfbeb736ad6" target="_blank" rel="noopener">Online Connection Card</a><a class="btn ghost" href="#directions">Get Directions</a></div>
   </div><aside class="side"></aside></div>
 </div>
 
 <div class="view" data-route="beliefs" data-sec="about" data-title="Our Beliefs" hidden>
-  <section class="phero"><div class="wrap"><p class="eyebrow">About Us</p><h1>Our Beliefs</h1><p class="lede">What we hold to be true, with the Scripture behind each conviction.</p></div></section>
+  <section class="phero"><div class="wrap"><p class="eyebrow">About Us</p><h1>Our Beliefs</h1><p class="lede">What we hold to be true, and the Scripture behind each conviction.</p></div></section>
   <div class="wrap pbody"><div class="prose">
     <p class="bel-intro">We believe…</p>
-    <p class="note" style="margin-top:-8px">Hover over or tap a verse to read it. Scripture quotations are from the King James Version.</p>
+    <p class="note" style="margin-top:-8px">Explore the foundation of our faith below. Hover over or tap any verse to read it.</p>
     <div class="bel-groups">
       <section class="bel-group"><h2>The Scriptures</h2><ul>
         <li><span>The Bible is the inspired Word of God, without error and complete.</span><div class="refs"><button type="button" class="bref" data-ref="2 Timothy 3:16" aria-haspopup="dialog" aria-expanded="false">2 Timothy 3:16</button><button type="button" class="bref" data-ref="Revelation 22:18–19" aria-haspopup="dialog" aria-expanded="false">Revelation 22:18–19</button></div></li>
@@ -1148,7 +1296,7 @@ textarea{min-height:84px;resize:vertical}
 <div class="view" data-route="mission" data-sec="about" data-title="Our Mission" hidden>
   <section class="phero"><div class="wrap"><p class="eyebrow">About Us</p><h1>Our Mission</h1></div></section>
   <div class="wrap pbody"><div class="prose">
-    <p class="mission">The mission of Rocky Hock Baptist Church is to magnify Christ and make disciples <span>of all people.</span></p>
+    <p class="mission">Our mission is simple but profound: to magnify Christ and make disciples <span>of all people.</span></p>
     <blockquote>Therefore everyone who hears these words of Mine and acts on them, may be compared to a wise man who built his house on the rock.<cite>Matthew 7:24</cite></blockquote>
     <div class="linkrow"><a class="btn ghost" href="#beliefs">Our Beliefs</a><a class="btn ghost" href="#ministries">Find Your Ministry</a></div>
   </div><aside class="side"></aside></div>
@@ -1291,7 +1439,7 @@ textarea{min-height:84px;resize:vertical}
 </div>
 
 <div class="view" data-route="staff" data-sec="about" data-title="Our Staff" hidden>
-  <section class="phero"><div class="wrap"><p class="eyebrow">About Us</p><h1>Our Staff</h1><div class="linkrow"><button class="btn ghost edit-toggle" type="button" data-label="Edit Staff" hidden>Edit Staff</button></div></div></section>
+  <section class="phero"><div class="wrap"><p class="eyebrow">About Us</p><h1>Our Staff</h1><p class="lede">Take a moment to meet our staff below. They are here to serve you, pray with you, and help you grow in your walk with Christ. Please don’t hesitate to reach out to any of them if you need prayer, guidance, or support.</p><div class="linkrow"><button class="btn ghost edit-toggle" type="button" data-label="Edit Staff" hidden>Edit Staff</button></div></div></section>
   <div class="wrap pbody"><div class="prose">
     <div class="editor-tools"><button class="btn primary" type="button" id="addStaff">+ Add Staff Member</button></div>
     <div id="staffList" style="display:grid;gap:18px"></div>
@@ -1300,7 +1448,7 @@ textarea{min-height:84px;resize:vertical}
 </div>
 
 <div class="view" data-route="schedule" data-sec="about" data-title="Our Schedule" hidden>
-  <section class="phero"><div class="wrap"><p class="eyebrow">About Us</p><h1>Our Schedule</h1><p class="lede">A nursery is provided for Sunday and Wednesday services.</p><div class="linkrow"><button class="btn ghost ms-edit" type="button" hidden>Manage Schedule</button></div></div></section>
+  <section class="phero"><div class="wrap"><p class="eyebrow">About Us</p><h1>Our Schedule</h1><p class="lede">Church is more than just a Sunday morning service—it’s a community doing life together. From our main Sunday worship to our midweek Bible studies, youth groups, and senior adult gatherings, there are multiple opportunities to connect throughout the week. Find the times that work best for you and your family below.</p><div class="linkrow"><button class="btn ghost ms-edit" type="button" hidden>Manage Schedule</button></div></div></section>
   <div class="wrap pbody"><div class="prose">
     <div class="week" data-weekly></div>
     <div class="week" data-monthly hidden></div>
@@ -1327,7 +1475,7 @@ textarea{min-height:84px;resize:vertical}
 
 <!-- ============ MINISTRIES ============ -->
 <div class="view" data-route="ministries" data-sec="ministries" data-title="Our Ministries" hidden>
-  <section class="phero"><div class="wrap"><p class="eyebrow">Our ministries</p><h1>A place for every age</h1><p class="lede">Ministry drives everything we do. Every member, of every age, is invited to live out their faith by sharing the Gospel and helping people where they are.</p></div></section>
+  <section class="phero"><div class="wrap"><p class="eyebrow">Our ministries</p><h1>A Place for Every Age</h1><p class="lede">Ministry drives everything we do. Every member, of every age, is invited to live out their faith by sharing the Gospel and helping people where they are.</p></div></section>
   <div class="wrap pbody"><div class="prose">
     <div class="cards">
       <a class="card" href="#kids"><b>Foundations Kids</b><span>Nursery through 5th grade.</span></a>
@@ -1341,30 +1489,25 @@ textarea{min-height:84px;resize:vertical}
 </div>
 
 <div class="view" data-route="kids" data-sec="ministries" data-title="Foundations Kids" hidden>
-  <section class="phero"><div class="wrap"><p class="eyebrow">Our ministries</p><h1>Foundations Kids</h1><p class="lede">A place where children learn the basics of the faith on a rock-solid foundation in Christ’s teaching.</p></div></section>
+  <section class="phero"><div class="wrap"><p class="eyebrow">Our ministries</p><h1>Foundations Kids</h1><p class="lede">We want church to be a place where kids feel safe, loved, and excited to learn about Jesus. In Foundations Kids, we partner with parents to build a lifelong faith on the solid foundation of God’s Word, and have a lot of fun along the way.</p></div></section>
   <div class="wrap pbody"><div class="prose">
-    <blockquote>Everyone who hears these words of Mine and acts on them may be compared to a wise man who built his house on the rock.<cite>Matthew 7:24</cite></blockquote>
-    <p>Our name comes from the parable of the wise and foolish builders. In the Foundations logo, the evergreen stands for growth, its roots reach down to the Rock, and three upward arrows represent the Father, Son and Holy Spirit.</p>
-    <h2>Sunday mornings</h2>
+    <p>Our name, Foundations, comes from Jesus’ story of the wise builder, who built his house on the rock. We want every child’s faith built on that same solid foundation: God’s Word. Whether your family has been in church for years or is just getting started, your kids belong here.</p>
+    <div class="ps-head"><h2>When We Meet</h2><button class="btn ghost small ps-edit" type="button" data-page="kids" hidden>Edit When We Meet</button></div>
+    <div class="week" data-pagesched="kids"></div>
+    <h2>Nursery</h2>
+    <p>Nursery is available for Birth – Age 2 during these services:</p>
     <div class="facts">
-      <div class="fact"><b>Sunday School</b><span data-wk="ss" data-fmt="time">9:45 AM</span><small>A class for each age or grade</small></div>
-      <div class="fact"><b>Nursery</b><span>Birth – toddler</span><small>During Sunday School and worship</small></div>
-      <div class="fact"><b>Children’s Church</b><span data-wk="worship" data-fmt="time">11:00 AM</span><small>Ages 3–4 in Room 411; K–3 in Rooms 417/418</small></div>
-    </div>
-    <p>Children are dismissed from the worship service to Children’s Church and picked up in their classrooms afterward.</p>
-    <h2>Evenings</h2>
-    <div class="facts">
-      <div class="fact"><b>Sunday</b><span data-wk="deepdive" data-fmt="time">6:00 PM</span><small>Deep Dive children’s ministry, Multi-Purpose Building</small></div>
-      <div class="fact"><b>GAs & RAs</b><span>Wednesday</span><small>Girls in Action and Royal Ambassadors, grades 1–5</small></div>
-      <div class="fact"><b>Mission Friends</b><span>Wednesday</span><small>Ages 3–4, Room 406</small></div>
+      <div class="fact"><b>Sunday Morning</b><span data-wk="worship" data-fmt="time">11:00 AM</span><small>During Morning Worship</small></div>
+      <div class="fact"><b>Sunday Evening</b><span data-wk="deepdive" data-fmt="time">6:00 PM</span><small>During Deep Dive</small></div>
+      <div class="fact"><b>Wednesday Evening</b><span data-wk="seeds" data-fmt="time">7:00 PM</span><small>During Worship Seeds</small></div>
     </div>
     <h2>More for Kids</h2>
     <div class="cards">
-      <a class="card" href="#kids-ga"><b>Girls in Action</b><span>Missions for girls, grades 1–5.</span></a>
-      <a class="card" href="#kids-ra"><b>Royal Ambassadors</b><span>Missions for boys, grades 1–5.</span></a>
-      <a class="card" href="#kids-mf"><b>Mission Friends</b><span>Preschoolers, ages 3–4.</span></a>
-      <a class="card" href="#kids-bible-drill"><b>Bible Drill</b><span>Learning God’s Word, grades 3–6.</span></a>
-      <a class="card" href="#kids-remind"><b>Remind Text Alerts</b><span>Children’s Ministry updates by text.</span></a>
+      <a class="card" href="#kids-ga"><b>Girls in Action</b><span>Missions for 1st – 5th Grade Girls</span></a>
+      <a class="card" href="#kids-ra"><b>Royal Ambassadors</b><span>Missions for 1st – 5th Grade Boys</span></a>
+      <a class="card" href="#kids-mf"><b>Mission Friends</b><span>Missions for Preschoolers, Ages 3 – 5</span></a>
+      <a class="card" href="#kids-bible-drill"><b>Bible Drill</b><span>Learning God’s Word, 3rd – 6th Grade</span></a>
+      <a class="card" href="#kids-remind"><b>Remind Text Alerts</b><span>Children’s Ministry Updates by Text</span></a>
     </div>
   </div><aside class="side"></aside></div>
 </div>
@@ -1476,51 +1619,22 @@ textarea{min-height:84px;resize:vertical}
 </div>
 
 <div class="view" data-route="students" data-sec="ministries" data-title="Vertical Students" hidden>
-  <section class="phero"><div class="wrap"><p class="eyebrow">Our ministries</p><h1>Vertical Student Ministry</h1><p class="lede">Equipping middle and high school students to answer the upward call of Christ, and to bring their friends and family along.</p></div></section>
+  <section class="phero"><div class="wrap"><p class="eyebrow">Our ministries</p><h1>Vertical Student Ministry</h1><p class="lede">Middle and high school are pivotal years. Vertical Students is a place for teenagers to ask tough questions, build real friendships, and learn what it means to follow Jesus in today’s world.</p></div></section>
   <div class="wrap pbody"><div class="prose">
-    <p>“Vertical” means growing toward God, with a focus on daily spiritual growth and discipline.</p>
-    <h2>Why a bald cypress?</h2>
-    <p>The cypress in our logo pictures the Christian life: roots grounded in Christ and in fellowship, height that keeps growing toward Him, branches that spread the Gospel, and a long life of faithful commitment. A checkmark marks students graduating into their next stage of faith, and a rocket stands for launching into deeper study.</p>
-    <h2>When we meet</h2>
-    <div class="facts">
-      <div class="fact"><b>Sunday School</b><span data-wk="ss" data-fmt="time">9:45 AM</span><small>Youth room, second floor of the Multi-Purpose Building</small></div>
-      <div class="fact"><b>Sunday night</b><span data-wk="deepdive" data-fmt="time">6:00 PM</span><small>Message from Pastor Trey, then small-group breakouts led by our Youth Ministry Team</small></div>
-      <div class="fact"><b>Wednesday night</b><span data-wk="vertical" data-fmt="time" data-suffix=" meal">6:45 PM meal</span><small>Come early for the gym and games, then worship and a message</small></div>
-    </div>
-    <p class="note">Students meet in the Upper Room.</p>
+    <p>“Vertical” means growing toward God. We keep our focus there, so everything else in life can fall into place. Whether you’ve grown up in church or have never opened a Bible, you belong here.</p>
+    <div class="ps-head"><h2>When We Meet</h2><button class="btn ghost small ps-edit" type="button" data-page="students" hidden>Edit When We Meet</button></div>
+    <div class="week" data-pagesched="students"></div>
     <div class="linkrow"><a class="btn ghost" href="#special-events">Summer Camp Registration</a></div>
   </div><aside class="side"></aside></div>
 </div>
 
 <div class="view" data-route="adults" data-sec="ministries" data-title="Adults" hidden>
-  <section class="phero"><div class="wrap"><p class="eyebrow">Our ministries</p><h1>Adults</h1><p class="lede">Grow in relationship with God, and with each other.</p></div></section>
+  <section class="phero"><div class="wrap"><p class="eyebrow">Our ministries</p><h1>Adults</h1><p class="lede">Whatever season of life you’re in, you don’t have to walk it alone. Our adult ministries are a place to study God’s Word, pray for one another, and grow in faith with friends who care.</p></div></section>
   <div class="wrap pbody"><div class="prose">
-    <div class="facts">
-      <div class="fact"><b>Sunday School</b><span data-wk="ss" data-fmt="time">9:45 AM</span><small>Small-group Bible study classes</small></div>
-      <div class="fact"><b>Worship</b><span data-wk="worship" data-fmt="time">11:00 AM</span><small>Hymns, praise songs and a message from the pastor</small></div>
-      <div class="fact"><b>Deep Dive</b><span data-wk="deepdive" data-fmt="day">Sunday, 6:00 PM</span><small>Adult Bible study taught by the pastor</small></div>
-      <div class="fact"><b>Worship Seeds</b><span data-wk="seeds" data-fmt="day">Wednesday, 7:00 PM</span><small>Adult Bible study</small></div>
-    </div>
-    <p>Sunday School is a time to look into the Bible for understanding and inspiration. Age-appropriate classes help newcomers and members get to know one another while they learn, pray and seek direction from God’s Word.</p>
-    <p>We also hold revival services twice a year, in the spring and fall.</p>
-    <div class="linkrow"><a class="btn ghost" href="#seniors">Senior Adults</a><a class="btn ghost" href="#adult-discipleship">Adult Discipleship</a></div>
-  </div><aside class="side"></aside></div>
-</div>
-
-<div class="view" data-route="adult-discipleship" data-sec="ministries" data-title="Adult Discipleship" hidden>
-  <section class="phero"><div class="wrap"><p class="eyebrow">Our ministries</p><h1>Adult Discipleship</h1><p class="lede">Classes for every area of the Christian life.</p></div></section>
-  <div class="wrap pbody"><div class="prose">
-    <p>Discipleship is a vital and significant part of equipping for ministry. We offer classes that cover every area of spiritual life, for learning, growth and improvement. Classes meet at convenient times and are open to all ages.</p>
-    <h2>Ways to Grow</h2>
-    <div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-      <div class="fact"><b>Sunday School</b><span data-wk="ss" data-fmt="day">Sunday, 9:45 AM</span><small>Small-group Bible study classes</small></div>
-      <div class="fact"><b>Deep Dive</b><span data-wk="deepdive" data-fmt="day">Sunday, 6:00 PM</span><small>Adult Bible study taught by the pastor</small></div>
-      <div class="fact"><b>Worship Seeds</b><span data-wk="seeds" data-fmt="day">Wednesday, 7:00 PM</span><small>Adult Bible study</small></div>
-      <div class="fact"><b>Young at Heart</b><span data-wk="yah" data-fmt="days">Tuesdays, 10:00 AM</span><small>Senior adult Bible study, Room 312</small></div>
-    </div>
-    <h2>New Classes and Training</h2>
-    <p>New discipleship and training opportunities are added throughout the year. Check the calendar, or call the church office at (252) 221-4133 to find out what’s starting next.</p>
-    <div class="linkrow"><a class="btn primary" href="#calendar">See the Calendar</a><a class="btn ghost" href="#adults">Adults</a><a class="btn ghost" href="#seniors">Senior Adults</a></div>
+    <p>Life is better together, and so is Bible study. Join a Sunday School class, go deeper at Deep Dive, or recharge midweek at Worship Seeds. Wherever you are in your faith, you belong here.</p>
+    <div class="ps-head"><h2>When We Meet</h2><button class="btn ghost small ps-edit" type="button" data-page="adults" hidden>Edit When We Meet</button></div>
+    <div class="week" data-pagesched="adults"></div>
+    <div class="linkrow"><a class="btn ghost" href="#seniors">Senior Adults</a></div>
   </div><aside class="side"></aside></div>
 </div>
 
@@ -1534,13 +1648,13 @@ textarea{min-height:84px;resize:vertical}
       <div class="fact"><b>When</b><span data-wk="yah" data-fmt="days">Tuesdays, 10:00 AM</span></div>
       <div class="fact"><b>Where</b><span>Room 312</span><small>Senior Adult Building</small></div>
     </div>
-    <h2>Through the year</h2>
+    <h2>Through the Year</h2>
     <ul>
       <li>Senior Day in May, when seniors lead part of Sunday morning worship</li>
       <li>Valentine’s Banquet and luncheons</li>
       <li>Trips such as Myrtle Beach, Lancaster, the Outer Banks Music Showcase, a mountain retreat and the yearly Williamsburg shopping trip</li>
     </ul>
-    <h2>Caring for homebound members</h2>
+    <h2>Caring for Homebound Members</h2>
     <p>Homebound seniors receive DVDs of Sunday services and special services, and meals are delivered when the church serves meals at events.</p>
   </div><aside class="side"></aside></div>
 </div>
@@ -1549,7 +1663,7 @@ textarea{min-height:84px;resize:vertical}
   <section class="phero"><div class="wrap"><p class="eyebrow">Our ministries</p><h1>Creative Ministry</h1><p class="lede">Worshiping God through the arts, and discovering the talents He has given each of us.</p></div></section>
   <div class="wrap pbody"><div class="prose">
     <p>Our goal is to share the Gospel of Jesus Christ with people who may not yet have heard of salvation and grace through His death and resurrection.</p>
-    <h2>Ways to take part</h2>
+    <h2>Ways to Take Part</h2>
     <ul><li>Drama and acting</li><li>Signing and interpretive movement</li><li>Puppets and dowel rods</li><li>Art and blacklight productions</li></ul>
     <h2>Productions</h2>
     <p>Each year we present a community dinner theater that teaches life lessons from the Bible. Our children and youth have also led an entire worship service in blacklight, with puppets, signing, painting, dowel rods and fabric effects.</p>
@@ -1586,7 +1700,7 @@ textarea{min-height:84px;resize:vertical}
       <div class="fact"><b>Where</b><span>Special Function Room</span><small>Multi-Purpose Building</small></div>
       <div class="fact"><b>Who</b><span>Any man who wants to take part</span></div>
     </div>
-    <h2>What we do</h2>
+    <h2>What We Do</h2>
     <ul>
       <li>Local community outreach projects</li>
       <li>Support for our RAs</li>
@@ -1611,7 +1725,7 @@ textarea{min-height:84px;resize:vertical}
 </div>
 
 <div class="view" data-route="prayer-shawl" data-sec="missions" data-title="Prayer Shawl" hidden>
-  <section class="phero"><div class="wrap"><p class="eyebrow">Our missions</p><h1>Prayer Shawl ministry</h1><p class="lede">Every stitch is prayed over, so the person who receives it can feel the warmth and love of God.</p></div></section>
+  <section class="phero"><div class="wrap"><p class="eyebrow">Our missions</p><h1>Prayer Shawl Ministry</h1><p class="lede">Every stitch is prayed over, so the person who receives it can feel the warmth and love of God.</p></div></section>
   <div class="wrap pbody"><div class="prose">
     <div class="facts">
       <div class="fact"><b>When</b><span>Fourth Tuesday night</span><small>Every month</small></div>
@@ -1626,7 +1740,7 @@ textarea{min-height:84px;resize:vertical}
 <div class="view" data-route="joy-group" data-sec="missions" data-title="Joy Group" hidden>
   <section class="phero"><div class="wrap"><p class="eyebrow">Our missions</p><h1>Joy Group</h1><p class="lede">Jesus, Others, & You: friendship and the love of Christ for adults of all ages with mental or physical challenges.</p></div></section>
   <div class="wrap pbody"><div class="prose">
-    <h2>Outings and activities</h2>
+    <h2>Outings and Activities</h2>
     <ul>
       <li>The aquarium at Nags Head</li>
       <li>Christian plays in Washington, NC</li>
@@ -2073,11 +2187,27 @@ textarea{min-height:84px;resize:vertical}
   </div>
 </div>
 
+<div id="overlay17" class="overlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg17Title">
+    <h3 id="dlg17Title">Edit When We Meet</h3>
+    <p class="meta">Each line takes its day and time from the weekly schedule, so a time changed in Manage Schedule changes here too. Choose Same as the Schedule to show the schedule’s details, or Custom Details to show different details on this page only.</p>
+    <form id="psForm" novalidate style="display:grid;gap:14px">
+      <div id="psList" class="nlist" style="display:grid;gap:12px"></div>
+      <button class="btn ghost" type="button" id="psAdd" style="justify-self:start">+ Add a Line</button>
+      <p class="err" id="ps-err" hidden></p>
+      <div class="dialog-actions">
+        <button class="btn ghost" type="button" id="psCancel">Cancel</button>
+        <button class="btn primary" type="submit">Apply</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div id="overlay13" class="overlay" hidden>
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg13Title">
     <h3 id="dlg13Title">Recurring Events</h3>
     <p class="meta single-only" id="m-lead"></p>
-    <p class="meta multi-only">Events that repeat every month, like the 4th Monday, the 5th Sunday or the 15th. They show on the calendar, in Next Eight Weeks and on Our Schedule. Click Edit on any event to change it.</p>
+    <p class="meta multi-only">Events that repeat every month, like the 4th Monday, the 5th Sunday or the 15th. They show on the calendar, in Next Four Weeks and on Our Schedule. Click Edit on any event to change it.</p>
     <form id="mForm" novalidate style="display:grid;gap:14px">
       <div id="mList" class="nlist"></div>
       <button class="btn ghost multi-only" type="button" id="mAdd" style="justify-self:start">+ Add Recurring Event</button>
@@ -2122,7 +2252,7 @@ textarea{min-height:84px;resize:vertical}
       <p class="err full" id="gh-err" hidden></p>
       <div class="dialog-actions full">
         <button class="btn ghost" type="button" id="gh-cancel">Cancel</button>
-        <button class="btn primary" type="submit" id="gh-go">Sign in</button>
+        <button class="btn primary" type="submit" id="gh-go">Sign In</button>
       </div>
     </form>
   </div>
@@ -2201,7 +2331,7 @@ const GH=window.__RHBC_GH;
 const fileUrl=id=>!id?"":(GH&&GH.local[id])?GH.local[id]:id.indexOf("/")>=0?id.split("/").map(encodeURIComponent).join("/"):fileUrl(id);
 const DEFAULT_WEEKLY=[
   {id:"ss",dow:0,start:"09:45",end:"",title:"Sunday School",note:"For all ages",cats:["bible"],auds:["all"]},
-  {id:"worship",dow:0,start:"11:00",end:"",title:"Morning Worship",note:"Children’s Church for age 2 – 5th grade",cats:["worship"],auds:["all"]},
+  {id:"worship",dow:0,start:"11:00",end:"",title:"Morning Worship",note:"Children’s Church for Age 3 – 5th Grade",cats:["worship"],auds:["all"]},
   {id:"deepdive",dow:0,start:"18:00",end:"",title:"Deep Dive",note:"Adult Bible study, children & students",cats:["bible"],auds:["adults"]},
   {id:"yah",dow:2,start:"10:00",end:"",title:"Young at Heart Adult Bible Study",note:"Room 312, Senior Adult Building",cats:["bible"],auds:["seniors"]},
   {id:"vertical",dow:3,start:"18:45",end:"",title:"Vertical Student Ministries",note:"Middle & high school youth · Youth Suite · meal provided",cats:["bible"],auds:["students"]},
@@ -2228,12 +2358,12 @@ function normalize(st){
   return st;
 }
 let state=normalize(JSON.parse(JSON.stringify(SAVED)));
-let dirty=false, editing=false, art=null, assetsApi=null;
+let dirty=false, editing=false, art=null, assetsApi=null, saving=false, doneAfterSave=false;
 
 /* ---------- routing ---------- */
 const SECTIONS={
   about:{label:"About Us",items:[["about","About RHBC"],["welcome","Welcome"],["beliefs","Our Beliefs"],["mission","Our Mission"],["history","Our History"],["complete-history","Complete History"],["photos","Photos"],["staff","Our Staff"],["schedule","Our Schedule"],["directions","Directions"]]},
-  ministries:{label:"Our ministries",items:[["ministries","All Ministries"],["kids","Foundations Kids"],["students","Vertical Students"],["adults","Adults"],["adult-discipleship","Adult Discipleship"],["seniors","Senior Adults"],["creative","Creative Ministry"],["special-events","Special Events"]]},
+  ministries:{label:"Our ministries",items:[["ministries","All Ministries"],["kids","Foundations Kids"],["students","Vertical Students"],["adults","Adults"],["seniors","Senior Adults"],["creative","Creative Ministry"],["special-events","Special Events"]]},
   missions:{label:"Our missions",items:[["missions","Our Missions"],["baptist-men","Baptist Men"],["baptist-women","Baptist Women"],["prayer-shawl","Prayer Shawl"],["joy-group","Joy Group"]]},
   music:{label:"Music",items:[["music","Music Ministry"],["childrens-choirs","Children’s Choirs"],["sanctuary-choir","Sanctuary Choir"],["hand-bells","Hand Bell Choir"],["praise-band","Praise Band"]]},
   resources:{label:"Resources",items:[["resources","All Resources"],["worship","Worship Services"],["bulletins","Weekly Bulletins"],["newsletters","Monthly Newsletters"],["careers","Careers"],["links","Recommended Links"],["contact","Contact Us"]]},
@@ -2262,7 +2392,7 @@ function safe(name,fn,boxId,route){
     if(!PREF_RESET){PREF_RESET=true;let had=false;
       try{had=localStorage.getItem("rhbc-calview")!==null;localStorage.removeItem("rhbc-calview")}catch(x){}
       if(had){RLOG.push("Cleared the visitor’s remembered choices (Calendar view) and tried again");
-        try{if(typeof calMode!=="undefined"&&calMode!=="month"){calMode="month";$("vMonth").setAttribute("aria-pressed","true");$("vAgenda").setAttribute("aria-pressed","false");document.querySelector(".cal").classList.remove("agmode");$("agView").hidden=true;try{localStorage.removeItem("rhbc-calview")}catch(x){}}
+        try{if(typeof calMode!=="undefined"&&calMode!=="month"){calMode="month";$("vMonth").setAttribute("aria-pressed","true");$("vAgenda").setAttribute("aria-pressed","false");["vWeek","vDay"].forEach(i=>$(i)&&$(i).setAttribute("aria-pressed","false"));document.querySelector(".cal").classList.remove("agmode");$("agView").hidden=true;try{localStorage.removeItem("rhbc-calview")}catch(x){}}
           fn();RLOG.push(name+" loaded on the second try");{const pg=pageOf(boxId&&$(boxId),route);RFIXED.push({section:name,page:pg.page,route:pg.route,error:e.message})}return true}catch(e2){console.error("[RHBC] "+name+" failed again:",e2);RLOG.push(name+" failed again: "+e2.message)}}}
     const b=boxId&&$(boxId),pg=pageOf(b,route);
     if(!RFAILS.some(f=>f.section===name))RFAILS.push({section:name,page:pg.page,route:pg.route,error:e.message});
@@ -2284,6 +2414,7 @@ const views=[...document.querySelectorAll(".view")];
 const ROUTES=new Set(views.map(v=>v.dataset.route));
 function show(){
   let r=(location.hash||"").slice(1)||"home";
+  if(r==="adult-discipleship"){r="adults";history.replaceState(null,"","#adults")}
   if(!ROUTES.has(r))r="home";
   let cur=null;
   for(const v of views){const on=v.dataset.route===r;v.hidden=!on;if(on)cur=v}
@@ -2382,6 +2513,9 @@ const fromKey=k=>{const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d
 const now=new Date(); const TODAY=keyOf(now);
 const fmtTime=t=>{if(!t)return"";let [h,m]=t.split(":").map(Number);const ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+pad(m)+" "+ap};
 const fmtRange=e=>e.start?(fmtTime(e.start)+(e.end?" – "+fmtTime(e.end):"")):"All day";
+/* Calendar page times: full style, 9:45 AM and 12:15 PM (Sam's choice) */
+const calT=fmtTime;
+const calRange=fmtRange;
 const longDate=k=>fromKey(k).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
 const shortDate=k=>fromKey(k).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
 const sortEv=(a,b)=>(a.date+(a.start||"00:00")).localeCompare(b.date+(b.start||"00:00"));
@@ -2401,6 +2535,7 @@ const evBarStyle=e=>{const c=evCats(e);let st="--cat:"+evColor(e);
 let view=new Date(now.getFullYear(),now.getMonth(),1), selected=TODAY, active=new Set(), activeAud=new Set(), showWeekly=true, showMonthly=true, showOther=true;
 /* recurring (monthly) events: {mode:"nth",n:1-5|-1,dow} or {mode:"day",day:1-31}; skips months without that day */
 const ORD=["","1st","2nd","3rd","4th","5th"];
+var fOpen="";
 var DAYNAMES=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const ordDay=d=>d+(d%100>=11&&d%100<=13?"th":["th","st","nd","rd"][d%10]||"th");
 const moRule=m=>m.mode==="day"?ordDay(+m.day)+" of every month":(m.n==-1?"Last":ORD[m.n])+" "+DAYNAMES[m.dow]+" of every month";
@@ -2516,6 +2651,12 @@ function renderNext(){
     box.append(el("article",{className:"next-card"},chip,body));
   }
 }
+/* the calendar box clips anything that hangs outside it, so the open filter menu is placed on the screen under its button */
+function placeFdd(b,m,fit){if(!b.isConnected||!m.isConnected)return;if(fit){const need=b.getBoundingClientRect().bottom+6+m.offsetHeight-(innerHeight-12);if(need>0)scrollBy(0,need)}const r=b.getBoundingClientRect(),vw=document.documentElement.clientWidth;m.style.left=Math.max(16,Math.min(r.left,vw-16-m.offsetWidth))+"px";m.style.top=(r.bottom+6)+"px"}
+addEventListener("scroll",()=>{const m=document.querySelector(".fdd-menu");if(m)placeFdd(m.previousSibling,m)},{passive:true});
+addEventListener("resize",()=>{const m=document.querySelector(".fdd-menu");if(m)placeFdd(m.previousSibling,m)});
+document.addEventListener("click",()=>{if(fOpen){fOpen="";renderFilters()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&fOpen){const id=fOpen;fOpen="";renderFilters();const b=document.querySelector('[data-fdd="'+id+'"]');if(b)b.focus()}});
 function renderFilters(){
   const f=$("filters");f.replaceChildren();
   const redraw=()=>{renderFilters();renderGrid();renderDay();renderUp()};
@@ -2524,12 +2665,37 @@ function renderFilters(){
     for(const k of keys){const b=el("button",{type:"button",className:"chip"+cls,style:dot?"--dot:"+dot(k):""},dot?catIco(k):audIco(k),label(k));b.setAttribute("aria-pressed",String(set.has(k)));
       b.onclick=()=>{set.has(k)?set.delete(k):set.add(k);if(set.size===keys.length)set.clear();redraw()};r.append(b)}
     return r};
-  f.append(row("Ministry",active,Object.keys(CATS),k=>CATS[k].label,"",catVar),row("Who It\u2019s For",activeAud,Object.keys(AUDS),k=>AUDS[k]," chip-aud",null));
+  /* Ministry and Who It's For as dropdowns; each lets you pick more than one */
+  const dd=(id,lab,set,keys,label,ico,dot)=>{const n=set.size,w=el("div",{className:"fdd"});
+    const b=el("button",{type:"button",className:"fdd-btn"+(n?" on":"")},el("span",{className:"fdd-lab",textContent:lab+":"}),el("span",{className:"fdd-val",textContent:!n?"All":n===1?label([...set][0]):n+" Selected"}));
+    b.setAttribute("aria-haspopup","true");b.setAttribute("aria-expanded",String(fOpen===id));b.dataset.fdd=id;
+    b.onclick=e=>{e.stopPropagation();fOpen=fOpen===id?"":id;renderFilters();const nb=f.querySelector('[data-fdd="'+id+'"]');if(nb)nb.focus()};w.append(b);
+    if(fOpen===id){const m=el("div",{className:"fdd-menu",role:"group"});m.setAttribute("aria-label",lab);m.onclick=e=>e.stopPropagation();
+      const opt=(k,text,icon,on,fn)=>{const o=el("button",{type:"button",className:"fdd-opt",style:dot&&k?"--dot:"+dot(k):""},el("span",{className:"fdd-box"}),icon||"",text);o.dataset.k=k||"_all";o.setAttribute("aria-pressed",String(on));
+        o.onclick=()=>{fn();redraw();const x=f.querySelector('.fdd-opt[data-k="'+(k||"_all")+'"]');if(x)x.focus()};return o};
+      m.append(opt("","All",null,!n,()=>set.clear()),el("hr"));
+      keys.forEach(k=>m.append(opt(k,label(k),ico(k),set.has(k),()=>{set.has(k)?set.delete(k):set.add(k);if(set.size===keys.length)set.clear()})));
+      const done=el("button",{type:"button",className:"btn primary small",textContent:"Done"});done.onclick=()=>{fOpen="";renderFilters();const nb=f.querySelector('[data-fdd="'+id+'"]');if(nb)nb.focus()};
+      m.append(el("hr"),el("div",{className:"fdd-foot"},done));w.append(m);requestAnimationFrame(()=>placeFdd(b,m,true))}
+    return w};
+  const top=el("div",{className:"frow frow-dd"},dd("min","Ministry",active,Object.keys(CATS),k=>CATS[k].label,catIco,catVar),dd("aud","Who It\u2019s For",activeAud,Object.keys(AUDS),k=>AUDS[k],audIco,null));
+  if(active.size||activeAud.size){const c=el("button",{type:"button",className:"fclear",textContent:"Clear Filters"});c.onclick=()=>{active.clear();activeAud.clear();fOpen="";redraw()};top.append(c)}
+  f.append(top);
   const sw=(label,on,fn)=>{const b=el("button",{type:"button",className:"fsw"},el("span",{className:"fsw-track"}),label);b.setAttribute("aria-pressed",String(on));b.onclick=fn;return b};
-  f.append(el("div",{className:"frow"},sw("Weekly Services",showWeekly,()=>{showWeekly=!showWeekly;redraw()}),sw("Monthly Events",showMonthly,()=>{showMonthly=!showMonthly;redraw()}),sw("One-Time Events",showOther,()=>{showOther=!showOther;redraw()})));
+  f.append(el("div",{className:"frow fsw-row"},sw("Weekly Services",showWeekly,()=>{showWeekly=!showWeekly;redraw()}),sw("Monthly Events",showMonthly,()=>{showMonthly=!showMonthly;redraw()}),sw("One-Time Events",showOther,()=>{showOther=!showOther;redraw()})));
 }
+function weekStart(k){const d=fromKey(k);d.setDate(d.getDate()-d.getDay());return d}
+function calLabel(){const L=$("monthLabel");
+  if(calMode==="week"){const a=weekStart(selected),b=new Date(a);b.setDate(a.getDate()+6);
+    const t=a.getMonth()===b.getMonth()?MONTHS[a.getMonth()].slice(0,3)+" "+a.getDate()+" \u2013 "+b.getDate():MONTHS[a.getMonth()].slice(0,3)+" "+a.getDate()+" \u2013 "+MONTHS[b.getMonth()].slice(0,3)+" "+b.getDate();
+    L.replaceChildren(t+", ",el("span",{className:"wk-yr",textContent:String(b.getFullYear())}));return}
+  if(calMode==="day"){L.textContent=matchMedia("(max-width:640px)").matches?shortDate(selected):longDate(selected);return}
+  L.textContent=MONTHS[view.getMonth()]+" "+view.getFullYear()}
+function calStep(n){
+  if(calMode==="week"||calMode==="day"){const d=fromKey(selected);d.setDate(d.getDate()+n*(calMode==="week"?7:1));selected=keyOf(d);view=new Date(d.getFullYear(),d.getMonth(),1);renderGrid();renderDay();return}
+  view.setMonth(view.getMonth()+n);renderGrid()}
 function renderGrid(){
-  $("monthLabel").textContent=MONTHS[view.getMonth()]+" "+view.getFullYear();
+  calLabel();
   if(typeof renderAgenda==="function"&&$("agView"))safe("Calendar Agenda View",renderAgenda,"agView");
   const g=$("grid");g.replaceChildren();
   const first=new Date(view);first.setDate(1-first.getDay());
@@ -2541,26 +2707,56 @@ function renderGrid(){
     cell.setAttribute("aria-label",longDate(k)+(evs.length?", "+evs.length+" event"+(evs.length>1?"s":""):""));
     cell.append(el("span",{className:"n",textContent:String(d.getDate())}));
     const special=evs.filter(e=>!e.weekly),weekly=evs.filter(e=>e.weekly);
-    for(const e of [...special,...weekly].slice(0,3)){const p=el("span",{className:"pill"+(e.weekly?" weekly":""),style:"--cat:"+evColor(e),textContent:e.title});p.title=e.title;cell.append(p)}
-    if(evs.length>3)cell.append(el("span",{className:"more",textContent:"+"+(evs.length-3)+" more"}));
-    if(special.length){const dots=el("span",{className:"dots"});for(const e of special.slice(0,4))dots.append(el("i",{style:"--cat:"+evColor(e)}));cell.append(dots)}
+    for(const e of evs){const p=el("span",{className:"pill"+(e.weekly?" weekly":""),style:"--cat:"+evColor(e)});if(e.start&&!e.change)p.append(el("span",{className:"pt",textContent:calT(e.start)}));p.append(e.title);p.title=(e.start&&!e.change?calRange(e)+" · ":"")+e.title;cell.append(p)}
+    if(special.length){const dots=el("span",{className:"dots"});for(const e of special)dots.append(el("i",{style:"--cat:"+evColor(e)}));cell.append(dots)}
     cell.onclick=()=>{selected=k;hideDpop();renderGrid();renderDay();dayJump()};
     if(evs.length)cell.dataset.k=k;
     g.append(cell);
   }
 }
-var calMode="month";try{if(localStorage.getItem("rhbc-calview")==="agenda")calMode="agenda"}catch(e){}
+var calMode="month";try{const v=localStorage.getItem("rhbc-calview");if(["agenda","week","day"].includes(v))calMode=v}catch(e){}
 function setCalMode(m){calMode=m;try{localStorage.setItem("rhbc-calview",m)}catch(e){}
-  document.querySelector(".cal").classList.toggle("agmode",m==="agenda");$("agView").hidden=m!=="agenda";
-  $("vMonth").setAttribute("aria-pressed",String(m==="month"));$("vAgenda").setAttribute("aria-pressed",String(m==="agenda"));safe("Calendar Agenda View",renderAgenda,"agView")}
+  document.querySelector(".cal").classList.toggle("agmode",m!=="month");$("agView").hidden=m==="month";
+  for(const[id,v]of[["vMonth","month"],["vWeek","week"],["vDay","day"],["vAgenda","agenda"]])$(id).setAttribute("aria-pressed",String(m===v));
+  calLabel();safe("Calendar Agenda View",renderAgenda,"agView")}
+function calWkItem(e){
+  const li=el("li",{className:"wk-ev"+(e.weekly?" weekly":""),style:"--cat:"+evColor(e)});
+  if(!e.change)li.append(el("span",{className:"t",textContent:calRange(e)}));else li.append(el("span",{className:"t",textContent:"Schedule Change"}));
+  li.append(el("span",{className:"n",textContent:e.title}));
+  (e.labels||[]).filter(l=>!l.ovr).forEach(l=>li.append(el("span",{className:"l",textContent:l.title})));
+  if(e.loc)li.append(el("span",{className:"w",textContent:e.loc}));
+  li.onclick=()=>{selected=e.date;setCalMode("day");renderDay()};
+  return li}
+function renderWeek(box){
+  const a=weekStart(selected);const cols=el("div",{className:"wkview"});
+  for(let i=0;i<7;i++){const d=new Date(a);d.setDate(a.getDate()+i);const k=keyOf(d),evs=eventsOn(k);
+    const head=el("button",{type:"button",className:"wk-head"},el("small",{textContent:DOWS[d.getDay()]}),el("b",{textContent:String(d.getDate())}));
+    head.setAttribute("aria-label","Show "+longDate(k));head.onclick=()=>{selected=k;setCalMode("day");renderDay()};
+    const ul=el("ul",{className:"wk-evs"});for(const e of evs)ul.append(calWkItem(e));
+    if(!evs.length)ul.append(el("li",{className:"wk-none",textContent:"Nothing Scheduled"}));
+    cols.append(el("div",{className:"wk-col"+(k===TODAY?" today":k<TODAY?" past":"")},head,ul))}
+  box.append(cols)}
+function renderDayView(box){
+  const evs=eventsOn(selected,editing&&canEditFlag);
+  const wrap=el("div",{className:"dyview"});
+  if(!evs.length)wrap.append(el("p",{className:"ag-empty",textContent:"Nothing scheduled this day with the filters you\u2019ve chosen."}));
+  const parts=[["Morning",e=>!e.start||e.start<"12:00"],["Afternoon",e=>e.start>="12:00"&&e.start<"17:00"],["Evening",e=>e.start>="17:00"]];
+  for(const[name,f]of parts){const list=evs.filter(f);if(!list.length)continue;const ul=el("ul",{className:"ev-list"});for(const e of list)ul.append(evRow(e,false));wrap.append(el("div",{className:"dy-sec"},el("h4",{textContent:name}),ul))}
+  const add=el("button",{type:"button",className:"btn primary small",textContent:"+ Add"});add.onclick=openChooser;
+  wrap.append(el("div",{className:"editor-tools ag-tools"},add));box.append(wrap)}
 function renderAgenda(){
-  const box=$("agView");if(calMode!=="agenda"){box.replaceChildren();return}
+  const box=$("agView");if(calMode==="month"){box.replaceChildren();return}
+  if(calMode==="week"){box.replaceChildren();box.className="";renderWeek(box);return}
+  if(calMode==="day"){box.replaceChildren();box.className="";renderDayView(box);return}
+  box.className="agview";
   box.replaceChildren();const y=view.getFullYear(),m=view.getMonth(),days=new Date(y,m+1,0).getDate();let any=false;
   for(let d=1;d<=days;d++){
-    const k=keyOf(new Date(y,m,d)),evs=eventsOn(k);if(!evs.length)continue;any=true;
+    const k=keyOf(new Date(y,m,d)),evs=eventsOn(k);if(!evs.length&&k!==TODAY)continue;if(evs.length)any=true;
     const dt=fromKey(k);
     const date=el("div",{className:"ag-date"},el("small",{textContent:DOWS[dt.getDay()]}),el("b",{textContent:String(d)}),el("small",{textContent:MONTHS[m].slice(0,3)}));
+    /* today always gets a row, so the Today button has somewhere to go */
     const ul=el("ul",{className:"ev-list"});for(const e of evs)ul.append(evRow(e,false));
+    if(!evs.length)ul.append(el("li",{className:"ag-none",textContent:"Nothing Scheduled"}));
     const row=el("div",{className:"ag-day"+(k===TODAY?" today":k<TODAY?" past":"")},date,ul);row.setAttribute("aria-label",longDate(k));
     if(k===TODAY)row.id="agToday";
     box.append(row);
@@ -2571,13 +2767,15 @@ function renderAgenda(){
 }
 $("vMonth").onclick=()=>setCalMode("month");
 $("vAgenda").onclick=()=>setCalMode("agenda");
+$("vWeek").onclick=()=>setCalMode("week");
+$("vDay").onclick=()=>setCalMode("day");
 /* day preview on hover (desktop mouse only) */
 const dpop=$("dpop");let dpT=null,dpCell=null;
 function hideDpop(){clearTimeout(dpT);dpop.hidden=true;dpCell=null}
 function showDpop(cell){
   const k=cell.dataset.k,evs=eventsOn(k);if(!evs.length)return hideDpop();dpCell=cell;
   const ul=el("ul");
-  for(const e of evs.slice(0,8)){const li=el("li",{className:e.weekly?"weekly":"",style:"--cat:"+evColor(e)},el("i"),el("div",{},el("div",{className:"t",textContent:fmtRange(e)}),el("div",{className:"n",textContent:e.title})));
+  for(const e of evs.slice(0,8)){const li=el("li",{className:e.weekly?"weekly":"",style:"--cat:"+evColor(e)},el("i"),el("div",{},el("div",{className:"t",textContent:calRange(e)}),el("div",{className:"n",textContent:e.title})));
     {const lc=wkLoc(e),au=wkAuds(e);if(lc)li.lastChild.append(lc);if(au)li.lastChild.append(au)}ul.append(li)}
   dpop.replaceChildren(el("h4",{},longDate(k),el("span",{textContent:evs.length+(evs.length>1?" events":" event")})),ul);
   if(evs.length>8)dpop.append(el("p",{className:"hint2",textContent:"+"+(evs.length-8)+" more. Click the day to see them all."}));
@@ -2599,7 +2797,7 @@ function evRow(e,withDate){
   if(e.monthly)h.append(el("span",{className:"tag mo-tag",textContent:e.movedFrom?"Moved from "+shortDate(e.movedFrom).replace(/^\w+, /,""):e.mode==="day"?ordDay(+e.day)+" of Each Month":(e.n==-1?"Last":ORD[e.n])+" "+DAYNAMES[e.dow]+" of the Month"}));
   const when=el("div",{className:"when"});
   if(withDate)when.append(el("span",{className:"wd",textContent:shortDate(e.date)}),el("span",{className:"wsep",textContent:" · "}));
-  when.append(el("span",{className:"wt",textContent:e.change?"Schedule Change":fmtRange(e)}));
+  when.append(el("span",{className:"wt",textContent:e.change?"Schedule Change":calRange(e)}));
   const info=el("div",{style:"min-width:0"},when,h);
   const lc=wkLoc(e),au=wkAuds(e);if(lc||au)info.append(el("div",{className:"ev-meta"},lc,au));
   const body=el("div",{className:"ev-body"});
@@ -2626,12 +2824,12 @@ function renderDay(){
 }
 function renderUp(){
   const ul=$("upList");ul.replaceChildren();
-  const end=new Date(now);end.setDate(end.getDate()+56);const ek=keyOf(end);
+  const end=new Date(now);end.setDate(end.getDate()+27);const ek=keyOf(end);
   const evs=showOther?state.events.filter(e=>e.date>=TODAY&&e.date<=ek&&evShown(e)):[];
-  if(showMonthly){const d=fromKey(TODAY);for(let i=0;i<=56;i++){const k=keyOf(d);for(const m of state.monthly||[])if(m.title&&evShown(m)&&moOn(m,k))evs.push(moInst(m,k));d.setDate(d.getDate()+1)}}
+  if(showMonthly){const d=fromKey(TODAY);for(let i=0;i<=27;i++){const k=keyOf(d);for(const m of state.monthly||[])if(m.title&&evShown(m)&&moOn(m,k))evs.push(moInst(m,k));d.setDate(d.getDate()+1)}}
   if(showWeekly)for(const c of state.schedChanges||[])if(c.date>=TODAY&&c.date<=ek){const it=changeItem(c);if(it)evs.push(it)}
   evs.sort(sortEv);
-  if(!evs.length)ul.append(el("li",{className:"meta",style:"padding-top:8px",textContent:"Nothing in the next eight weeks with the filters you’ve chosen."}));
+  if(!evs.length)ul.append(el("li",{className:"meta",style:"padding-top:8px",textContent:"Nothing in the next four weeks with the filters you’ve chosen."}));
   for(const e of evs)ul.append(evRow(e,true));
 }
 function renderAll(){safe("Weekly Schedule",renderWeekly,null,"schedule");safe("Live Stream",renderLive,null,"worship");safe("Staff",renderStaff,"staffList");safe("Special Events",renderSpecials,"specialList");safe("Photos",renderPhotos,"gallery");safe("Notices",renderNotice,null,"");safe("Coming Up",renderNext,"nextUp");safe("Bulletins and Newsletters",renderDocs,null,"bulletins");safe("Job Openings",renderJobs,"jobList");safe("Calendar Filters",renderFilters,"filters");safe("Calendar",renderGrid,"grid");safe("Selected Day",renderDay,"dayList");safe("Upcoming Events",renderUp,"upList");if(typeof renderServices==="function")safe("Worship Services",renderServices,"svcList");
@@ -2639,9 +2837,16 @@ function renderAll(){safe("Weekly Schedule",renderWeekly,null,"schedule");safe("
   toggles.forEach(t=>t.textContent=editing?"Editing…":t.dataset.label);
   $("saveBtn").disabled=!dirty;$("discardBtn").disabled=!dirty;document.body.classList.toggle("editing",editing);
 }
-$("prevM").onclick=()=>{view.setMonth(view.getMonth()-1);renderGrid()};
-$("nextM").onclick=()=>{view.setMonth(view.getMonth()+1);renderGrid()};
-$("todayBtn").onclick=()=>{view=new Date(now.getFullYear(),now.getMonth(),1);selected=TODAY;renderGrid();renderDay()};
+$("prevM").onclick=()=>calStep(-1);
+$("nextM").onclick=()=>calStep(1);
+/* Today: stay in the chosen view and bring today onto the screen */
+function showToday(){
+  const sel=calMode==="month"?"#grid .cell.today":calMode==="week"?"#agView .wk-col.today":calMode==="day"?"#agView .dyview":"#agToday";
+  const n=document.querySelector(sel);if(!n)return;
+  const hd=document.querySelector("header.top"),top=(hd?hd.getBoundingClientRect().height:0)+8,r=n.getBoundingClientRect();
+  if(r.top>=top&&r.top<innerHeight-Math.min(r.height,160))return;
+  scrollToEl(n)}
+$("todayBtn").onclick=()=>{view=new Date(now.getFullYear(),now.getMonth(),1);selected=TODAY;renderGrid();renderDay();requestAnimationFrame(showToday)};
 $("dows").append(...DOWS.map(d=>el("div",{className:"dow",textContent:d})));
 setCalMode(calMode);
 
@@ -2746,9 +2951,9 @@ function openEvent(id){
   fcx.set(e?e.cancels:null);fatt.set(e?e.attach:"");syncEvForm();$("delBtn").hidden=!e;$("delBtn").textContent="Delete";$("f-err").hidden=true;
   $("overlay").hidden=false;setTimeout(()=>f.title.focus(),30);
 }
-function closeDlg(){["overlay","overlay2","overlay3","overlay4","overlay5","overlay6","overlay7","overlay8","overlay9","overlay11","overlay12","overlay13","overlay14","overlay15","overlay16","overlay10"].forEach(i=>$(i).hidden=true);closeChg()}
+function closeDlg(){["overlay","overlay2","overlay3","overlay4","overlay5","overlay6","overlay7","overlay8","overlay9","overlay11","overlay12","overlay13","overlay14","overlay15","overlay16","overlay17","overlay10"].forEach(i=>$(i).hidden=true);closeChg()}
 $("cancelBtn").onclick=cancelDlg;$("nCancel").onclick=closeDlg;
-[$("overlay"),$("overlay2"),$("overlay3"),$("overlay4"),$("overlay5"),$("overlay6"),$("overlay7"),$("overlay8"),$("overlay9"),$("overlay11"),$("overlay12"),$("overlay13"),$("overlay14"),$("overlay15"),$("overlay16"),$("overlay10")].forEach(o=>o.addEventListener("click",e=>{if(e.target===o){dlgRet=null;closeDlg()}}));
+[$("overlay"),$("overlay2"),$("overlay3"),$("overlay4"),$("overlay5"),$("overlay6"),$("overlay7"),$("overlay8"),$("overlay9"),$("overlay11"),$("overlay12"),$("overlay13"),$("overlay14"),$("overlay15"),$("overlay16"),$("overlay17"),$("overlay10")].forEach(o=>o.addEventListener("click",e=>{if(e.target===o){dlgRet=null;closeDlg()}}));
 $("evForm").addEventListener("submit",ev=>{
   ev.preventDefault();
   const t=f.title.value.trim(),d=f.date.value,err=m=>{$("f-err").textContent=m;$("f-err").hidden=false};
@@ -2771,9 +2976,9 @@ toggles.forEach(t=>t.onclick=()=>{editing=!editing;renderAll();if(editing){toast
 function scrollToEl(n){if(!n)return;const hd=document.querySelector("header.top"),off=(hd?hd.getBoundingClientRect().height:0)+12;
   window.scrollTo({top:Math.max(0,n.getBoundingClientRect().top+window.scrollY-off),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 function editJump(){scrollToEl(document.querySelector(".cal-bar"))}
-function dayJump(){if(!editing||calMode==="agenda")return;const p=$("dayPanel"),r=p.getBoundingClientRect();if(r.top>innerHeight*.55)scrollToEl(p)}
+function dayJump(){if(!editing||calMode!=="month")return;const p=$("dayPanel"),r=p.getBoundingClientRect();if(r.top>innerHeight*.55)scrollToEl(p)}
 document.querySelectorAll(".hero-add").forEach(b=>b.onclick=openChooser);
-$("doneBtn").onclick=()=>{if(dirty){toast("Save or discard your changes first.");return}editing=false;renderAll()};
+$("doneBtn").onclick=()=>{if(saving){doneAfterSave=true;$("saveMsg").textContent="Saving… Editing will close when done";return}if(dirty){toast("Save or discard your changes first.");return}editing=false;renderAll()};
 $("discardBtn").onclick=()=>{state=normalize(JSON.parse(JSON.stringify(SAVED)));dirty=false;renderAll();toast("Changes discarded.")};
 
 /* bulletins & newsletters */
@@ -2817,7 +3022,7 @@ $("dForm").addEventListener("submit",async ev=>{
   if(isB&&!/^\d{4}-\d{2}-\d{2}$/.test(d))return err("Pick the Sunday this bulletin is for.");
   if(!isB&&!/^\d{4}-\d{2}$/.test(d))return err("Pick the newsletter’s month.");
   const old=docIdx>=0?state[docKind][docIdx]:null;
-  const rec={d,t:$("d-title").value.trim()};let scanSrc=null;
+  const rec={d,t:advName($("d-title").value)};let scanSrc=null;
   if(srcVal()==="upload"){
     const file=$("d-file").files[0];
     if(file){
@@ -2836,7 +3041,7 @@ $("dForm").addEventListener("submit",async ev=>{
     if(!u&&old&&(old.a||old.u)){if(old.a)rec.a=old.a;else rec.u=old.u}
     else{if(!safeUrl(u))return err("Paste the full link to the PDF, starting with https://");rec.u=u}
   }
-  if(isB){const sm={title:$("d-s-title").value.trim(),scr:$("d-s-scr").value.trim(),by:$("d-s-by").value.trim(),series:$("d-s-series").value.trim()};
+  if(isB){const sm={title:$("d-s-title").value.trim(),scr:$("d-s-scr").value.trim(),by:cleanBy($("d-s-by").value),series:$("d-s-series").value.trim()};
     if(sm.title||sm.scr||sm.by)rec.s=sm}
   const list=state[docKind]||(state[docKind]=[]);
   if(docIdx>=0)list.splice(docIdx,1);
@@ -2889,6 +3094,7 @@ function bsEntry(date,line){
   /* "“DEEP DIVE” (Adults); VSM (Youth); Faith Builders Kids (Children)" -> 3 entries */
   for(let part of rest.split(/\s*;\s*/)){
     part=part.trim();if(!part)continue;
+    if(out.length&&part.split(" ").length<=6&&/\b(provided|afterwards?|to follow|will follow|available|included)\b/i.test(part)){const pv=out[out.length-1];pv.desc=[pv.desc,part].filter(Boolean).join(" · ");continue}
     const segs=part.split(/(?<!\d)\s+[–—-]\s+(?!\d)|(?<=\S)\s*–\s*$/).map(x=>x.trim()).filter(Boolean);
     let title=segs.shift()||"",loc="";const extra=[];
     for(const sg of segs){const bare=sg.replace(/\s*\([^)]*\)/g,"").trim(),pn=(sg.match(/\(([^)]*)\)/)||[])[1];
@@ -2916,7 +3122,8 @@ function bsList(lines,bdate){
     const s=l.s.replace(/^[*•·\-–\s]+(?=[A-Za-z])/,"");if(/this week at|^next week|^coming up|^upcoming/i.test(s)){cur=null;continue}
     const d=s.match(dayRe);
     if(d){date=bsYmd(bdate,BS_MONTHS.indexOf(d[1].toLowerCase())+1,+d[2]);cur=null;
-      if(d[3]){const t=d[3].replace(/[“”"]/g,"").trim();out.push({date,start:"",end:"",title:t,loc:"",desc:"",auds:[],cats:[],src:"list",allDay:true,raw:s})}continue}
+      if(d[3]){const t=d[3].replace(/[“”"]/g,"").trim(),sun=new Date(date+"T12:00").getDay()===0;
+        out.push(sun?{date,start:"",end:"",title:advName(t),loc:"",desc:"",auds:[],cats:["worship"],src:"list",attachWorship:true,raw:s}:{date,start:"",end:"",title:t,loc:"",desc:"",auds:[],cats:[],src:"list",allDay:true,raw:s})}continue}
     if(!date)continue;
     if(cur&&l.x>cur.x+12){cur.s+=" "+s;continue}  /* wrapped line */
     cur={x:l.x,s,date};ents.push(cur)}
@@ -2930,7 +3137,7 @@ function bsParas(lines){const P=[];let cur=null,prev=null;
     cur.lines.push(l.s);l.caps=caps;prev=l}
   return P.map(p=>{let head=p.lines[0]===p.lines[0].toUpperCase()&&/[A-Z]{3}/.test(p.lines[0])?p.lines[0]:"";
     if(head){let i=1;while(i<p.lines.length&&p.lines[i]===p.lines[i].toUpperCase()&&/[A-Z]{3}/.test(p.lines[i]))head+=" "+p.lines[i++]}
-    if(!head){const c=p.lines[0].match(/^([A-Z][\w’' &]{2,40}):\s/);if(c&&c[1].split(" ").length<=4)head=c[1]}
+    if(!head){const c=p.lines[0].match(/^([A-Z][\w’' &]{2,40}):\s/);if(c&&c[1].split(" ").length<=4&&!/^(meal|meals|departure|depart|return|transportation|chaperones?|cost|price|destination|location|place|time|date|when|where|note|games?|program|practices?)$/i.test(c[1]))head=c[1]}
     return {head,text:p.lines.join(" ").replace(/(\w)- (\w)/g,"$1$2").replace(/\s+/g," ").replace(/\s+([,.;:])/g,"$1").trim()}})}
 function bsAnn(paras,bdate){
   const out=[],dRe=new RegExp("(?:\\b("+BS_DAYS+"),?\\s+)?\\b("+BS_MON+")\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b","gi");
@@ -2941,7 +3148,7 @@ function bsAnn(paras,bdate){
       const before=tx.slice(Math.max(0,m.index-30),m.index);
       if(/\b(by|before|until|through|thru|deadline|due|ends?|starting|beginning|from)\s*$/i.test(before))continue; /* sign-up deadlines and ranges */
       const date=bsYmd(bdate,BS_MONTHS.indexOf(m[2].toLowerCase())+1,+m[3]);if(date<bdate)continue;
-      const after=tx.slice(m.index+m[0].length,m.index+m[0].length+90);
+      const after=tx.slice(m.index+m[0].length,m.index+m[0].length+120).replace(/\bbetween\s+(\d{1,2}(?::\d{2})?\s*(?:AM|PM)?)\s*(?:&|and)\s*(\d{1,2}(?::\d{2})?\s*(?:AM|PM))/i,"at $1 – $2");
       const tm=after.match(/^[^.]{0,45}?(?:@|\bat\b|\bfrom\b|,)\s*(\d{1,2}(?::\d{2})?\s*(?:AM|PM)?(?:\s*[–—-]\s*\d{1,2}(?::\d{2})?\s*(?:AM|PM))?)(?=[\s.,;]|$)/i)
         ||after.match(/^[^.]{0,4}\.\s[^.]{0,40}?\bat\s(\d{1,2}(?::\d{2})?\s*(?:AM|PM))/i);
       let start="",end="";if(tm){const t=bsTimes(tm[1].trim());if(t){start=t[0];end=t[1]}}
@@ -2950,16 +3157,18 @@ function bsAnn(paras,bdate){
       /* title: the words before the date in that sentence, or the heading */
       const sent=tx.slice(0,m.index).split(/(?<=[.!?])\s+/).pop()||"";
       let title=sent.replace(/[–—-]\s*$/,"").trim()
-        .replace(/^(?:also,?\s*)?(?:on|the next|our annual|our next|our|the annual|the|join us for|please join us for)\s+/i,"")
+        .replace(/^(?:also,?\s*)?(?:please\s+)?join us(?:\s+(?:on|for))?\s*$/i,"").replace(/^(?:also,?\s*)?(?:on|the next|our annual|our next|our|the annual|the|join us for|please join us for)\s+/i,"")
         .replace(/^.*?\bis (?:sponsoring|hosting|having|planning) (?:an? |the )?/i,"")
         .replace(/\s+(?:will be held|will be|will meet|is planned|is scheduled|is|are|has been scheduled)?\s*(?:on|for|at)?\s*$/i,"")
         .replace(/\s+(?:will be|is|are)$/i,"").replace(/[,–—-]+$/,"").replace(/^[“"]|[”"]$/g,"").trim();
       title=title.replace(/\s+(?:join us|will begin|will resume|begins|starts)\s*$/i,"").trim();
       const first=!nth++;
       if(p.head&&first)title=bsTitleCase(p.head.replace(/[:!.]+$/,""));
-      if(!title||title.split(" ").length>12||/\b(will|we|you|has|have|had|booked|held|available)\b/i.test(title)||/^[a-z]/.test(title)||/^(on|at|for|by|tonight|today|this)$/i.test(title))title=p.head?bsTitleCase(p.head.replace(/[:!.]+$/,"")):"";
+      if(!title||title.split(" ").length>12||/\b(will|we|you|has|have|had|booked|held|available)\b/i.test(title)||/^[a-z]/.test(title)||/^(on|at|for|by|tonight|today|this)$/i.test(title)||new RegExp("^(?:"+BS_DAYS+"|"+BS_MON+")\\b|^\\d","i").test(title))title=p.head?bsTitleCase(p.head.replace(/[:!.]+$/,"")):"";
+      if(!title&&first){const ld=tx.match(/^([A-Z][^–—.!?:]{2,45}?)\s+[–—]\s+[A-Z]/);if(ld&&ld[1].split(" ").length<=6&&!/\b(will|we|you|is|are)\b/i.test(ld[1])&&!new RegExp("^(?:"+BS_DAYS+"|"+BS_MON+")\\b","i").test(ld[1]))title=ld[1].trim()}
+      if(!title){const fo=after.match(/\bfor (?:our|the|an?)\s+((?:annual\s+)?[A-Z][^.,;:–—“"]{3,50}?)\s*(?:[–—.,;:“"]|$)/);if(fo)title=fo[1].trim()}
       if(!title){const tw=after.match(/there will be (?:a|an)\s+([^.,]{3,60})/i);if(tw)title=tw[1].replace(/\s+(at|in|for)\s.*$/,"").replace(/^\w/,c=>c.toUpperCase())}
-      if(!title)continue;
+      if(!title||/:$/.test(title)||/\s(?:@|vs\.?)\s/i.test(title)||/^games?\b/i.test(p.text))continue; /* game schedules */
       if(title===title.toUpperCase())title=bsTitleCase(title);
       const lm=after.match(/\bin the ((?:[A-Z][\w’'-]*\s?){1,5})/);const loc=lm&&BS_ROOM.test(lm[1])?bsLoc(lm[1]):"";
       const att=!start&&/^[\s,]*(?:at|during|in)\s+(?:the\s+)?(?:morning worship|worship service|11 ?am)/i.test(after)&&new Date(date+"T12:00").getDay()===0;
@@ -2977,7 +3186,7 @@ function bsScan(pages,bdate){
       else ann=ann.concat(bsAnn(bsParas(L),bdate))}});
   return {list:lst,ann}}
 /* ---- compare with the calendar ---- */
-var BS_STOP=new Set("the a an and of for to in at on with all ages our rhbc church meet meets meeting practice service night ministry ministries team teams kid kids child children childrens youth student students adult adults".split(" "));
+var BS_STOP=new Set("christmas easter the a an and of for to in at on with all ages our rhbc church meet meets meeting practice service night ministry ministries team teams kid kids child children childrens youth student students adult adults".split(" "));
 var BS_SYN={vsm:"vertical student ministry",fbk:"faith builders kids",ga:"gas",ra:"ras",mtg:"meeting",bldg:"building"};
 function bsTok(t){return new Set((t||"").toLowerCase().replace(/[’'`]/g,"").replace(/&/g," ").replace(/[^a-z0-9 ]/g," ").split(/\s+/)
   .flatMap(w=>(BS_SYN[w]||w).split(" ")).filter(w=>w&&!BS_STOP.has(w)).map(w=>w.length>3?w.replace(/(ies)$/,"y").replace(/s$/,""):w))}
@@ -3001,7 +3210,8 @@ function bsReview(scan,onDate,skip,worshipStart){
     if(sk.has([...bsTok(c.title)].sort().join(" "))){rows.push({c,status:"skip"});continue}
     let best=null,bs=-1;for(const x of onDate(c.date).filter(x=>!!c.attachWorship===!!x.label)){const sm=bsSim(c.title,x.title)+(c.start&&x.start===c.start?.25:0)+((c.auds||[]).some(u=>(x.auds||[]).includes(u))?.1:0);if(sm>bs){bs=sm;best=x}}
     const sim=best?bsSim(c.title,best.title):0,same=best&&c.start&&best.start===c.start;
-    const st=!best?"new":(sim>=.6||(same&&sim>=.34))?"dup":(sim>=.3||same)?"maybe":"new";
+    const shareAud=best&&(c.auds||[]).some(u=>(best.auds||[]).includes(u));
+    const st=!best?"new":(sim>=.6||(same&&sim>=.34))?"dup":(sim>=.3||(same&&(sim>0||shareAud)))?"maybe":"new";
     rows.push({c,status:st,match:st==="new"?null:best})}
   return rows.sort((a,b)=>(a.c.date+(a.c.start||"99")).localeCompare(b.c.date+(b.c.start||"99")))}
 /* ---- the review dialog: pick which events from the bulletin to add ---- */
@@ -3069,7 +3279,7 @@ function bsRender(rows){
   addB.onclick=()=>{const wid=mainWorshipId(),w=(state.weekly||[]).find(x=>x.id===wid);let n=0;
     for(const r of neu.concat(may)){if(!r.on)continue;const c=r.c;if(!c.title.trim())continue;
       const rec={id:newId("e"),title:c.title.trim(),date:c.date,cats:c.cats||[],auds:c.auds||[],cat:(c.cats||[])[0]||"",start:c.start||"",end:c.start&&c.end>c.start?c.end:"",loc:normLoc(c.loc||""),desc:(c.desc||"").trim(),url:""};
-      if(c.attachWorship&&w){rec.attach=w.id;rec.start=w.start;rec.end=w.end||"";rec.loc=""}
+      if(c.attachWorship&&w){rec.attach=w.id;rec.title=advName(rec.title);rec.start=w.start;rec.end=w.end||"";rec.loc=""}
       if(rec.loc)rememberLocation(rec.loc);state.events.push(rec);n++}
     state.events.sort(sortEv);published(n===1?"1 event added to the calendar.":n+" events added to the calendar.")};
   count();
@@ -3161,7 +3371,7 @@ function renderWeekly(){
     const eb=document.querySelector(".sunday-head .eyebrow");if(eb)eb.textContent=(cx.size||reps.length||lbl)?"This Sunday · "+shortDate(sk).replace(/^\w+, /,""):"Every Sunday"}
   document.querySelectorAll("[data-weekly]").forEach(box=>{
     box.replaceChildren();
-    for(let d=0;d<7;d++){const items=wk.filter(w=>w.dow===d);if(!items.length)continue;
+        for(let d=0;d<7;d++){const items=wk.filter(w=>w.dow===d);if(!items.length)continue;
       box.append(el("div",{className:"day"},el("h3",{textContent:DAYNAMES[d]}),el("ul",{},...items.map(wkItem))))}
     if(!box.children.length)box.append(el("p",{className:"empty-note",textContent:"No weekly events are listed right now."}));
   });
@@ -3170,6 +3380,7 @@ function renderWeekly(){
     box.append(el("div",{className:"day"},el("h3",{textContent:"Monthly Events"}),el("ul",{},...ms.slice().sort((a,b)=>(a.mode===b.mode?0:a.mode==="nth"?-1:1)||(a.mode==="day"?(+a.day)-(+b.day):((+a.n===-1?6:+a.n)-(+b.n===-1?6:+b.n))||((+a.dow)-(+b.dow)))||(a.start||"").localeCompare(b.start||"")).map(m=>
       el("li",{},el("time",{textContent:m.start?fmtTime(m.start):""}),el("span",{},el("span",{className:"wk-title",textContent:m.title}),el("small",{className:"wk-loc",textContent:moRule(m)}),wkLoc(m),wkAuds(m),m.note?el("small",{className:"wk-note keep-lines",textContent:m.note}):null))))));
   });
+  renderPageSched();
   const byId=Object.fromEntries(wk.map(w=>[w.id,w]));
   document.querySelectorAll("[data-wk]").forEach(n=>{const w=byId[n.dataset.wk];if(!w)return;const f=n.dataset.fmt,D=DAYNAMES[w.dow];
     const t=f==="day"?D+", "+fmtTime(w.start):f==="days"?D+"s, "+fmtTime(w.start):f==="daysrange"?D+"s, "+fmtSpan(w):fmtTime(w.start);
@@ -3408,6 +3619,44 @@ function openChangeOne(id,ret){const c=id?(state.schedChanges||[]).find(x=>x.id=
 function removeSc(id){const c=(state.schedChanges||[]).find(x=>x.id===id);state.schedChanges=(state.schedChanges||[]).filter(x=>x.id!==id);
   published("Regular activities are back on"+(c?" "+shortDate(c.date):"")+".");savedDlg()}
 $("overlay5").querySelector(".dialog").classList.remove("single");
+
+/* superscript number endings (1st, 2nd, 3rd, 4th) in visible text */
+(function(){const RX=/(\d)(st|nd|rd|th)\b/g,SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|TITLE|SUP|CODE|PRE)$/;
+function fix(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{for(let p=n.parentNode;p&&p!==document;p=p.parentNode){if(p.nodeType===1&&(SKIP.test(p.tagName)||p.isContentEditable||p.classList.contains("no-sup")))return NodeFilter.FILTER_REJECT}RX.lastIndex=0;return RX.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
+  const list=[];while(w.nextNode())list.push(w.currentNode);
+  for(const n of list){const t=n.nodeValue,f=document.createDocumentFragment();let i=0;RX.lastIndex=0;let m;while((m=RX.exec(t))){f.append(t.slice(i,m.index+1));const s=document.createElement("sup");s.className="ord";s.textContent=m[2];f.append(s);i=m.index+m[0].length}f.append(t.slice(i));n.replaceWith(f)}}
+let q=false;const run=()=>{q=false;obs.disconnect();try{fix(document.body)}catch(e){}obs.observe(document.body,{childList:true,subtree:true,characterData:true})};
+const obs=new MutationObserver(()=>{if(!q){q=true;requestAnimationFrame(run)}});
+if(document.body)run();else document.addEventListener("DOMContentLoaded",run);})();
+/* When We Meet on ministry pages: lines linked to weekly activities (day and time always from the schedule) */
+const PS_PAGES={kids:"Foundations Kids",students:"Vertical Students",adults:"Adults"};let psPage=null,psId=0;
+function psRows(pg){return((state.pageSched||{})[pg])||[]}
+function psItem(r){const w=(state.weekly||[]).find(x=>x.id===r.wid);if(!w)return null;return r.custom?{...w,title:r.name||w.title,loc:r.loc||"",note:r.note||"",auds:r.aud?[r.aud]:[]}:w}
+function renderPageSched(){document.querySelectorAll("[data-pagesched]").forEach(box=>{const rows=psRows(box.dataset.pagesched),items=rows.map(psItem).filter(Boolean);box.replaceChildren();
+  for(let d=0;d<7;d++){const its=items.filter(w=>w.dow===d).sort((a,b)=>(a.start||"").localeCompare(b.start||""));if(!its.length)continue;box.append(el("div",{className:"day"},el("h3",{textContent:DAYNAMES[d]}),el("ul",{},...its.map(wkItem))))}
+  if(!items.length)box.append(el("p",{className:"empty-note",textContent:"Meeting times will be listed here soon."}));
+  if(canEditFlag&&items.length<rows.length)box.append(el("p",{className:"err",textContent:"Staff Only: a line here is linked to an activity that was removed from the weekly schedule. Use Edit When We Meet to fix it."}))})}
+function psRow(r){const row=el("div",{className:"ps-row"});const L=(t,i,c)=>el("label",{className:c||""},t,i);
+  const act=el("select",{className:"ps-wid"});act.append(el("option",{value:"",textContent:"Choose an activity…"}));sortWk([...(state.weekly||[])]).forEach(w=>act.append(el("option",{value:w.id,textContent:DAYNAMES[w.dow]+" · "+fmtTime(w.start)+" · "+w.title})));act.value=r.wid||"";
+  const rn="psm"+(++psId),r1=el("input",{type:"radio",name:rn,value:"same"}),r2=el("input",{type:"radio",name:rn,value:"custom"});(r.custom?r2:r1).checked=true;
+  const nm=el("input",{className:"ps-name",maxLength:90,value:r.name||""}),au=el("select",{className:"ps-aud"});au.append(el("option",{value:"",textContent:"(Not Shown)"}));for(const a in AUDS)au.append(el("option",{value:a,textContent:AUDS[a]}));au.value=r.aud||"";
+  const lo=el("input",{className:"ps-loc",maxLength:80,value:r.loc||""}),no=el("textarea",{className:"ps-note",maxLength:300});no.value=r.note||"";
+  const cf=el("div",{className:"ps-custom"},L("Name",nm,"full"),L("Who It’s For",au),L("Location",locPicker(lo)),L("Details",no,"full"));
+  const prev=el("small",{className:"ps-prev"});const wOf=()=>(state.weekly||[]).find(x=>x.id===act.value);
+  const sync=()=>{const w=wOf();cf.style.display=r2.checked?"":"none";prev.style.display=r1.checked&&w?"":"none";
+    if(w)prev.textContent="Shows: "+[w.title,w.loc,evAuds(w).map(a=>"For "+AUDS[a]).join(", "),w.note].filter(Boolean).join(" · ");nm.placeholder=w?w.title:""};
+  r2.onchange=()=>{const w=wOf();if(w&&!nm.value&&!lo.value&&!no.value){nm.value=w.title;lo.value=w.loc||"";if(lo._syncLoc)lo._syncLoc();no.value=w.note||"";au.value=evAuds(w)[0]||""}sync()};r1.onchange=sync;act.onchange=sync;
+  row.append(L("Schedule Activity (Sets the Day and Time)",act),el("div",{className:"ps-mode",role:"group"},el("label",{},r1,"Same as the Schedule"),el("label",{},r2,"Custom Details for This Page")),prev,cf,el("div",{},gBtn("Remove Line","ghost small",()=>row.remove())));sync();return row}
+function openPS(pg){closeDlg();psPage=pg;$("dlg17Title").textContent="Edit When We Meet · "+PS_PAGES[pg];const rows=psRows(pg);$("psList").replaceChildren(...(rows.length?rows:[{}]).map(psRow));$("ps-err").hidden=true;$("overlay17").hidden=false;$("overlay17").querySelector(".dialog").scrollTop=0}
+document.querySelectorAll(".ps-edit").forEach(b=>b.onclick=()=>openPS(b.dataset.page));
+$("psAdd").onclick=()=>{const r=psRow({});$("psList").append(r);r.scrollIntoView({block:"nearest"});r.querySelector(".ps-wid").focus()};
+$("psCancel").onclick=closeDlg;
+$("psForm").addEventListener("submit",ev=>{ev.preventDefault();const err=m=>{$("ps-err").textContent=m;$("ps-err").hidden=false};const out=[];
+  for(const row of $("psList").querySelectorAll(".ps-row")){const wid=row.querySelector(".ps-wid").value,custom=row.querySelector('input[value="custom"]').checked;
+    const name=row.querySelector(".ps-name").value.trim(),loc=normLoc(row.querySelector(".ps-loc").value.trim()),note=row.querySelector(".ps-note").value.replace(/\r/g,"").trim(),aud=row.querySelector(".ps-aud").value;
+    if(!wid){if(custom&&(name||loc||note))return err("Each line needs a schedule activity, which sets its day and time.");continue}
+    if(custom){if(loc)rememberLocation(loc);out.push({wid,custom:true,name,aud,loc,note})}else out.push({wid})}
+  state.pageSched={...(state.pageSched||{}),[psPage]:out};published("When We Meet updated on "+PS_PAGES[psPage]+".")});
 
 /* Manage Schedule */
 function manage(tab){msTab=tab||msTab;dlgRet=null;const re={fn:()=>manage(msTab),save:true};
@@ -3908,6 +4157,8 @@ $("peForm").addEventListener("submit",ev=>{ev.preventDefault();const p=state.pho
   dirty=true;editing=true;closeDlg();renderAll();toast("Caption saved. Press “Save Changes” to publish.")});
 
 /* sermon details read from the bulletin PDF (pdf.js, loaded only when needed) */
+/* speaker name only: drop a description after a comma ("Dr. Ron Cava, Former Senior Pastor"), keep Jr., Sr., II, III, IV */
+function cleanBy(x){x=(x||"").trim();const m=/^(.*?),\s*(.*)$/.exec(x);if(!m)return x;return /^(Jr|Sr|II|III|IV)\b\.?$/i.test(m[2].trim())?x:m[1].trim()}
 function parseSermon(L){
   const BOOKS="Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|Samuel|Kings|Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Song of (?:Solomon|Songs)|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|Thessalonians|Timothy|Titus|Philemon|Hebrews|James|Peter|Jude|Revelation";
   const REF=new RegExp("\\b((?:[1-3]|I{1,3})\\s*)?("+BOOKS+")\\s+\\d+\\s*:\\s*\\d+(?:\\s*[-–—]\\s*\\d+(?:\\s*:\\s*\\d+)?)?(?:\\s*,\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?)*");
@@ -3920,7 +4171,7 @@ function parseSermon(L){
   for(let j=i+1;j<L.length&&W.length<12;j++){const s=clean(L[j]);if(!s)continue;if(stop.test(s))break;W.push(s)}
   const res={title:"",scr:"",by:"",series:""};
   const txt=W.join("\n");
-  let m=WHO.exec(txt);if(m)res.by=m[0].trim().replace(/\s*(Title|Scripture|Sermon|Message|Text|Series|Passage)$/,"").replace(/[,;]$/,"");
+  let m=WHO.exec(txt);if(m)res.by=cleanBy(m[0]).replace(/\s*(Title|Scripture|Sermon|Message|Text|Series|Passage)$/,"").replace(/[,;]$/,"");
   // scripture: labeled, else first reference
   m=/Scripture\s*[:\-–]\s*([^\n]+)/i.exec(txt);let sc=m?m[1]:"";const r=REF.exec(sc||txt);if(r)sc=r[0];
   if(sc)res.scr=sc.replace(/\s*:\s*/g,":").replace(/\s*[-–—]\s*/g,"–").replace(/\s*,\s*/g,", ").replace(/\s+/g," ").trim();
@@ -4028,7 +4279,8 @@ function renderSermon(dk,live,label,bo){
   box.replaceChildren(el("div",{className:"lp-top"},el("p",{className:"eyebrow",textContent:(s.title||s.scr||s.by)?(live?"Today’s Sermon":"Sermon"):(live?"Today’s Service":"Service")}),tag));
   if(b.t)box.append(el("p",{className:"lp-day",textContent:b.t}));
   if(s.title)box.append(el("h3",{textContent:"“"+s.title+"”"}));
-  if(s.series)box.append(el("p",{className:"series",textContent:"Series: "+s.series}));
+  /* skip the series line when the title already starts with the series name (sermons with no title of their own) */
+  if(s.series&&!(s.title||"").toLowerCase().startsWith(s.series.toLowerCase()))box.append(el("p",{className:"series"},el("b",{textContent:"Series:"})," "+s.series));
   if(dl.children.length)box.append(dl);
 }
 
@@ -4059,6 +4311,14 @@ function lastServiceKey(){
 }
 /* earlier services: data/services.json is written by a scheduled GitHub job that reads Vimeo */
 var SERVICES=[],picked=null,svcLimit=8;
+/* Special Service filter groups: "First Sunday of Advent" … "Fourth Sunday of Advent" are one choice, "Advent";
+   the full name still shows as the service's label */
+const spGroup=t=>/\bAdvent\b/i.test(t||"")?"Advent":t;
+/* Advent Sundays are saved as "1st Sunday of Advent (Hope)", "2nd … (Peace)", "3rd … (Joy)", "4th … (Love)" (Sam's choice; the endings show as superscript),
+   whether typed, picked or read from a bulletin PDF ("1st Sunday of Advent" works too) */
+function advName(t){t=(t||"").trim();const m=/^(first|second|third|fourth|1st|2nd|3rd|4th)\s+sunday\s+(of|in)\s+advent\b(\s*[-–—(:].*)?$/i.exec(t);if(!m)return t;
+  const i={first:0,"1st":0,second:1,"2nd":1,third:2,"3rd":2,fourth:3,"4th":3}[m[1].toLowerCase()];
+  return ["1st","2nd","3rd","4th"][i]+" Sunday of Advent ("+["Hope","Peace","Joy","Love"][i]+")"}
 const vimeoSrc=(v,auto)=>"https://player.vimeo.com/video/"+encodeURIComponent(v.id)+"?"+(v.h?"h="+encodeURIComponent(v.h)+"&":"")+(auto?"autoplay=1&":"")+"title=0&byline=0&portrait=0";
 const validSvc=v=>v&&/^\d+$/.test(v.id||"")&&/^\d{4}-\d{2}-\d{2}$/.test(v.date||"");
 /* recordings are saved when the stream ends, so a morning service is saved before about 3 PM */
@@ -4077,7 +4337,7 @@ function renderServices(){
   wrap.hidden=!all.length;ul.replaceChildren();if(!all.length)return;
   fillSvcFilters(all);
   const fBy=$("svcBy").value,fDay=$("svcDay").value;
-  const list=all.filter(v=>{const b=svcSermon(v);return(!fBy||(b&&b.s&&b.s.by===fBy))&&(!fDay||(b&&b.t===fDay))});
+  const list=all.filter(v=>{const b=svcSermon(v);return(!fBy||(b&&b.s&&b.s.by===fBy))&&(!fDay||(b&&spGroup(b.t)===fDay))});
   const cnt=$("svcCount");cnt.replaceChildren();
   if(fBy||fDay){cnt.append(list.length+(list.length===1?" service":" services")+(fBy?" with "+fBy:"")+(fDay?(fBy?", ":" for ")+fDay:"")+".");
     const c=el("button",{type:"button",textContent:"Show All Services"});c.onclick=()=>{$("svcBy").value="";$("svcDay").value="";svcLimit=8;renderServices()};cnt.append(c)}
@@ -4090,6 +4350,8 @@ function renderServices(){
     const cur=picked?picked.id===v.id:(showingRecent&&latest&&v.id===latest.id);
     if(cur||b&&b.t)body.append(el("span",{className:"now"},[cur?"Now showing":"",b&&b.t?b.t:""].filter(Boolean).join(" · ")));
     body.append(el("span",{className:"t",textContent:s.title?"“"+s.title+"”":svcName(v)}));
+    /* short series name (the part before the colon) under the title */
+    if(s.series&&!(s.title||"").toLowerCase().startsWith(s.series.toLowerCase()))body.append(el("span",{className:"ser"},el("b",{textContent:"Series:"})," "+s.series.split(":")[0].trim()));
     const meta=[s.scr,s.by].filter(Boolean).join(" · ");if(meta)body.append(el("span",{className:"m",textContent:meta}));
     const side=el("span",{className:"svc-side"});if(v.dur)side.append(fmtDur(v.dur));side.insertAdjacentHTML("beforeend",PLAY_ICON);
     const btn=el("button",{type:"button",className:"svc-item"},date,body,side);
@@ -4118,7 +4380,7 @@ $("sv-clear").onclick=()=>{if(!svEditing)return;const n=state.svcNotes||{};delet
   dirty=true;editing=true;closeDlg();renderAll();toast("Changes cleared. Press “Save Changes” to publish.")};
 $("svForm").addEventListener("submit",ev=>{ev.preventDefault();if(!svEditing)return;
   const v=svEditing,base=isMorning(v)?curSermon(v.date):null,bs=(base&&base.s)||{};
-  const val={t:$("sv-t").value.trim(),title:$("sv-title").value.trim().replace(/^[“"]|[”"]$/g,""),scr:$("sv-scr").value.trim(),by:$("sv-by").value.trim()};
+  const val={t:advName($("sv-t").value),title:$("sv-title").value.trim().replace(/^[“"]|[”"]$/g,""),scr:$("sv-scr").value.trim(),by:$("sv-by").value.trim()};
   const from={t:(base&&base.t)||"",title:bs.title||"",scr:bs.scr||"",by:bs.by||""};
   const note={};for(const k in val)if(val[k]&&val[k]!==from[k])note[k]=val[k];
   const n=state.svcNotes||(state.svcNotes={});if(Object.keys(note).length)n[v.id]=note;else delete n[v.id];
@@ -4170,7 +4432,7 @@ function fillSvcFilters(all){
   const fill=(sel,first,vals)=>{const k=sel.value;sel.replaceChildren(el("option",{value:"",textContent:first}));
     [...vals.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).forEach(([n,c])=>sel.append(el("option",{value:n,textContent:n+" ("+c+")"})));sel.value=vals.has(k)?k:""};
   const by=new Map(),day=new Map();
-  all.forEach(v=>{const b=svcSermon(v);if(!b)return;if(b.s&&b.s.by)by.set(b.s.by,(by.get(b.s.by)||0)+1);if(b.t)day.set(b.t,(day.get(b.t)||0)+1)});
+  all.forEach(v=>{const b=svcSermon(v);if(!b)return;if(b.s&&b.s.by)by.set(b.s.by,(by.get(b.s.by)||0)+1);if(b.t){const g=spGroup(b.t);day.set(g,(day.get(g)||0)+1)}});
   fill($("svcBy"),"All Speakers",by);fill($("svcDay"),"All Services",day);
   $("svcBy").closest("label").hidden=!by.size;$("svcDay").closest("label").hidden=!day.size;
 }
@@ -4290,19 +4552,26 @@ $("nForm").addEventListener("submit",ev=>{
 
 const PENDING="rhbc-pending";
 $("saveBtn").onclick=async()=>{
-  if(!GH.ok||!dirty)return;
+  if(!GH.ok||!dirty||saving)return;
+  saving=true;doneAfterSave=false;
   $("saveBtn").disabled=true;$("saveMsg").textContent="Saving…";
   const body=JSON.stringify(state,null,1)+"\n";
   try{
     await GH.commit(body);
-    SAVED=JSON.parse(JSON.stringify(state));dirty=false;
+    SAVED=JSON.parse(JSON.stringify(state));dirty=false;saving=false;
+    if(doneAfterSave){doneAfterSave=false;editing=false}
     $("saveMsg").textContent="Saved";renderAll();
     toast("Saved. The public site updates in about a minute.");
   }catch(e){
+    saving=false;doneAfterSave=false;
     if(e.status===409||e.status===422){
       try{sessionStorage.setItem(PENDING,JSON.stringify(state))}catch(x){}
       toast("Someone else saved a moment ago. Reloading their version; you can restore your changes after.");
       setTimeout(()=>location.reload(),1800);return;
+    }
+    if((e.status===401||e.status===403)&&GH.mode==="cf"){
+      try{sessionStorage.setItem(PENDING,JSON.stringify(state));sessionStorage.setItem(PENDING+"-why","signin")}catch(x){}
+      dirty=false;toast("Your staff sign-in has ended. Taking you to sign in again…");setTimeout(()=>GH.signIn(),1800);return;
     }
     if(e.status===401||e.status===403){toast("Your staff sign-in key has expired or can’t edit. Sign in again.");}
     else toast("Couldn’t save just now. Check your connection and try again.");
@@ -4311,22 +4580,228 @@ $("saveBtn").onclick=async()=>{
 };
 (function(){let p=null;try{p=sessionStorage.getItem(PENDING)}catch(e){}
   if(!p)return;try{sessionStorage.removeItem(PENDING)}catch(e){}
+  let why=null;try{why=sessionStorage.getItem(PENDING+"-why");sessionStorage.removeItem(PENDING+"-why")}catch(e){}
   if(p===JSON.stringify(SAVED))return;
   let parsed;try{parsed=JSON.parse(p)}catch(e){return}
-  const box=el("div",{className:"restore"},el("span",{textContent:"Your last calendar edits weren’t saved because someone else saved first."}));
-  const r=el("button",{type:"button",className:"btn primary small",textContent:"Restore my edits"});
+  const box=el("div",{className:"restore"},el("span",{textContent:why==="signin"?"Your last edits weren’t saved because your staff sign-in had ended. Any file you added will need to be added again.":"Your last calendar edits weren’t saved because someone else saved first."}));
+  const r=el("button",{type:"button",className:"btn primary small",textContent:"Restore My Edits"});
   const x=el("button",{type:"button",className:"btn ghost small",textContent:"Dismiss"});
   r.onclick=()=>{state=normalize(parsed);dirty=true;editing=true;box.remove();renderAll()};x.onclick=()=>box.remove();
   box.append(r,x);$("restoreSlot").append(box);
 })();
 
+/* ---------- site search ----------
+   The Search button in the header opens one panel that searches, as you type:
+   Pages (the words on every page), Calendar & Events (upcoming one-time events, weekly and monthly activities, special events),
+   Worship Services (sermon title, Scripture, speaker, series, special day), Bulletins, Newsletters and Our Staff.
+   Every word typed must match (in any order); quotes, accents and dashes are ignored. Nothing is stored and nothing is sent anywhere. */
+var srchPages=null,srchSel=-1,srchMoreOpen=new Set(),srchLastFocus=null;
+const SRCH_STOP=new Set(["the","a","an","of","and","to","in","for","on","at","is","are","our","my","with","by","or","what","when","where","how"]);
+/* sample searches (Sam's choice, Option A): Nursery, Luke, Youth, two seasonal words, Deep Dive; only as many as fit on one line show
+   (all six on computers, the first four on phones), so the first seasonal word is the one phones see and is kept short */
+const SRCH_SEASON=[["01-01","New Year","Basketball"],["01-16","Basketball","Missions"],["03-01","Easter","Revival"],["05-01","Graduate","Mother’s Day"],["06-01","Camp","Father’s Day"],["07-01","Camp","Vacation Bible"],["08-01","Missions","Back to School"],["09-16","Revival","Missions"],["11-01","Revival","Thanksgiving"],["11-15","Advent","Christmas"],["12-26","Christmas","New Year"]];
+function srchTry(){const md=TODAY.slice(5);let s=SRCH_SEASON[0];for(const x of SRCH_SEASON)if(md>=x[0])s=x;return["Nursery","Luke","Youth",s[1],s[2],"Deep Dive"]}
+const srchNorm=t=>String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[‘’ʼ`´]/g,"'").replace(/[“”]/g,'"').replace(/[–—‑]/g,"-").toLowerCase();
+function srchWords(q){const all=srchNorm(q).replace(/[^a-z0-9':&-]+/g," ").split(" ").map(w=>w.replace(/^['-]+|['-]+$/g,"")).filter(Boolean);
+  const keep=all.filter(w=>!SRCH_STOP.has(w));return keep.length?keep:all}
+/* a word matches at the start of a word in the text ("bapt" finds "Baptist", "luke" doesn't find "fluke");
+   numbers match anywhere a number starts ("16" finds "3:16") */
+function srchHas(hay,w){let i=hay.indexOf(w);while(i>-1){if(i===0||!/[a-z0-9]/.test(hay[i-1])||(/^\d/.test(w)&&!/\d/.test(hay[i-1])))return true;i=hay.indexOf(w,i+1)}return false}
+/* title matches count most; a whole word ("Luke") beats the start of a longer one ("Lukewarm") */
+function srchSc(tn,words){let sc=0;for(const w of words){if(srchHas(tn,w)){sc+=6;if(new RegExp("(^|[^a-z0-9])"+srchEsc(w)+"($|[^a-z0-9])").test(tn))sc+=3}}return sc}
+const srchEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+/* wrap matched words in <mark>, working on the original text (curly quotes, accents and dashes still match) */
+function srchMark(text,words){
+  const node=document.createDocumentFragment();text=String(text||"");if(!text)return node;
+  const pats=words.map(w=>srchEsc(w).replace(/'/g,"['‘’ʼ]").replace(/-/g,"[-–—‑]").replace(/[a-z]/g,c=>{const m={a:"aàáâäã",e:"eèéêë",i:"iìíîï",o:"oòóôöõ",u:"uùúûü",n:"nñ",c:"cç"}[c];return m?"["+m+"]":c}));
+  if(!pats.length){node.append(text);return node}
+  const rx=new RegExp("(?:^|(?<=[^A-Za-z0-9À-ɏ]))("+pats.sort((a,b)=>b.length-a.length).join("|")+")","gi");
+  let i=0,m;while((m=rx.exec(text))){if(!m[1]){rx.lastIndex++;continue}const s=m.index+m[0].length-m[1].length;node.append(text.slice(i,s),el("mark",{textContent:m[1]}));i=s+m[1].length}
+  node.append(text.slice(i));return node}
+/* a short piece of a long text around the first matched word */
+function srchClip(text,words,len){
+  text=String(text||"").replace(/\s+/g," ").trim();len=len||150;if(text.length<=len)return text;
+  const n=srchNorm(text);let at=-1;for(const w of words){const i=n.indexOf(w);if(i>-1&&(at<0||i<at))at=i}
+  if(at<0)return text.slice(0,len).replace(/\s\S*$/,"")+"…";
+  let s=Math.max(0,at-Math.round(len*.3));if(s>0){const sp=text.indexOf(" ",s);if(sp>-1&&sp<at)s=sp+1}
+  let e=Math.min(text.length,s+len);if(e<text.length){const sp=text.lastIndexOf(" ",e);if(sp>at)e=sp}
+  return(s>0?"…":"")+text.slice(s,e)+(e<text.length?"…":"")}
+
+/* Pages: the words on every page, read once from the page itself (lists filled in from the data are searched in their own groups) */
+const SRCH_SKIP="script,style,select,option,textarea,input,button,[hidden],aside.side,.staff-only,.ms-edit,.ps-edit,.hero-add,.doc-add,#nextUp,#filters,#grid,#agView,#dayList,#upList,#gallery,#staffList,#specialList,#svcList,#svcWrap,#lpSermon,#livePlayer,#bulletinList,#bulletinArchive,#newsList,#newsArchive,#jobList";
+const SRCH_BLOCK="h1,h2,h3,h4,p,li,dt,dd,td,th,blockquote,figcaption,summary,label,.card,a,div";
+function srchBuildPages(){
+  srchPages=[];
+  for(const v of views){
+    const route=v.dataset.route,title=route==="home"?"Home":(v.dataset.title||route);
+    const segs=[],byEl=new Map();
+    const w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||!n.nodeValue.trim())return NodeFilter.FILTER_SKIP;
+      for(let x=p;x&&x!==v;x=x.parentElement){if(x.matches(SRCH_SKIP)&&!(x.hasAttribute("hidden")&&x.classList.contains("view")))return NodeFilter.FILTER_REJECT}return NodeFilter.FILTER_ACCEPT}});
+    while(w.nextNode()){const n=w.currentNode,b=n.parentElement.closest(SRCH_BLOCK)||v;let sg=byEl.get(b);if(!sg){sg={el:b,text:"",head:/^H[1-4]$/.test(b.tagName)};byEl.set(b,sg);segs.push(sg)}sg.text+=n.nodeValue}
+    for(const sg of segs){sg.text=sg.text.replace(/\s+/g," ").trim();sg.n=srchNorm(sg.text)}
+    const keep=segs.filter(sg=>sg.text);
+    srchPages.push({route,title,segs:keep,all:srchNorm(title+" "+keep.map(s=>s.text).join(" ")),tn:srchNorm(title)});
+  }
+}
+function srchPageHits(words){
+  if(!srchPages)srchBuildPages();
+  const out=[];
+  for(const p of srchPages){
+    if(!words.every(w=>srchHas(p.all,w)))continue;
+    let best=null,bs=-1;
+    for(const sg of p.segs){let c=0;for(const w of words)if(srchHas(sg.n,w))c++;if(!c)continue;const sc=c*10+(sg.head?3:0)-Math.min(sg.text.length,600)/200;if(sc>bs){bs=sc;best=sg}}
+    let score=srchSc(p.tn,words);
+    if(best)score+=bs/4;
+    if(p.tn===words.join(" "))score+=20;
+    out.push({grp:"pages",score,title:p.title,sub:best&&best.head&&best.text!==p.title?best.text:"",note:best&&!best.head?srchClip(best.text,words):"",ic:"page",
+      go:()=>srchGoPage(p.route,best,words)});
+  }
+  return out.sort((a,b)=>b.score-a.score);
+}
+/* open a page, scroll to the matching words and flash them gold for a moment */
+function srchGoPage(route,seg,words){
+  srchRoute(route,()=>{let t=seg&&seg.el&&seg.el.isConnected&&!seg.el.closest("[hidden]")?seg.el:null;
+    if(t&&t.classList&&t.classList.contains("view"))t=null;
+    if(!t)return;srchFlash(t)})}
+function srchFlash(t){
+  const r=t.getBoundingClientRect(),hd=document.querySelector("header.top"),top=(hd?hd.getBoundingClientRect().height:0)+8;
+  if(r.top<top||r.bottom>innerHeight-40)scrollToEl(t);
+  t.classList.remove("srch-flash");void t.offsetWidth;t.classList.add("srch-flash");setTimeout(()=>t.classList.remove("srch-flash"),2800)}
+function srchRoute(route,after){
+  if((location.hash||"#home").slice(1)===route||(!location.hash&&route==="home")){show();setTimeout(after,30);return}
+  window.addEventListener("hashchange",()=>setTimeout(after,30),{once:true});location.hash="#"+route}
+
+/* Calendar & Events */
+function srchNextMonthly(m){const d=new Date(now);for(let i=0;i<400;i++){const k=keyOf(d);if(moOn(m,k))return k;d.setDate(d.getDate()+1)}return null}
+function srchNextWeekly(w){const d=new Date(now);d.setDate(d.getDate()+((w.dow-d.getDay()+7)%7));return keyOf(d)}
+const srchHay=parts=>srchNorm(parts.filter(Boolean).join(" "));
+function srchDateIc(k){const d=fromKey(k);const i=el("span",{className:"srch-ic dt"},el("small",{textContent:MONTHS[d.getMonth()].slice(0,3)}),el("b",{textContent:String(d.getDate())}));return i}
+const srchCat=e=>evCats(e).map(c=>(CATS[c]||{}).label||c).concat(evAuds(e).map(a=>AUDS[a]||a));
+function srchEventHits(words){
+  const out=[],add=(it,hay,titleN)=>{if(!words.every(w=>srchHas(hay,w)))return;let sc=srchSc(titleN,words);it.score=(it.score||0)+sc;out.push(it)};
+  for(const e of state.events||[]){if(!e.title||e.date<TODAY||e.hidden)continue;
+    const when=longDate(e.date)+(e.start?" · "+calRange(e):"");
+    add({grp:"events",title:e.title,sub:when+(e.loc?" · "+e.loc:""),note:e.desc?srchClip(e.desc,words,120):"",dt:e.date,ic:"date",score:-(fromKey(e.date)-now)/864e5/60,go:()=>srchGoDate(e.date)},
+      srchHay([e.title,e.loc,e.desc,longDate(e.date),fromKey(e.date).getFullYear(),...srchCat(e),"event"]),srchNorm(e.title))}
+  for(const w of state.weekly||[]){if(!w.title)continue;const k=srchNextWeekly(w);
+    add({grp:"events",title:w.title,sub:"Every "+DAYNAMES[w.dow]+(w.start?" · "+calRange(w):"")+(w.loc?" · "+w.loc:""),note:w.note?srchClip(w.note,words,120):"",ic:"wk",icT:DAYNAMES[w.dow].slice(0,3),score:2,go:()=>srchGoDate(k)},
+      srchHay([w.title,w.loc,w.note,DAYNAMES[w.dow],"weekly every week",...srchCat(w)]),srchNorm(w.title))}
+  for(const m of state.monthly||[]){if(!m.title)continue;const k=srchNextMonthly(m);if(!k)continue;
+    const rule=moRule(m);
+    add({grp:"events",title:m.title,sub:rule+(m.start?" · "+calRange(m):"")+(m.loc?" · "+m.loc:""),note:"Next: "+longDate(k),ic:"mo",icT:"Mo",score:1.5,go:()=>srchGoDate(k)},
+      srchHay([m.title,m.loc,m.note,rule,"monthly",...srchCat(m)]),srchNorm(m.title))}
+  for(const sp of state.specials||[]){if(!sp.title||sp.hidden)continue;
+    add({grp:"events",title:sp.title,sub:"Special Events",note:sp.desc?srchClip(sp.desc,words,120):"",ic:"sp",icT:"★",score:1,go:()=>srchRoute("special-events",()=>{const n=[...document.querySelectorAll("#specialList h3, #specialList b, #specialList h2")].find(x=>x.textContent.trim()===sp.title);if(n)srchFlash(n.closest(".card,article,li,div")||n)})},
+      srchHay([sp.title,sp.desc,"special event"]),srchNorm(sp.title))}
+  return out.sort((a,b)=>b.score-a.score||(a.dt||"").localeCompare(b.dt||""));
+}
+/* show one date on the Calendar: Month view selects the day and scrolls to its details; the other views move to that date */
+function srchGoDate(k){
+  srchRoute("calendar",()=>{goDate(k);
+    if(calMode==="month"){renderGrid();renderDay();const p=$("dayPanel");if(p)srchFlash(p)}
+    else{setCalMode(calMode);renderDay();const lab=longDate(k);
+      const n=calMode==="day"?document.querySelector("#agView .dyview"):calMode==="week"?[...document.querySelectorAll("#agView .wk-col")].find(c=>(c.querySelector("[aria-label]")||c).getAttribute("aria-label")==="Show "+lab):[...document.querySelectorAll("#agView .ag-day")].find(c=>c.getAttribute("aria-label")===lab);
+      srchFlash(n||$("agView"))}})}
+
+/* Worship Services (Vimeo recordings with their bulletin's sermon) */
+function srchSermonHits(words){
+  const out=[];
+  for(const v of SERVICES||[]){if(!validSvc(v))continue;const b=svcSermon(v),s=(b&&b.s)||{},day=b&&b.t||"";
+    const hay=srchHay([s.title,s.scr,s.by,s.series,day,spGroup(day),svcName(v),longDate(v.date),fromKey(v.date).getFullYear(),"sermon worship service video"]);
+    if(!words.every(w=>srchHas(hay,w)))continue;
+    const tn=srchNorm([s.title,s.scr,s.by,s.series,day].join(" "));let sc=srchSc(tn,words);
+    out.push({grp:"sermons",title:s.title?"“"+s.title+"”":svcName(v),sub:[longDate(v.date)+", "+fromKey(v.date).getFullYear(),day].filter(Boolean).join(" · "),note:[s.scr,s.by,s.series?"Series: "+s.series.split(":")[0].trim():""].filter(Boolean).join(" · "),dt:v.date,ic:"date",score:sc,
+      go:()=>srchRoute("worship",()=>{picked=v;setDateBtn(v);renderLive();renderServices();const p=$("livePlayer");if(p)scrollToEl(p)})})}
+  return out.sort((a,b)=>b.score-a.score||b.dt.localeCompare(a.dt));
+}
+/* Bulletins and Newsletters open the PDF in a new tab */
+function srchDocHits(words,kind){
+  const out=[];
+  (state[kind]||[]).forEach(it=>{if(!it.d)return;const s=it.s||{},href=docHref(it);if(!href)return;
+    let title,hay,tn;
+    if(kind==="bulletins"){const dt=fromKey(it.d.slice(0,10));title=dt.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})+" Bulletin";
+      hay=srchHay([title,DAYNAMES[dt.getDay()],it.t,spGroup(it.t),s.title,s.scr,s.by,s.series,"bulletin"]);tn=srchNorm([it.t,s.title,s.scr,s.by,s.series].join(" "))}
+    else{const [y,m]=it.d.split("-").map(Number);title=MONTHS[m-1]+" "+y+" Newsletter"+(it.t?": "+it.t:"");hay=srchHay([title,"newsletter"]);tn=srchNorm(title)}
+    if(!words.every(w=>srchHas(hay,w)))return;
+    let sc=srchSc(tn,words);
+    out.push({grp:kind,title,sub:kind==="bulletins"?[it.t,s.title?"“"+s.title+"”":""].filter(Boolean).join(" · "):"",note:kind==="bulletins"?[s.scr,s.by].filter(Boolean).join(" · "):"",dt:it.d,ic:"pdf",icT:"PDF",href,score:sc})});
+  return out.sort((a,b)=>b.score-a.score||b.dt.localeCompare(a.dt));
+}
+function srchStaffHits(words){
+  const out=[];
+  for(const p of state.staff||[]){if(!p.name)continue;const hay=srchHay([p.name,p.role,p.email,p.bio,"staff"]);if(!words.every(w=>srchHas(hay,w)))continue;
+    const tn=srchNorm(p.name+" "+(p.role||""));let sc=srchSc(tn,words);
+    out.push({grp:"staff",title:p.name,sub:p.role||"",note:srchClip(p.bio||"",words,120),ic:"ini",icT:p.ini||p.name.split(/\s+/).map(x=>x[0]).join("").slice(0,2),score:sc,
+      go:()=>srchRoute("staff",()=>{const n=[...document.querySelectorAll("#staffList *")].find(x=>x.children.length===0&&x.textContent.trim()===p.name);if(n)srchFlash(n.closest(".staff,.card,article,li")||n.parentElement)})})}
+  return out.sort((a,b)=>b.score-a.score);
+}
+const SRCH_GROUPS=[["pages","Pages",srchPageHits,"page","pages"],["events","Calendar & Events",srchEventHits,"event","events"],["sermons","Worship Services",srchSermonHits,"service","services"],["bulletins","Bulletins",w=>srchDocHits(w,"bulletins"),"bulletin","bulletins"],["newsletters","Newsletters",w=>srchDocHits(w,"newsletters"),"newsletter","newsletters"],["staff","Our Staff",srchStaffHits,"person","people"]];
+const SRCH_SHOW=4;
+const SRCH_PAGE_IC='<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.5h6.5L14 5v11.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.5 1.5V5H14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+function srchRow(r,words){
+  const ic=r.ic==="date"?srchDateIc(r.dt):el("span",{className:"srch-ic"});
+  if(r.ic==="page")ic.innerHTML=SRCH_PAGE_IC;else if(r.ic!=="date")ic.textContent=r.icT||"";
+  const kids=[ic,el("span",{className:"srch-t"},srchMark(r.title,words))];
+  if(r.sub)kids.push(el("span",{className:"srch-s"},srchMark(r.sub,words)));
+  if(r.note)kids.push(el("span",{className:"srch-n"},srchMark(r.note,words)));
+  let n;
+  if(r.href){n=el("a",{className:"srch-res",href:r.href,target:"_blank",rel:"noopener"},...kids);n.addEventListener("click",()=>setTimeout(srchClose,0))}
+  else{n=el("button",{type:"button",className:"srch-res"},...kids);n.onclick=()=>{srchClose(true);r.go()}}
+  return n}
+function srchRun(){
+  const q=$("srchQ").value,body=$("srchBody");body.replaceChildren();srchSel=-1;$("srchClear").hidden=!q;
+  const words=srchWords(q);
+  if(!q.trim()||!words.length){
+    const tr=el("div",{className:"srch-try"});srchTry().forEach(t=>{const b=el("button",{type:"button",textContent:t});b.onclick=()=>{$("srchQ").value=t;srchMoreOpen.clear();srchRun();$("srchQ").focus()};tr.append(b)});
+    body.append(el("div",{className:"srch-hint"},el("p",{textContent:"Search pages, events, sermons, bulletins and newsletters. Try a name, a day, a book of the Bible or a speaker."}),tr));srchFitTry();return}
+  let total=0;
+  for(const [key,label,fn,noun,nouns] of SRCH_GROUPS){
+    let hits=[];try{hits=fn(words)}catch(e){hits=[]}
+    if(!hits.length)continue;total+=hits.length;
+    const g=el("section",{className:"srch-grp"},el("h3",{},label,el("span",{textContent:hits.length+" "+(hits.length===1?noun:nouns)})));
+    const open=srchMoreOpen.has(key),shown=open?hits.slice(0,60):hits.slice(0,SRCH_SHOW);
+    shown.forEach(r=>g.append(srchRow(r,words)));
+    if(!open&&hits.length>SRCH_SHOW){const m=el("button",{type:"button",className:"srch-more",textContent:"Show All "+hits.length+" "+label+" →"});m.onclick=()=>{srchMoreOpen.add(key);srchRun();const h=[...$("srchBody").querySelectorAll(".srch-grp h3")].find(x=>x.firstChild.nodeValue===label);if(h)h.scrollIntoView({block:"start"})};g.append(m)}
+    else if(open&&hits.length>60)g.append(el("p",{className:"srch-s",style:"margin:4px 10px",textContent:"Showing the first 60. Add another word to narrow it down."}));
+    body.append(g)}
+  if(!total)body.append(el("div",{className:"srch-none"},"Nothing found for ",el("b",{textContent:"“"+q.trim()+"”"}),". Check the spelling, try fewer words, or ",el("a",{href:"#contact",textContent:"contact the church office"}),"."));
+}
+/* keep the sample searches on one line: hide any that would wrap */
+function srchFitTry(){const tr=document.querySelector("#srchBody .srch-try");if(!tr)return;const b=[...tr.children];b.forEach(x=>x.hidden=false);if(!b.length)return;const top=b[0].offsetTop;b.forEach(x=>{if(x.offsetTop>top+2)x.hidden=true})}
+window.addEventListener("resize",()=>{if(!$("srch").hidden)srchFitTry()});
+function srchOpen(){
+  const p=$("srch");if(!p.hidden)return;srchLastFocus=document.activeElement;closeMenus();
+  p.hidden=false;document.body.classList.add("srch-open");srchMoreOpen.clear();srchRun();
+  const q=$("srchQ");q.focus();q.select()}
+function srchClose(nav){const p=$("srch");if(p.hidden)return;p.hidden=true;document.body.classList.remove("srch-open");
+  if(!nav&&srchLastFocus&&srchLastFocus.focus)try{srchLastFocus.focus()}catch(e){}}
+$("srchBtn").onclick=srchOpen;
+$("srchClose").onclick=()=>srchClose();
+$("srchClear").onclick=()=>{$("srchQ").value="";srchMoreOpen.clear();srchRun();$("srchQ").focus()};
+$("srch").addEventListener("click",e=>{if(e.target===$("srch"))srchClose()});
+let srchT;$("srchQ").addEventListener("input",()=>{clearTimeout(srchT);srchMoreOpen.clear();srchT=setTimeout(srchRun,120)});
+$("srch").addEventListener("keydown",e=>{
+  const items=[...$("srchBody").querySelectorAll(".srch-res")];
+  if(e.key==="Escape"){e.preventDefault();e.stopPropagation();srchClose();return}
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(!items.length)return;e.preventDefault();const cur=items.indexOf(document.activeElement);
+    let i=e.key==="ArrowDown"?cur+1:cur-1;if(i<-1)i=items.length-1;if(i>=items.length)i=items.length-1;if(i===-1){$("srchQ").focus();return}items[i].focus();return}
+  if(e.key==="Enter"&&document.activeElement===$("srchQ")){e.preventDefault();clearTimeout(srchT);srchRun();const f=$("srchBody").querySelector(".srch-res");if(f)f.click();return}
+  if(e.key==="Tab"){const f=[...$("srch").querySelectorAll("input,button:not([hidden]),a[href]")].filter(x=>!x.closest("[hidden]"));if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+},true);
+/* press / (or Ctrl+K / ⌘K) on any page to search, unless typing in a box */
+document.addEventListener("keydown",e=>{const t=e.target,typing=t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+  if(!$("srch").hidden)return;
+  if((e.key==="/"&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey)||((e.ctrlKey||e.metaKey)&&(e.key==="k"||e.key==="K"))){if(document.querySelector(".overlay:not([hidden])"))return;e.preventDefault();srchOpen()}});
+
 renderAll();show();
 
-/* staff sign-in (GitHub key) */
-if(GH.ok){toggles.forEach(t=>t.hidden=false);document.querySelectorAll(".ms-edit,.hero-add,.doc-add,.ls-edit").forEach(b=>b.hidden=false);canEditFlag=true;assetsApi=GH.assets;renderNotice();renderPhotos();renderAll();}
+/* staff sign-in: Cloudflare Access email sign-in on the Worker and church domain; GitHub key on github.io */
+if(GH.ok){toggles.forEach(t=>t.hidden=false);document.querySelectorAll(".ms-edit,.hero-add,.doc-add,.ls-edit,.ps-edit").forEach(b=>b.hidden=false);canEditFlag=true;assetsApi=GH.assets;renderNotice();renderPhotos();renderAll();}
 $("staffLink").textContent=GH.ok?"Staff Sign Out":"Staff Sign In";
 $("staffLink").onclick=e=>{e.preventDefault();
-  if(GH.ok){if(dirty&&!confirm("You have unsaved changes. Sign Out anyway?"))return;GH.forget();location.reload();return}
+  if(GH.ok){if(dirty&&!confirm("You have unsaved changes. Sign Out anyway?"))return;if(GH.mode==="cf"){dirty=false;GH.signOut();return}GH.forget();location.reload();return}
+  if(GH.mode==="cf"){GH.signIn();return}
   $("gh-key").value="";$("gh-err").hidden=true;$("overlay10").hidden=false;setTimeout(()=>$("gh-key").focus(),30)};
 $("gh-cancel").onclick=closeDlg;
 $("ghForm").addEventListener("submit",async ev=>{ev.preventDefault();
@@ -4334,7 +4809,7 @@ $("ghForm").addEventListener("submit",async ev=>{ev.preventDefault();
   if(!k)return err("Paste your staff sign-in key.");
   $("gh-go").disabled=true;$("gh-go").textContent="Checking…";
   const r=await GH.check(k);
-  $("gh-go").disabled=false;$("gh-go").textContent="Sign in";
+  $("gh-go").disabled=false;$("gh-go").textContent="Sign In";
   if(r!=="ok")return err(r==="readonly"?"That key can view but not edit the site. Create a key with “Contents: Read and write.”":r==="net"?"Couldn’t reach GitHub. Check your connection and try again.":"That key didn’t work. Check that you copied all of it, and that it hasn’t expired.");
   GH.remember(k);location.reload();
 });
@@ -4344,7 +4819,7 @@ if(GH.notice)setTimeout(()=>toast(GH.notice),400);
 <script>
 (function(){
 "use strict";
-const OWNER="hctynch",REPO="rhbc-website",BRANCH="main",API="https://api.github.com/repos/"+OWNER+"/"+REPO;
+const OWNER="RockyHockBaptistChurch",REPO="rhbc-website",BRANCH="main",API="https://api.github.com/repos/"+OWNER+"/"+REPO;
 const KEY="rhbc-gh-key";
 const store={get(){try{return localStorage.getItem(KEY)||sessionStorage.getItem(KEY)}catch(e){return null}},
   set(v){try{localStorage.setItem(KEY,v)}catch(e){try{sessionStorage.setItem(KEY,v)}catch(x){}}},
@@ -4389,6 +4864,50 @@ GH.commit=async body=>{
   GH.head=c.sha;GH.tree=t.sha;files.forEach(p=>delete GH.pending[p]);
   return files.length;
 };
+/* Cloudflare mode: staff sign in with their email (Cloudflare Access); the Worker saves to GitHub */
+const CF=location.protocol==="https:"&&!/(^|\.)github\.io$|^localhost$|^127\.|\.test$/.test(location.hostname);
+GH.mode=CF?"cf":"gh";
+if(CF){
+  const FLAG="rhbc-staff",flag={get(){try{return localStorage.getItem(FLAG)==="1"}catch(e){return false}},set(){try{localStorage.setItem(FLAG,"1")}catch(e){}},del(){try{localStorage.removeItem(FLAG)}catch(e){}}};
+  GH.flag=flag;GH.files={};
+  const R2=p=>/^(bulletins|newsletters|photos)\//.test(p);
+  const cf=async(path,opt={})=>{
+    const r=await fetch(path,{...opt,cache:"no-store",credentials:"same-origin",redirect:"manual",headers:{"X-RHBC-Staff":"1",...(opt.headers||{})}});
+    if(r.type==="opaqueredirect"||!r.ok){const e=new Error("staff "+(r.status||"signed out"));e.status=r.type==="opaqueredirect"?401:r.status;throw e}
+    return r.json()};
+  GH.signIn=()=>{location.href="/sign-in?to="+encodeURIComponent(location.hash||"")};
+  GH.signOut=async()=>{flag.del();
+    try{await fetch("/api/sign-out",{credentials:"same-origin",redirect:"manual"})}catch(e){}
+    try{await fetch("/cdn-cgi/access/logout",{mode:"no-cors",credentials:"include"})}catch(e){}
+    location.reload()};
+  const cfExists=async path=>{if(GH.pending[path])return true;return(await cf("/api/staff/exists?path="+encodeURIComponent(path))).exists};
+  GH.assets={async upload(file,opt){
+    const folder=(opt&&opt.folder)||"files",d=new Date(),day=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    const fixed=opt&&opt.name;let name=fixed?(opt.raw?opt.name:slug(opt.name)):slug(file.name);
+    for(let k=0;k<8;k++){
+      const path=fixed?folder+"/"+(k?name.replace(/(\.[a-z0-9]+)?$/,(opt.raw?" ("+(k+1)+")":"-"+(k+1))+"$1"):name):folder+"/"+day+"-"+(k?k+"-":"")+name;
+      if(await cfExists(path))continue;
+      GH.pending[path]=true;GH.files[path]=file;GH.local[path]=URL.createObjectURL(file);
+      return{id:path,url:GH.local[path]};
+    }
+    throw new Error("name");
+  }};
+  /* one save: PDFs and photos go straight to R2; site.json (and other files) are committed to GitHub by the Worker */
+  GH.commit=async body=>{
+    const files=Object.keys(GH.pending).filter(p=>body.indexOf(JSON.stringify(p))>=0),list=[];
+    for(const p of files){
+      const f=GH.files[p];
+      if(R2(p)&&!GH.sent[p]){await cf("/api/staff/upload?path="+encodeURIComponent(p),{method:"PUT",body:f,headers:{"Content-Type":f.type||"application/octet-stream"}});GH.sent[p]=true}
+      if(R2(p)&&!GH.copy)continue;
+      if(!GH.blobs[p])GH.blobs[p]=(await cf("/api/staff/blob",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:await fileB64(f),encoding:"base64"})})).sha;
+      list.push({path:p,sha:GH.blobs[p]});
+    }
+    const r=await cf("/api/staff/save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({base:GH.head,data:body,files:list,uploaded:files.filter(R2)})});
+    GH.head=r.head;files.forEach(p=>{delete GH.pending[p];delete GH.files[p];delete GH.blobs[p];delete GH.sent[p]});
+    return files.length;
+  };
+  GH.sent={};GH.blobs={};
+}
 window.__RHBC_GH=GH;
 const LOG=window.__RHBC_LOG=window.__RHBC_LOG||[],RELOAD="rhbc-reloaded";
 const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
@@ -4414,6 +4933,20 @@ const load=async()=>{
     catch(e){LOG.push("Data download "+(i?"second":"first")+" try failed: "+e.message)}}
   return null};
 (async()=>{
+  if(CF){
+    const st=new URLSearchParams(location.search).get("staff");
+    if(st){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
+      if(st==="signed-in")GH.flag.set();
+      else GH.notice=st==="not-set-up"?"Staff sign-in isn’t set up on this website yet.":"Sign-in didn’t finish. Please try again, or ask the site administrator."}
+    if(st==="signed-in"||GH.flag.get()){
+      try{
+        const r=await fetch("/api/me",{cache:"no-store",credentials:"same-origin"});const m=await r.json();
+        if(m.signedIn){GH.ok=true;GH.head=m.head;GH.who=m.name;GH.copy=m.copyToGitHub;if(st==="signed-in")GH.notice="Signed in as "+m.name+".";return start(JSON.parse(m.data))}
+        GH.flag.del();GH.notice=m.setup===false?"Staff sign-in isn’t set up on this website yet.":"Your staff sign-in has ended. Sign in again to edit.";
+      }catch(e){GH.notice="Couldn’t reach the staff sign-in service, so you’re seeing the public view."}
+    }
+    return start(await load());
+  }
   if(token){
     try{
       const [info,ref]=await Promise.all([api(""),api("/git/ref/heads/"+BRANCH)]);
