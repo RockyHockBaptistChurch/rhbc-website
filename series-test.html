@@ -1065,7 +1065,7 @@ body.srch-open{overflow:hidden}
 @media print{.srch-btn,.srch{display:none!important}}
 </style>
 
-<div id="testBanner" style="background:#D4A017;color:#1d1b1f;font:14px/1.4 system-ui,sans-serif;padding:10px 14px;text-align:center"><b>TEST SITE · Sermon Series</b> · Go to Resources → Worship Services. Try the Speaker &amp; Series dropdown, the series names (under each sermon and above the video), the Now Preaching box, the List · By Series switch, Next and Previous under the video, and Search for a series such as “Jonah”. Saving here updates the real site, so please don’t press Save Changes.</div><style>@media print{#testBanner{display:none!important}}</style>
+<div id="testBanner" style="background:#D4A017;color:#1d1b1f;font:14px/1.4 system-ui,sans-serif;padding:10px 14px;text-align:center"><b>TEST SITE · Sermon Series</b> · Go to Resources → Worship Services. Try the Speaker &amp; Series dropdown, the series names (under each sermon and above the video), the Current Series box, the List · By Series switch, Next and Previous under the video, and Search for a series such as “Jonah”. Saving here updates the real site, so please don’t press Save Changes.</div><style>@media print{#testBanner{display:none!important}}</style>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Rocky Hock Baptist Church home">
@@ -4177,7 +4177,7 @@ function renderSvcNow(){
   const x=SERIES[k],tk=nyKey(),so=x.dates.filter(d=>d<=tk).length||x.dates.length,vids=serVids(k);
   const watch=el("button",{type:"button",className:"btn primary small",textContent:"Watch From the Beginning"});watch.onclick=()=>{$("svcBy").value=SER_PRE+k;svcView="list";playSvc(vids[0])};
   const all=el("button",{type:"button",className:"btn ghost small",textContent:"See All Parts"});all.onclick=()=>showSeries(k);
-  box.replaceChildren(el("div",{},el("p",{className:"ey",textContent:"Now Preaching"}),el("h3",{textContent:x.full}),
+  box.replaceChildren(el("div",{},el("p",{className:"ey",textContent:"Current Series"}),el("h3",{textContent:x.full}),
     el("p",{className:"m",textContent:[x.by,so+(so===1?" Part So Far":" Parts So Far")].filter(Boolean).join(" · ")})),el("div",{className:"acts"},watch,all));
   box.hidden=false;
 }
@@ -4187,7 +4187,7 @@ function renderSerCards(){
   Object.keys(SERIES).filter(k=>SERIES[k].n).sort((a,b)=>SERIES[b].dates.slice(-1)[0].localeCompare(SERIES[a].dates.slice(-1)[0])).forEach(k=>{
     const x=SERIES[k],rest=x.full.includes(":")?x.full.slice(x.full.indexOf(":")+1).trim():"",parts=x.dates.length;
     const c=el("button",{type:"button",className:"ser-card"});
-    if(k===now)c.append(el("span",{className:"tag",textContent:"Now Preaching"}));
+    if(k===now)c.append(el("span",{className:"tag",textContent:"Current Series"}));
     c.append(el("b",{textContent:k}));if(rest)c.append(el("span",{className:"sub",textContent:rest}));
     c.append(el("span",{className:"m",textContent:[x.by,fmtSerDates(x),parts+(parts===1?" Part":" Parts")].filter(Boolean).join(" · ")}),el("span",{className:"go",textContent:"See All Parts →"}));
     c.setAttribute("aria-label",x.full+", "+[x.by,fmtSerDates(x),parts+" parts"].filter(Boolean).join(", "));
@@ -4281,9 +4281,13 @@ function renderLive(){
   $("liveText").textContent=name+" is streaming";
   /* between streams, a Vimeo event player shows its latest recording, so keep the box up */
   const latest=latestSvc();
+  /* choosing the most recent service (from the list, Next in Series or search) when nothing is live shows it as the Most Recent Service,
+     not an earlier one, so "Back to the Most Recent Service" doesn't appear; it still starts playing */
+  if(picked&&latest&&picked.id===latest.id&&!ls.on&&L.mode!=="off"){picked=null;setDateBtn(null);playLatest=true;if(liveShown==="r"+latest.id)liveShown=null}
   const recent=!ls.on&&L.mode!=="off"&&(latest?latest.date:/vimeo\.com\/event\/\d+/.test(L.url||"")&&lastServiceKey());
   let wait=false;if(ls.on&&ls.svc&&L.mode!=="on"){const[wh,wm]=ls.svc.start.split(":").map(Number);wait=nyNow().min<wh*60+wm}
   const mode=picked?"picked":ls.on?(wait?"wait":"live"):recent?"recent":"none";
+  const autoL=playLatest;playLatest=false;
   bar.hidden=!ls.on;pl.hidden=mode==="none";
   const head=$("lpHead");head.classList.toggle("recent",mode==="recent");
   head.classList.toggle("recent",mode==="recent"||mode==="picked");
@@ -4294,7 +4298,7 @@ function renderLive(){
   else note.textContent=mode==="wait"?"The live stream will appear here at "+fmtTime(ls.svc.start)+". If it doesn’t start shortly after, refresh this page.":mode==="recent"?"Press play to watch. Earlier services are listed below.":"If the live stream doesn’t start shortly, refresh this page.";
   const key=mode==="picked"?"p"+picked.id:mode==="recent"?"r"+(latest?latest.id:""):mode;
   if(mode==="wait"&&liveShown!==key)$("lpFrame").replaceChildren(el("div",{className:"lp-wait"},el("span",{className:"lp-dot"}),el("b",{textContent:"Live stream will begin shortly."}),el("span",{textContent:"Service starts at "+fmtTime(ls.svc.start)+"."})));
-  else if(mode!=="none"&&liveShown!==key){$("lpFrame").replaceChildren(el("iframe",{src:mode==="picked"?vimeoSrc(picked,true):(mode==="recent"&&latest)?vimeoSrc(latest,false):liveEmbed(L.url),title:mode==="live"?"Live worship service":mode==="picked"?"Worship service, "+longDate(picked.date):"Most recent worship service",allow:"autoplay; encrypted-media; picture-in-picture; fullscreen",allowFullscreen:true,loading:"lazy",referrerPolicy:"strict-origin-when-cross-origin"}))}
+  else if(mode!=="none"&&liveShown!==key){$("lpFrame").replaceChildren(el("iframe",{src:mode==="picked"?vimeoSrc(picked,true):(mode==="recent"&&latest)?vimeoSrc(latest,autoL):liveEmbed(L.url),title:mode==="live"?"Live worship service":mode==="picked"?"Worship service, "+longDate(picked.date):"Most recent worship service",allow:"autoplay; encrypted-media; picture-in-picture; fullscreen",allowFullscreen:true,loading:"lazy",referrerPolicy:"strict-origin-when-cross-origin"}))}
   if(mode==="none"&&liveShown!=="none")$("lpFrame").replaceChildren();
   if(liveShown!==key){liveShown=key;if(typeof renderServices==="function")setTimeout(renderServices,0)}if(mode==="none"){}
   else if(mode==="live"||mode==="wait")renderSermon(nyKey(),true);
@@ -4308,7 +4312,7 @@ function renderLive(){
 }
 setInterval(renderLive,30000);
 /* Next in Series: under the video, when the service playing is part of a series */
-var serNavSig="";
+var serNavSig="",playLatest=false;
 function renderSerNav(v){
   const nav=$("lpSerNav"),b=v&&svcSermon(v),k=b&&serKey(b.s),vids=k?serVids(k):[],i=v?vids.findIndex(x=>x.id===v.id):-1;
   const sig=k&&i>-1&&vids.length>1?k+"|"+v.id+"|"+vids.length+"|"+Object.keys(SERIES).length:"";if(sig===serNavSig)return;serNavSig=sig;
