@@ -1063,7 +1063,7 @@ body.srch-open{overflow:hidden}
 @media print{.srch-btn,.srch{display:none!important}}
 </style>
 
-<div id="testBanner" style="background:#D4A017;color:#1d1b1f;font:14px/1.4 system-ui,sans-serif;padding:10px 14px;text-align:center"><b>TEST SITE · Sermon Series</b> · Go to Resources → Worship Services. Try By Series (this year, then Earlier Years), the Speaker &amp; Series dropdown, the series names, Next and Previous under the video, Search for “Jonah”, and evening services such as the October 2026 revival or the Christmas programs. Saving here updates the real site, so please don’t press Save Changes.</div><style>@media print{#testBanner{display:none!important}}</style>
+<div id="testBanner" style="background:#D4A017;color:#1d1b1f;font:14px/1.4 system-ui,sans-serif;padding:10px 14px;text-align:center"><b>TEST SITE · Sermon Series</b> · Go to Resources → Worship Services. Try By Series (this year, then Earlier Years), the Speaker &amp; Series dropdown (for example Nehemiah), the series names, Next and Previous under the video, Search for “Jonah”, and evening services such as the October 2026 revival or the Christmas programs. Saving here updates the real site, so please don’t press Save Changes.</div><style>@media print{#testBanner{display:none!important}}</style>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Rocky Hock Baptist Church home">
@@ -4037,11 +4037,10 @@ function renderSermon(dk,live,label,bo){
   const tag=live?el("span",{className:"lp-live"},el("span",{className:"ldot",ariaHidden:"true"}),el("b",{textContent:"LIVE NOW"})):el("span",{className:"lp-live lp-rec"},el("b",{textContent:(label||"Most Recent Service")+" · "+shortDate(dk)}));
   box.replaceChildren(el("div",{className:"lp-top"},el("p",{className:"eyebrow",textContent:(s.title||s.scr||s.by)?(live?"Today’s Sermon":"Sermon"):(live?"Today’s Service":"Service")}),tag));
   if(b.t)box.append(el("p",{className:"lp-day",textContent:b.t}));
-  if(s.title)box.append(el("h3",{textContent:"“"+s.title+"”"}));
+  if(s.title)box.append(el("h3",{textContent:"“"+serTitle(s,dk)+"”"}));
   /* skip the series line when the title already starts with the series name (sermons with no title of their own) */
   const sk=serKey(s),part=sk?serPart(sk,dk):0,has=sk&&SERIES[sk]&&SERIES[sk].n;
-  if(s.series&&!(s.title||"").toLowerCase().startsWith(s.series.toLowerCase()))box.append(el("p",{className:"series"},el("b",{textContent:"Series:"})," ",has?serLink(sk,s.series):s.series,part?el("span",{className:"ser-part",textContent:" · Part "+part}):""));
-  else if(has)box.append(el("p",{className:"series"},serLink(sk,"See the Whole Series"),part?el("span",{className:"ser-part",textContent:" · Part "+part}):""));
+  if(s.series)box.append(el("p",{className:"series"},el("b",{textContent:"Series:"})," ",has?serLink(sk,s.series):s.series,part?el("span",{className:"ser-part",textContent:" · Part "+part}):""));
   if(dl.children.length)box.append(dl);
 }
 
@@ -4079,13 +4078,23 @@ var SERIES={};
 function serKey(s){return s&&s.series?s.series.split(":")[0].trim():""}
 var SER_PRE="series:";
 function buildSeries(all){
-  const S={},add=(k,full,by,d)=>{const x=S[k]||(S[k]={full,byc:{},dates:new Set(),n:0});if(full.length>x.full.length)x.full=full;if(by)x.byc[by]=(x.byc[by]||0)+1;if(d)x.dates.add(d)};
-  (state.bulletins||[]).forEach(b=>{const k=serKey(b.s);if(k&&b.d)add(k,b.s.series.trim(),b.s.by,b.d.slice(0,10))});
+  const S={},add=(k,full,by,d,title)=>{const x=S[k]||(S[k]={full,byc:{},dates:new Set(),n:0,titles:{}});if(full.length>x.full.length)x.full=full;if(by)x.byc[by]=(x.byc[by]||0)+1;if(d){x.dates.add(d);if(title)x.titles[d]=title}};
+  (state.bulletins||[]).forEach(b=>{const k=serKey(b.s);if(k&&b.d)add(k,b.s.series.trim(),b.s.by,b.d.slice(0,10),b.s.title)});
   all.forEach(v=>{const b=svcSermon(v),k=b&&serKey(b.s);if(!k)return;add(k,b.s.series.trim(),"",v.date);S[k].n++});
-  for(const k in S){const x=S[k];x.by=Object.keys(x.byc).sort((a,b)=>x.byc[b]-x.byc[a])[0]||"";x.dates=[...x.dates].sort()}
+  /* part numbers: the "– Part 4" printed at the end of a title wins (so a missing bulletin, such as May 17, 2026, doesn't shift
+     the count), and the Sundays after it count on from there. A much smaller number is that sermon's own part
+     ("The Great Revival of Nineveh – Part 2" is Jonah Part 12), so it stays in the title */
+  for(const k in S){const x=S[k];x.by=Object.keys(x.byc).sort((a,b)=>x.byc[b]-x.byc[a])[0]||"";x.dates=[...x.dates].sort();
+    x.part={};x.strip={};let next=1;
+    x.dates.forEach(d=>{const m=titlePart(x.titles[d]);let p=next;if(m&&m>=next&&m-next<=3){p=m;x.strip[d]=1}x.part[d]=p;next=p+1})}
   SERIES=S;
 }
-function serPart(k,d){const x=SERIES[k];if(!x)return 0;const i=x.dates.indexOf(d);return i<0?0:i+1}
+const ROMAN={I:1,V:5,X:10};
+function titlePart(title){const m=/\s+[–—-]\s+Part\s+([IVX]+|\d+)\s*$/i.exec(title||"");if(!m)return 0;const r=m[1].toUpperCase();
+  if(/^\d+$/.test(r))return +r;let n=0;for(let i=0;i<r.length;i++){const a=ROMAN[r[i]],b=ROMAN[r[i+1]]||0;n+=a<b?-a:a}return n}
+function serPart(k,d){const x=SERIES[k];return x&&x.part?x.part[d]||0:0}
+/* the sermon title without its series part number, which shows beside the series name instead */
+function serTitle(s,d){const k=serKey(s),x=k&&SERIES[k];return x&&x.strip&&x.strip[d]?(s.title||"").replace(/\s+[–—-]\s+Part\s+([IVX]+|\d+)\s*$/i,""):(s.title||"")}
 /* show one series in Earlier Services, oldest first, and scroll the list into view */
 function showSeries(k){const sel=$("svcBy");if(!SERIES[k])return;svcView="list";sel.value=SER_PRE+k;$("svcDay").value="";svcLimit=8;renderServices();scrollToEl($("svcHead"))}
 /* recordings in a series, oldest first */
@@ -4147,12 +4156,12 @@ function renderServices(){
     const body=el("span",{className:"svc-body"});
     const cur=picked?picked.id===v.id:(showingRecent&&latest&&v.id===latest.id);
     if(cur||b&&b.t)body.append(el("span",{className:"now"},[cur?"Now showing":"",b&&b.t?b.t:""].filter(Boolean).join(" · ")));
-    body.append(el("span",{className:"t",textContent:s.title?"“"+s.title+"”":svcName(v)}));
+    body.append(el("span",{className:"t",textContent:s.title?"“"+serTitle(s,v.date)+"”":svcName(v)}));
     /* short series name (the part before the colon) under the title */
     /* tapping the series name lists the whole series; "Part 3" comes from the bulletins */
     const sk=serKey(s),part=sk?serPart(sk,v.date):0;
-    if(sk&&!(s.title||"").toLowerCase().startsWith(s.series.toLowerCase()))body.append(el("span",{className:"ser"},el("b",{textContent:"Series:"})," ",serLink(sk,sk),part?el("span",{className:"ser-part",textContent:" · Part "+part}):""));
-    else if(sk&&!fSer)body.append(el("span",{className:"ser"},serLink(sk,"See the Whole Series"),part?el("span",{className:"ser-part",textContent:" · Part "+part}):""));
+    /* every sermon in a series shows the same line, even when its title is the series name */
+    if(sk)body.append(el("span",{className:"ser"},el("b",{textContent:"Series:"})," ",serLink(sk,sk),part?el("span",{className:"ser-part",textContent:" · Part "+part}):""));
     const meta=[s.scr,s.by].filter(Boolean).join(" · ");if(meta)body.append(el("span",{className:"m",textContent:meta}));
     const side=el("span",{className:"svc-side"});if(v.dur)side.append(fmtDur(v.dur));side.insertAdjacentHTML("beforeend",PLAY_ICON);
     const row=el("div",{className:"svc-item"+(cur?" cur":"")},date,body,side);
@@ -4238,7 +4247,7 @@ function drawDp(){
     back(dp.y,()=>dp.step="m");head.append(el("b",{textContent:MONTHS[dp.m]+" "+dp.y}));
     const list=el("div",{className:"svc-pop-days"}),mk=dp.y+"-"+pad(dp.m+1);
     all.filter(v=>v.date.slice(0,7)===mk).slice().reverse().forEach(v=>{const d=fromKey(v.date),b=svcSermon(v),s=(b&&b.s)||{};
-      const t=el("span",{className:"dt"},el("span",{textContent:s.title?"“"+s.title+"”":svcName(v)}));
+      const t=el("span",{className:"dt"},el("span",{textContent:s.title?"“"+serTitle(s,v.date)+"”":svcName(v)}));
       const sub=[isMorning(v)?"":"Evening",b&&b.t,s.by].filter(Boolean).join(" · ");if(sub)t.append(el("small",{textContent:sub}));
       const btn=el("button",{type:"button"},el("span",{className:"dn"},el("small",{textContent:DOWS[d.getDay()]}),el("b",{textContent:String(d.getDate())})),t);
       if(picked&&picked.id===v.id)btn.setAttribute("aria-current","true");
@@ -4568,7 +4577,7 @@ function srchSermonHits(words){
     const hay=srchHay([s.title,s.scr,s.by,s.series,day,spGroup(day),svcName(v),longDate(v.date),fromKey(v.date).getFullYear(),"sermon worship service video"]);
     if(!words.every(w=>srchHas(hay,w)))continue;
     const tn=srchNorm([s.title,s.scr,s.by,s.series,day].join(" "));let sc=srchSc(tn,words);
-    out.push({grp:"sermons",title:s.title?"“"+s.title+"”":svcName(v),sub:[longDate(v.date)+", "+fromKey(v.date).getFullYear(),day].filter(Boolean).join(" · "),note:[s.scr,s.by,s.series?"Series: "+s.series.split(":")[0].trim():""].filter(Boolean).join(" · "),dt:v.date,ic:"date",score:sc,
+    out.push({grp:"sermons",title:s.title?"“"+serTitle(s,v.date)+"”":svcName(v),sub:[longDate(v.date)+", "+fromKey(v.date).getFullYear(),day].filter(Boolean).join(" · "),note:[s.scr,s.by,s.series?"Series: "+s.series.split(":")[0].trim():""].filter(Boolean).join(" · "),dt:v.date,ic:"date",score:sc,
       go:()=>srchRoute("worship",()=>{picked=v;setDateBtn(v);renderLive();renderServices();const p=$("livePlayer");if(p)scrollToEl(p)})})}
   return out.sort((a,b)=>b.score-a.score||b.dt.localeCompare(a.dt));
 }
