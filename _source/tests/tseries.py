@@ -33,6 +33,11 @@ async def main():
       i=vals.index('Dr. Rusty Womack');after=[o[0] for o in opts[i+1:i+4]]
       chk(all(a.startswith('series:') for a in after),f'Rusty Womack followed by his 3 series {after}')
       chk(vals.index('series:Jonah')<vals.index('series:Nehemiah'),'newest series first under a speaker')
+      # both dropdowns list the most recent first, choirs included
+      import json as _j
+      people=[o[0] for o in opts[1:] if not o[0].startswith('series:')]
+      days=await pg.evaluate('[...document.querySelectorAll("#svcDay option")].slice(1).map(o=>o.value)')
+      chk(people[:3]==["Children's Choir",'Pastor Trey Rogers','Rev. Keith Nuckolls'] and days[:2]==["Children's Choir Christmas Musical",'Advent'],f'most recent first: {people[:5]} | {days[:4]}')
       # the list shows tappable series names with parts
       r=await pg.evaluate('[...document.querySelectorAll("#svcList .ser")].map(s=>s.textContent)')
       chk(any('Part' in x for x in r),f'list shows series parts {r[:3]}')
