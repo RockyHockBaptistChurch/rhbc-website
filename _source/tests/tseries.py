@@ -94,7 +94,13 @@ async def main():
       chk(await pg.evaluate('!!document.querySelector(".lp-note-btn")'),'part 1 shows Back to the Most Recent Service')
       await pg.click('#lpSerNav .nx');await pg.wait_for_timeout(600)
       r=await pg.evaluate('({back:!!document.querySelector(".lp-note-btn"),head:document.querySelector("#lpHead b").textContent,auto:(document.querySelector("#lpFrame iframe")||{}).src||"",cur:!!document.querySelector("#svcList li:nth-child(2) [aria-current]"),ser:document.getElementById("svcBy").value})')
-      chk(not r['back'] and r['head']=='MOST RECENT SERVICE' and 'autoplay=1' in r['auto'] and r['cur'] and r['ser']=='series:Heaven or Hell?',f'Next onto the newest part: no Back button, still plays {r}')
+      import json as _j
+      vids=[x for x in _j.load(open(SITE+'data/services.json'))['videos'] if x.get('id','').isdigit()]
+      latest_is_part=vids[0]['date']=='2026-12-06' and int(vids[0]['time'][:2])<15  # is Heaven or Hell? Part 2 the newest recording?
+      if latest_is_part:
+        chk(not r['back'] and r['head']=='MOST RECENT SERVICE' and 'autoplay=1' in r['auto'] and r['cur'] and r['ser']=='series:Heaven or Hell?',f'Next onto the newest part: no Back button, still plays {r}')
+      else:  # a newer recording (the evening musical) came after it, so Part 2 is an earlier service
+        chk(r['back'] and r['head']=='EARLIER SERVICE' and 'autoplay=1' in r['auto'] and r['cur'],f'Next onto Part 2, which is no longer the newest recording: Back button shows {r}')
       await pg.click('#svcCount button');await pg.wait_for_timeout(200)
       # 3. By Series view
       await pg.click('#svcViewSer');await pg.wait_for_timeout(300)
@@ -124,9 +130,9 @@ async def main():
       chk(len(r)>=5 and sum('REVIVAL' in x.upper() for x in r)>=5,f'revival nights show Revival and Rev. Keith Nuckolls ({len(r)}): {r[:2]}')
       await pg.evaluate('document.getElementById("svcHead").scrollIntoView()');await pg.wait_for_timeout(200)
       await pg.screenshot(path=f'{SHOTS}/series_{tag}_evening.png')
-      await pg.select_option('#svcBy','Children’s Choir');await pg.wait_for_timeout(300)
+      await pg.select_option('#svcBy',"Children's Choir");await pg.wait_for_timeout(300)
       r=await pg.evaluate('({rows:[...document.querySelectorAll("#svcList li")].map(li=>li.innerText.replace(/\\s+/g," ")),days:[...document.querySelectorAll("#svcDay option")].map(o=>o.textContent)})')
-      chk(len(r['rows'])==2 and all('CHILDREN’S CHOIR CHRISTMAS PROGRAM' in x.upper() and 'Sunday Evening Service' in x for x in r['rows']) and any(d.startswith('Children’s Choir Christmas Program') for d in r['days']),f'choir program: Special Day, group as Speaker, title kept {r["rows"]}')
+      chk(len(r['rows'])==3 and all("CHILDREN'S CHOIR CHRISTMAS MUSICAL" in x.upper() for x in r['rows']) and any('Christmas in the Chaos' in x for x in r['rows']) and any('Sunday Evening Service' in x for x in r['rows']) and any(d.startswith("Children's Choir Christmas Musical (3)") for d in r['days']),f'choir program: Special Day, group as Speaker, title kept {r["rows"]}')
       await pg.select_option('#svcBy','');await pg.wait_for_timeout(200)
       chk(await pg.evaluate('document.documentElement.scrollWidth<=innerWidth'),f'{tag} no sideways scroll')
       chk(not errs,f'{tag} no page errors {errs}')

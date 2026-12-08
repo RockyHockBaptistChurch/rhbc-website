@@ -7,10 +7,11 @@ bulletin, the "Next Week" list of the bulletin before it).
 
     python3 _source/evening_notes.py [repository root]
 
-Writes data/evenings.json: {videoId: {"t": "Revival", "by": "Rev. Keith Nuckolls", "src": "20261004"}}.
+Writes data/evenings.json: {videoId: {"t": "Revival", "by": "Rev. Keith Nuckolls", "src": "20261004"}}, plus "title"
+when the bulletin gives one after a dash ("Children's Christmas Musical – Christmas in the Chaos").
 "t" is the Special Day (the red label above the service, and a choice in Special Service), "by" the Speaker:
-the evangelist for revival nights, or the group for a choir program ("Children's Choir"). The title stays
-"Sunday Evening Service" and so on, since bulletins don't give evening sermon titles. Staff details in svcNotes (Edit Details)
+the evangelist for revival nights, or the group for a choir program ("Children's Choir", "Handbell Choir"). Without a title
+the service keeps "Sunday Evening Service" and so on. Staff details in svcNotes (Edit Details)
 take priority over this file. Needs pdftotext (poppler-utils).
 """
 import datetime, json, os, re, subprocess, sys
@@ -24,7 +25,7 @@ DAY = re.compile(r'^\*?\s*(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)[a-z]*\.?(?:\s*[-–]\s
 TIME = re.compile(r'^(\d{1,2})(?::(\d\d))?\s*(AM|PM)?\s*(?:[-–]\s*\d{1,2}(?::\d\d)?\s*)?(AM|PM)\s*[-–]\s*(.+)$', re.I)
 SKIP = re.compile(r'\b(meal|supper|dinner|breakfast|practice|rehearsal|meeting|mtg|reserved|set ?up|clean ?up|class|circle|party|sunday school|bible study|deep dive|worship seeds|ga.s|ra.s|mission friends|drill)\b', re.I)
 PLACE = re.compile(r'\s*[-–]\s*(?:(?:everyone|adults|all)(?: meets?)? in\b.*$|(?:in )?(?:the )?(?:rhbc )?(?:sanctuary|special function room|s\.\s*f\.\s*room|fellowship hall|gym|multi-purpose building|mp bldg\.?|youth suite|senior adult building)\b.*$)', re.I)
-GROUP = re.compile(r"\b((?:Children[’']s|Sanctuary|Adult|Youth|Senior Adult) Choirs?|Hand Bell Choir|Praise Band|Heaven[’']s Bells)\b")
+GROUP = re.compile(r"\b((?:Children's|Sanctuary|Adult|Youth|Senior Adult) Choirs?|Handbell Choir|Praise Band|Heaven's Bells)\b")
 TITLE_SMALL = {'a', 'an', 'and', 'at', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'with'}
 
 
@@ -123,7 +124,16 @@ def main():
         m = re.search(r'\s+with\s+((?:Rev|Dr|Pastor|Bro|Mr|Mrs|Ms)\.?\s+[A-Z][\w.\'’ -]+)$', text)
         if m:
             by, text = m.group(1).strip(), text[:m.start()]
-        name = re.sub(r'\bHand ?bell\b', 'Hand Bell', tidy(text), flags=re.I)  # one spelling: "Hand Bell Choir"
+        # the spellings staff use in Edit Details, so the Speaker and Special Service choices match:
+        # straight apostrophes, "Handbell Choir", and "Children's Choir Christmas Musical"
+        name = tidy(text).replace('’', "'")
+        name = re.sub(r'\bHand ?bell\b', 'Handbell', name, flags=re.I)
+        # "Children's Christmas Musical – Christmas in the Chaos": the part after the dash is the program's title
+        title = ''
+        m = re.match(r'^(.+?)\s+–\s+(.+)$', name)  # an en dash only; a hyphen is part of the name
+        if m:
+            name, title = m.group(1).strip(), m.group(2).strip()
+        name = re.sub(r"^Children's (?:Choir )?Christmas (?:Program|Musical)$", "Children's Choir Christmas Musical", name)
         if not name:
             continue
         # a choir program: the program is the Special Day, the group is the Speaker ("Children's Choir")
@@ -136,7 +146,7 @@ def main():
             sun_lines = [e for e in (cache.get(sunday) or []) if e[0] == sunday and e[1] < 13 * 60]
             if 'revival' in (b.get('t') or '').lower() or any('revival' in e[2].lower() for e in sun_lines):
                 by = ((b.get('s') or {}).get('by') or '').strip()
-        result[v['id']] = {k: x for k, x in (('t', name), ('by', by), ('src', f'{bday:%Y%m%d}')) if x}
+        result[v['id']] = {k: x for k, x in (('t', name), ('title', title), ('by', by), ('src', f'{bday:%Y%m%d}')) if x}
     path = os.path.join(ROOT, 'data', 'evenings.json')
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(result, f, ensure_ascii=False, indent=1, sort_keys=True)
