@@ -140,6 +140,10 @@ def main():
         g = GROUP.search(name)
         if not by and g:
             by = g.group(1)
+        # the Sanctuary Choir's Christmas program is always "Christmas Cantata" (Sam's choice, December 8, 2026;
+        # bulletins say "Christmas Program" or "Christmas Cantata")
+        if re.match(r'^Sanctuary Choir Christmas (?:Program|Cantata|Musical)$', name):
+            name = 'Christmas Cantata'
         # revival nights without a name: the evangelist who preached that Sunday morning
         if not by and 'revival' in name.lower():
             b = morning.get(sunday.isoformat()) or {}

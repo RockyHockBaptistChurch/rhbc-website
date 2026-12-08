@@ -71,10 +71,24 @@ async def main():
       await pg.click('#lpSermon .ser-link');await pg.wait_for_timeout(500)
       r=await pg.evaluate('({v:document.getElementById("svcBy").value,parts:[...document.querySelectorAll("#svcList .ser-part")].map(x=>x.textContent)})')
       chk(r['v']=='series:You’ve Got Mail' and r['parts'][-1].endswith('7'),f'video box link opens the series; missing recording keeps numbering {r}')
-      # a title that starts with the series name gets "See the Whole Series"
-      await pg.select_option('#svcBy','series:Nehemiah');await pg.wait_for_timeout(200)
+      # every Nehemiah sermon shows "Series: Nehemiah · Part N"; parts follow the titles (no May 17 bulletin), and "– Part N" leaves the title
+      await pg.select_option('#svcBy','series:Nehemiah');await pg.wait_for_timeout(300)
+      r=await pg.evaluate('[...document.querySelectorAll("#svcList li")].map(li=>({t:li.querySelector(".t").textContent,s:(li.querySelector(".ser")||{}).textContent||""}))')
+      parts=[int(x['s'].split('Part ')[-1]) if 'Part ' in x['s'] else 0 for x in r]
+      chk(all(x['s'].startswith('Series: Nehemiah · Part') for x in r) and parts[:6]==[1,2,4,5,6,7] and not any('– Part' in x['t'] for x in r),f'Nehemiah lines and parts {parts} {[x["t"][:40] for x in r[:4]]}')
+      await pg.evaluate('document.getElementById("svcHead").scrollIntoView()');await pg.wait_for_timeout(200)
+      await pg.screenshot(path=f'{SHOTS}/series_{tag}_nehemiah.png')
       await pg.click('#svcList .svc-hit[aria-label*="May 24"]');await pg.wait_for_timeout(400)
-      chk(await pg.evaluate('(document.querySelector("#lpSermon .ser-link")||{}).textContent==="See the Whole Series"'),'See the Whole Series when the title is the series name')
+      r=await pg.evaluate('({h:document.querySelector("#lpSermon h3").textContent,s:document.querySelector("#lpSermon .series").textContent})')
+      chk(r['s'].startswith('Series: Nehemiah: Staying') and r['s'].endswith('Part 4') and '– Part' not in r['h'],f'above the video for May 24 {r}')
+      await pg.click('#svcCount button');await pg.wait_for_timeout(200)
+      # Jonah: part numbers from the titles, which leave the titles
+      await pg.select_option('#svcBy','series:Jonah');await pg.wait_for_timeout(300)
+      r=await pg.evaluate('[...document.querySelectorAll("#svcList li")].map(li=>li.querySelector(".t").textContent+" | "+li.querySelector(".ser").textContent)')
+      # November 8 (Part 11, "The Great Revival of Nineveh – Part 2") has no recording, so the list goes Part 10, Part 12
+      ps=[int(x.split('Part ')[-1]) for x in r]
+      chk(ps==[1,2,3,4,5,6,7,8,9,10,12,13] and any('Nineveh' in x and x.endswith('Part 10') for x in r) and not any('– Part' in x.split(' | ')[0] for x in r),f'Jonah parts {ps}')
+      await pg.click('#svcCount button');await pg.wait_for_timeout(200)
       # keyboard: rows and series links are both reachable
       chk(await pg.evaluate('document.querySelectorAll("#svcList .svc-hit").length>0&&[...document.querySelectorAll("#svcList .ser-link")].every(b=>getComputedStyle(b).zIndex==="2")'),'row buttons and series links both clickable')
       # 1. Next in Series under the video
