@@ -28,10 +28,10 @@ async def main():
       chk(opts[0][1]=='All Speakers & Series','first choice is All Speakers & Series')
       ser=[o for o in opts if o[0].startswith('series:')]
       chk(len(ser)==7,f'7 series in the dropdown: {[o[1].strip() for o in ser]}')
-      i=vals.index('Pastor Trey Rogers');after=[o[0] for o in opts[i+1:i+5]]
-      chk(all(a.startswith('series:') for a in after),f'Trey Rogers followed by his 4 series {after}')
-      i=vals.index('Dr. Rusty Womack');after=[o[0] for o in opts[i+1:i+4]]
-      chk(all(a.startswith('series:') for a in after),f'Rusty Womack followed by his 3 series {after}')
+      groups=await pg.evaluate('[...document.querySelectorAll("#svcBy optgroup")].map(g=>[g.label,[...g.children].map(o=>o.textContent)])')
+      gd=dict(groups)
+      chk(list(gd)==['Pastor Trey Rogers','Dr. Rusty Womack'] and gd['Pastor Trey Rogers'][0].startswith('All Sermons by Pastor Trey Rogers (') and len(gd['Pastor Trey Rogers'])==5 and len(gd['Dr. Rusty Womack'])==4 and all(x.startswith('Series: ') for x in gd['Pastor Trey Rogers'][1:]),f'speaker headings {groups}')
+      chk(await pg.evaluate('[...document.querySelectorAll("#svcBy > option")].every(o=>!o.value.startsWith("series:"))'),'every series sits under its speaker heading')
       chk(vals.index('series:Jonah')<vals.index('series:Nehemiah'),'newest series first under a speaker')
       # both dropdowns list the most recent first, choirs included
       import json as _j

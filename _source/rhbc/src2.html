@@ -4245,12 +4245,18 @@ function fillSvcFilters(all){
   const by=new Map(),day=new Map();
   [...all].sort((a,b)=>(b.date+(b.time||"")).localeCompare(a.date+(a.time||""))).forEach(v=>{const b=svcSermon(v);if(!b)return;if(b.s&&b.s.by)by.set(b.s.by,(by.get(b.s.by)||0)+1);if(b.t){const g=spGroup(b.t);day.set(g,(day.get(g)||0)+1)}});
   fill($("svcBy"),"All Speakers & Series",by);fill($("svcDay"),"All Services",day);
-  /* each speaker's series sit under the speaker's name, newest series first */
+  /* a speaker with a series becomes a heading (optgroup) in the list: "All Sermons by …" first, then that speaker's series,
+     newest first. Phones draw each heading as its own section, so a series line that wraps still reads as part of its
+     speaker (Sam's choice, December 8, 2026, Option A; phones can't indent a wrapped line or color the choices) */
   buildSeries(all);const sel=$("svcBy"),keep=svcByWant||"";svcByWant="";
   Object.keys(SERIES).filter(k=>SERIES[k].n).sort((a,b)=>SERIES[b].dates.slice(-1)[0].localeCompare(SERIES[a].dates.slice(-1)[0])).forEach(k=>{
-    const x=SERIES[k],o=el("option",{value:SER_PRE+k,textContent:"\u00a0\u00a0\u00a0Series: "+k+" ("+x.n+")"});
-    const after=[...sel.options].find(op=>op.value===x.by);
-    if(after){let n=after.nextElementSibling;while(n&&n.value.startsWith(SER_PRE))n=n.nextElementSibling;sel.insertBefore(o,n)}else sel.append(o)});
+    const x=SERIES[k],o=el("option",{value:SER_PRE+k,textContent:"Series: "+k+" ("+x.n+")"});
+    let g=[...sel.children].find(c=>c.tagName==="OPTGROUP"&&c.label===x.by);
+    if(!g){const sp=[...sel.children].find(c=>c.tagName==="OPTION"&&c.value===x.by);
+      if(!sp){sel.append(o);return}
+      g=document.createElement("optgroup");g.label=x.by;sel.insertBefore(g,sp);
+      sp.textContent="All Sermons by "+sp.textContent;g.append(sp)}
+    g.append(o)});
   if(keep&&[...sel.options].some(o=>o.value===keep))sel.value=keep;
   $("svcBy").closest("label").hidden=!by.size;$("svcDay").closest("label").hidden=!day.size;
 }
