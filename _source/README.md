@@ -8,6 +8,7 @@ This folder holds the files used to build the website. Visitors never need it, a
 | `build_gh.py` | Turns `rhbc/src2.html` into the published `index.html` for GitHub Pages. |
 | `logo/`, `logo3/`, `artifact-files/` | Images the build copies in. |
 | `tests/` | Browser tests (Playwright). `tsplit.py` fakes GitHub so staff saving can be tested safely; `tabc.py` tests schedule editing; `tdoc.py` tests bulletins and newsletters. |
+| `evening_notes.py` | Evening and weekday recordings (revival nights, Christmas programs): reads that week's bulletin and writes `data/evenings.json` (Special Day, speaker or choir, and a title when the bulletin gives one). Run by the Vimeo update in `.github/workflows/vimeo-services.yml`; needs `pdftotext` (poppler-utils). Staff notes from Edit Details win over it. |
 
 ## Build and publish
 
@@ -28,7 +29,10 @@ cd .. && git add index.html _source && git commit -m "…" && git push
 ```bash
 cd _source/tests
 python3 tabc.py      # builds must be in ../out first
+python3 tseries.py   # Worship Services: sermon series, By Series and Year, part numbers, evening details
 ```
+
+`tseries.py` and `tsearch.py` need the recordings in the build folder: copy `data/services.json` and `data/evenings.json` into `out/data` first (the build doesn't copy them).
 
 Test pages for Sam to review are published as an unlinked file (for example `print-test.html` with a gold "TEST SITE" bar), then removed when approved.
 

@@ -32,12 +32,20 @@ jobs:
           VIMEO_TOKEN: ${{ secrets.VIMEO_TOKEN }}
           VIMEO_DEBUG: ${{ github.event.inputs.debug }}
         run: python .github/scripts/vimeo_services.py
+      # evening and weekday recordings: the event and speaker from that week's bulletin (data/evenings.json).
+      # Reads the bulletin PDFs in the repository; after launch, when the PDFs live only in R2, this step must
+      # download that week's bulletin from R2 first. A failure here never stops the recordings from updating.
+      - name: Add evening details from the bulletins
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          python _source/evening_notes.py
       - name: Publish if anything changed
         run: |
-          if [ -n "$(git status --porcelain data/services.json)" ]; then
+          if [ -n "$(git status --porcelain data/services.json data/evenings.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-            git add data/services.json
+            git add data/services.json data/evenings.json
             git commit -m "Update earlier services from Vimeo"
             git pull --rebase origin main
             git push origin HEAD:main
