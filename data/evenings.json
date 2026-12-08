@@ -33,9 +33,9 @@
   "t": "Hanging of the Greens Service"
  },
  "1039428033": {
-  "by": "Hand Bell Choir",
+  "by": "Handbell Choir",
   "src": "20241215",
-  "t": "Hand Bell Choir Christmas Program"
+  "t": "Handbell Choir Christmas Program"
  },
  "1041542824": {
   "by": "Sanctuary Choir",
@@ -90,14 +90,14 @@
   "t": "Hanging of the Greens Service"
  },
  "1144286395": {
-  "by": "Children’s Choir",
+  "by": "Children's Choir",
   "src": "20251207",
-  "t": "Children’s Choir Christmas Program"
+  "t": "Children's Choir Christmas Musical"
  },
  "1146362865": {
-  "by": "Hand Bell Choir",
+  "by": "Handbell Choir",
   "src": "20251214",
-  "t": "Hand Bell Choir Christmas Program"
+  "t": "Handbell Choir Christmas Program"
  },
  "1148460971": {
   "by": "Sanctuary Choir",
@@ -143,6 +143,12 @@
   "src": "20261004",
   "t": "Revival"
  },
+ "1253084646": {
+  "by": "Children's Choir",
+  "src": "20261206",
+  "t": "Children's Choir Christmas Musical",
+  "title": "Christmas in the Chaos"
+ },
  "687668165": {
   "by": "Dr. Lee Sheppard",
   "src": "20220313",
@@ -184,14 +190,14 @@
   "t": "Revival"
  },
  "777848232": {
-  "by": "Children’s Choir",
+  "by": "Children's Choir",
   "src": "20221204",
-  "t": "Children’s Choir Christmas Program"
+  "t": "Children's Choir Christmas Musical"
  },
  "780130837": {
-  "by": "Hand Bell Choir",
+  "by": "Handbell Choir",
   "src": "20221211",
-  "t": "Hand Bell Choir Christmas Program"
+  "t": "Handbell Choir Christmas Program"
  },
  "782285133": {
   "by": "Sanctuary Choir",
