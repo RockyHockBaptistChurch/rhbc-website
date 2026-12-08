@@ -1063,7 +1063,7 @@ body.srch-open{overflow:hidden}
 @media print{.srch-btn,.srch{display:none!important}}
 </style>
 
-<div id="testBanner" style="background:#D4A017;color:#1d1b1f;font:14px/1.4 system-ui,sans-serif;padding:10px 14px;text-align:center"><b>TEST SITE · Sermon Series</b> · Go to Resources → Worship Services. Try By Series (this year, then Earlier Years), the Speaker &amp; Series dropdown (for example Nehemiah), the series names, Next and Previous under the video, Search for “Jonah”, and evening services such as the October 2026 revival or the Christmas programs. Saving here updates the real site, so please don’t press Save Changes.</div><style>@media print{#testBanner{display:none!important}}</style>
+<div id="testBanner" style="background:#D4A017;color:#1d1b1f;font:14px/1.4 system-ui,sans-serif;padding:10px 14px;text-align:center"><b>TEST SITE · Sermon Series</b> · Go to Resources → Worship Services. Try By Series (this year, then Earlier Years), the Speaker &amp; Series and Special Service dropdowns (most recent first), the series names, Next and Previous under the video, Search for “Jonah”, and evening services such as the October 2026 revival or the Christmas programs. Saving here updates the real site, so please don’t press Save Changes.</div><style>@media print{#testBanner{display:none!important}}</style>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Rocky Hock Baptist Church home">
@@ -4267,11 +4267,13 @@ function fillSvcFilters(all){
   const sig=all.length+"|"+all[0].id+"|"+(state.bulletins||[]).length;if(sig===svcFilled)return;svcFilled=sig;
   if($("svcBy").value.startsWith(SER_PRE))svcByWant=$("svcBy").value;
   svcAll=all;
-  /* speakers and special services from the matching bulletins */
+  /* speakers and special services from the matching bulletins, most recent first (Sam's choice, December 8, 2026):
+     going through the recordings newest first, each name's first appearance is its most recent one, and a Map keeps that order.
+     The current pastor stays at or near the top, and a new pastor rises there on their own */
   const fill=(sel,first,vals)=>{const k=sel.value;sel.replaceChildren(el("option",{value:"",textContent:first}));
-    [...vals.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).forEach(([n,c])=>sel.append(el("option",{value:n,textContent:n+" ("+c+")"})));sel.value=vals.has(k)?k:""};
+    [...vals.entries()].forEach(([n,c])=>sel.append(el("option",{value:n,textContent:n+" ("+c+")"})));sel.value=vals.has(k)?k:""};
   const by=new Map(),day=new Map();
-  all.forEach(v=>{const b=svcSermon(v);if(!b)return;if(b.s&&b.s.by)by.set(b.s.by,(by.get(b.s.by)||0)+1);if(b.t){const g=spGroup(b.t);day.set(g,(day.get(g)||0)+1)}});
+  [...all].sort((a,b)=>(b.date+(b.time||"")).localeCompare(a.date+(a.time||""))).forEach(v=>{const b=svcSermon(v);if(!b)return;if(b.s&&b.s.by)by.set(b.s.by,(by.get(b.s.by)||0)+1);if(b.t){const g=spGroup(b.t);day.set(g,(day.get(g)||0)+1)}});
   fill($("svcBy"),"All Speakers & Series",by);fill($("svcDay"),"All Services",day);
   /* each speaker's series sit under the speaker's name, newest series first */
   buildSeries(all);const sel=$("svcBy"),keep=svcByWant||"";svcByWant="";
