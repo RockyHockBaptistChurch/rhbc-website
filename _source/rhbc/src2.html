@@ -503,11 +503,8 @@ a.card:hover{border-color:var(--muted)}
 .svc-view{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
 .svc-view button{font:600 .88rem/1 var(--body);color:var(--muted);background:none;border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
 .svc-view button[aria-pressed="true"]{background:var(--brand-hi);color:var(--surface)}
-.svc-years{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.svc-years button{font:700 .95rem/1 var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
-.svc-years button:hover{border-color:var(--brand-hi);color:var(--brand-hi)}
-.svc-years button[aria-pressed="true"]{background:var(--brand-hi);border-color:var(--brand-hi);color:var(--surface)}
-.svc-years .lbl{font:700 .72rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 2px 0 10px}
+.svc-years{max-width:260px}
+@media (max-width:640px){.svc-years{max-width:none}}
 .svc-sers{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .ser-card{display:grid;gap:4px;align-content:start;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--brand-hi);border-radius:10px;padding:14px 16px;cursor:pointer}
 .ser-card:hover{background:var(--wash)}
@@ -1835,7 +1832,7 @@ body.srch-open{overflow:hidden}
     <section class="svc-wrap" id="svcWrap" aria-labelledby="svcHead" hidden>
       <h2 id="svcHead">Earlier Services</h2>
       <div class="svc-view" role="group" aria-label="Show services as"><button type="button" id="svcViewList" aria-pressed="true">List</button><button type="button" id="svcViewSer" aria-pressed="false">By Series</button></div>
-      <div class="svc-years" id="svcYears" role="group" aria-label="Series by year" hidden></div>
+      <div class="svc-filters svc-years" id="svcYears" hidden><label>Year<select id="svcYearSel"></select></label></div>
       <div class="svc-sers" id="svcSers" hidden></div>
       <div class="svc-filters" role="search" aria-label="Find a service">
         <div class="svc-dp"><span class="svc-lab" id="svcDateLab">Date of service</span><button type="button" class="svc-dpbtn" id="svcDateBtn" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="svcDateLab svcDateBtn">Choose a Date…</button><div class="svc-pop" id="svcPop" role="dialog" aria-label="Choose a service date" hidden></div></div>
@@ -4112,7 +4109,7 @@ function renderServices(){
   wrap.hidden=!all.length;ul.replaceChildren();if(!all.length)return;
   fillSvcFilters(all);
   const bySer=svcView==="series";$("svcViewList").setAttribute("aria-pressed",String(!bySer));$("svcViewSer").setAttribute("aria-pressed",String(bySer));
-  document.querySelector("#svcWrap .svc-filters").hidden=bySer;$("svcSers").hidden=!bySer;$("svcYears").hidden=!bySer;ul.hidden=bySer;
+  document.querySelector("#svcWrap .svc-filters:not(.svc-years)").hidden=bySer;$("svcSers").hidden=!bySer;$("svcYears").hidden=!bySer;ul.hidden=bySer;
   if(bySer){renderSerCards();$("svcCount").replaceChildren();$("svcMore").hidden=true;return}
   const fv=$("svcBy").value,fSer=fv.startsWith(SER_PRE)?fv.slice(SER_PRE.length):"",fBy=fSer?"":fv,fDay=$("svcDay").value;
   let list=all.filter(v=>{const b=svcSermon(v);return(!fBy||(b&&b.s&&b.s.by===fBy))&&(!fSer||(b&&serKey(b.s)===fSer))&&(!fDay||(b&&spGroup(b.t)===fDay))});
@@ -4153,20 +4150,18 @@ function renderServices(){
 $("svcMore").onclick=()=>{svcLimit+=12;renderServices()};
 $("svcViewList").onclick=()=>{svcView="list";renderServices()};
 $("svcViewSer").onclick=()=>{svcView="series";renderServices()};
-/* By Series view: this year's series as cards; earlier years by year button.
-   A series that runs across two years is listed in both. Opens on the newest year that has a series */
+/* By Series view: one year's series as cards, picked in the Year dropdown (Sam's choice, December 8, 2026, over year buttons).
+   A series that runs across two years is listed in both. Opens on the newest year that has a series, so in 2027 it shows 2026
+   until a 2027 series begins */
 var svcSerYear="";
 function renderSerCards(){
-  const g=$("svcSers"),yb=$("svcYears"),now=curSeries(),keys=Object.keys(SERIES).filter(k=>SERIES[k].n);
+  const g=$("svcSers"),now=curSeries(),keys=Object.keys(SERIES).filter(k=>SERIES[k].n);
   const yrs=k=>[...new Set(SERIES[k].dates.map(d=>d.slice(0,4)))];
   const years=[...new Set(keys.flatMap(yrs))].sort().reverse();
   if(!years.includes(svcSerYear))svcSerYear=years[0]||"";
-  yb.replaceChildren();
-  if(years.length){
-    const mk=y=>{const b=el("button",{type:"button",textContent:y});b.setAttribute("aria-pressed",String(y===svcSerYear));b.onclick=()=>{svcSerYear=y;renderSerCards()};return b};
-    yb.append(mk(years[0]));
-    if(years.length>1)yb.append(el("span",{className:"lbl",textContent:"Earlier Years"}),...years.slice(1).map(mk));
-  }
+  const cnt=y=>keys.filter(k=>yrs(k).includes(y)).length,sel=$("svcYearSel");
+  sel.replaceChildren(...years.map(y=>el("option",{value:y,textContent:y+" ("+cnt(y)+(cnt(y)===1?" Series)":" Series)")})));
+  sel.value=svcSerYear;sel.onchange=()=>{svcSerYear=sel.value;renderSerCards()};
   g.replaceChildren();
   keys.filter(k=>yrs(k).includes(svcSerYear)).sort((a,b)=>SERIES[b].dates.slice(-1)[0].localeCompare(SERIES[a].dates.slice(-1)[0])).forEach(k=>{
     const x=SERIES[k],rest=x.full.includes(":")?x.full.slice(x.full.indexOf(":")+1).trim():"",parts=x.dates.length;
