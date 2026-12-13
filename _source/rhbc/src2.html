@@ -3000,7 +3000,7 @@ $("dForm").addEventListener("submit",async ev=>{
   if(isB&&!/^\d{4}-\d{2}-\d{2}$/.test(d))return err("Pick the Sunday this bulletin is for.");
   if(!isB&&!/^\d{4}-\d{2}$/.test(d))return err("Pick the newsletter’s month.");
   const old=docIdx>=0?state[docKind][docIdx]:null;
-  const rec={d,t:advName($("d-title").value)};
+  const rec={d,t:advName($("d-title").value)||(isB&&isPalm(d)?"Palm Sunday":"")}; /* Palm Sunday is always labeled (Sam, December 13, 2026) */
   if(srcVal()==="upload"){
     const file=$("d-file").files[0];
     if(file){
@@ -3981,10 +3981,11 @@ async function fillFromPdf(src,force){
   const keepSerm=!force&&!sermAuto&&ids.some(i=>$(i).value.trim()); /* don't overwrite what someone typed */
   const hint=$("d-s-hint"),th=$("d-title-hint");if(!keepSerm)hint.textContent="Reading the sermon from the PDF…";
   try{const lines=await pdfLines(src);
-    if(force||dayAuto||!$("d-title").value.trim()){const x=(parseSpecial(lines)||"").replace(/[“”"]/g,"").replace(/\s+/g," ").trim();
+    if(force||dayAuto||!$("d-title").value.trim()){let x=(parseSpecial(lines)||"").replace(/[“”"]/g,"").replace(/\s+/g," ").trim();
+      const palm=!x&&isPalm($("d-date").value);if(palm)x="Palm Sunday";
       if(force&&!x)th.textContent="No special day was found in the PDF.";
       if(x||!force){const m=matchName(advName(x))||advName(x);$("d-title").value=m||x;dayAuto=true;$("d-title")._sync();
-        th.textContent=m&&m!==x?"The PDF says “"+x+"”, so “"+m+"” was picked to match the name used before.":x?"Found in the PDF. Change it if needed.":"No special day was found in the PDF."}}
+        th.textContent=palm?"This Sunday is Palm Sunday, so it was filled in.":m&&m!==x?"The PDF says “"+x+"”, so “"+m+"” was picked to match the name used before.":x?"Found in the PDF. Change it if needed.":"No special day was found in the PDF."}}
     if(keepSerm)return;
     const r=parseSermon(lines);
     if(r){ids.forEach((i,k)=>{const v=[r.title,r.scr,r.by,r.series][k];if(v||!force)$(i).value=v});sermAuto=true;
@@ -4093,6 +4094,11 @@ function serLink(k,text){const b=el("a",{href:"#worship",className:"ser-link",te
 const spGroup=t=>/\bAdvent\b/i.test(t||"")?"Advent":t;
 /* Advent Sundays are saved as "1st Sunday of Advent (Hope)", "2nd … (Peace)", "3rd … (Joy)", "4th … (Love)" (Sam's choice; the endings show as superscript),
    whether typed, picked or read from a bulletin PDF ("1st Sunday of Advent" works too) */
+/* Palm Sunday: the Sunday before Easter (Gregorian Easter, Anonymous algorithm); d = "YYYY-MM-DD" */
+function isPalm(d){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||"");if(!m)return false;const Y=+m[1];
+  const a=Y%19,b=Math.floor(Y/100),c=Y%100,e=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,
+    l=(32+2*(b%4)+2*Math.floor(c/4)-e-(c%4))%7,k=Math.floor((a+11*e+22*l)/451),mo=Math.floor((e+l-7*k+114)/31),da=(e+l-7*k+114)%31+1;
+  const p=new Date(Date.UTC(Y,mo-1,da-7));return p.getUTCMonth()+1===+m[2]&&p.getUTCDate()===+m[3]}
 function advName(t){t=(t||"").trim();const m=/^(first|second|third|fourth|1st|2nd|3rd|4th)\s+sunday\s+(of|in)\s+advent\b(\s*[-–—(:].*)?$/i.exec(t);if(!m)return t;
   const i={first:0,"1st":0,second:1,"2nd":1,third:2,"3rd":2,fourth:3,"4th":3}[m[1].toLowerCase()];
   return ["1st","2nd","3rd","4th"][i]+" Sunday of Advent ("+["Hope","Peace","Joy","Love"][i]+")"}
