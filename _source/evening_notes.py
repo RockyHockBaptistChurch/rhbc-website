@@ -144,6 +144,10 @@ def main():
         # bulletins say "Christmas Program" or "Christmas Cantata")
         if re.match(r'^Sanctuary Choir Christmas (?:Program|Cantata|Musical)$', name):
             name = 'Christmas Cantata'
+        # the Handbell Choir's December program is always "Handbell Choir Christmas Program" (Sam's choice,
+        # December 13, 2026; the December 13, 2026 bulletin says only "Handbell Choir Program")
+        if d.month == 12 and re.match(r'^Handbell Choir (?:Christmas )?(?:Program|Concert)$', name):
+            name = 'Handbell Choir Christmas Program'
         # revival nights without a name: the evangelist who preached that Sunday morning
         if not by and 'revival' in name.lower():
             b = morning.get(sunday.isoformat()) or {}
