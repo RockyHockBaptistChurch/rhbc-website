@@ -3935,7 +3935,7 @@ function parseSermon(L){
   m=/Scripture\s*[:\-–]\s*([^\n]+)/i.exec(txt);let sc=m?m[1]:"";const r=REF.exec(sc||txt);if(r)sc=r[0];
   if(sc)res.scr=sc.replace(/\s*:\s*/g,":").replace(/\s*[-–—]\s*/g,"–").replace(/\s*,\s*/g,", ").replace(/\s+/g," ").trim();
   // quoted blocks (may span lines), noting the label before each
-  const blocks=[];const re=/(Sermon Series|Series|Title|Message)?\s*[:\-–]?\s*“([^”]+)”([^\n“]*)/g;let q;
+  const blocks=[];const re=/((?:Sermon\s+)?Series(?:\s+(?:entitled|titled|called|named))?|Title|Message)?\s*[:\-–]?\s*“([^”]+)”([^\n“]*)/gi;let q;
   while((q=re.exec(txt))){blocks.push({lab:(q[1]||"").toLowerCase(),text:q[2].replace(/\s*\n\s*/g," ").trim(),tail:q[3].trim()})}
   const ser=blocks.find(b=>/series/.test(b.lab));if(ser)res.series=ser.text;
   let t=blocks.find(b=>(b.lab==="title"||b.lab==="message"))||blocks.find(b=>!/series/.test(b.lab));
@@ -3957,7 +3957,7 @@ function parseSpecial(L){
     if(x&&x===x.toUpperCase())x=x.toLowerCase().replace(/\b([a-z])/g,c=>c.toUpperCase()).replace(/’S\b/g,"’s").replace(/'S\b/g,"'s");return x};
   const ok=x=>x&&x.length>=3&&x.length<=60&&!GENERIC.test(x)&&!TIME.test(x)&&!MON.test(x)&&!/\b(AM|PM)\b/.test(x)&&!/^(prelude|welcome|call to worship)\b/i.test(x);
   const mws=[];L.forEach((l,i)=>{if(MW.test(l))mws.push(i)});
-  for(const m of mws){
+  mwLoop:for(const m of mws){
     // a heading like "MORNING WORSHIP - REVIVAL"
     const suf=/^\s*MORNING\s+WORSHIP\s*[-–—:]\s*(.+)$/i.exec(L[m]);
     if(suf){const x=tidy(suf[1]);if(ok(x))return x}
@@ -3968,11 +3968,18 @@ function parseSpecial(L){
         const s=L[j].trim();if(!s)continue;
         if(/^(prelude|welcome)\b/i.test(s))break;
         if(MW.test(s)||TIME.test(s)||/^\d{1,2}(:\d{2})?\s*(AM|PM)$/i.test(s))continue;
-        const x=tidy(s);return ok(x)?x:"";
+        const x=tidy(s);if(ok(x))return x;break mwLoop;
       }
-      return "";
+      break mwLoop;
     }
   }
+  // the Sunday's line in "This Week at RHBC": "*Sunday, December 13 – Third Sunday of Advent"
+  let dt=null;for(const m of mws){for(let d=Math.max(0,m-3);d<=Math.min(L.length-1,m+3);d++){const q=MON.exec(L[d]);if(q){dt=q;break}}if(dt)break}
+  const SUN=/^\s*\*?\s*Sunday,?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?\s*[-–—]\s*(.+)$/i;
+  for(const l of L){const q=SUN.exec(l);if(!q)continue;
+    if(dt){const dm=/^\s*(\w+)\s+(\d{1,2})/.exec(dt[0]);if(q[1].toLowerCase()!==dm[1].toLowerCase()||+q[2]!==+dm[2])continue}
+    // only names that read as a special day, not notes like "Church Christmas decorating begins" or a wrapped "Week of Prayer for"
+    const x=tidy(q[3].replace(/[“”"]/g,""));if(ok(x)&&/\b(Sunday|Day|Easter|Advent|Pentecost|Homecoming|Revival)\b/i.test(x)&&!/\b(for|of|to|and|the|&)$/i.test(x))return x;break}
   // older layout: "Rocky Hock / Baptist Church / <special day> / May 31, 2026 Prelude …"
   if(!mws.length){for(let d=0;d<Math.min(L.length,15);d++){if(!MON.test(L[d]))continue;
     const p=(L[d-1]||"").trim();if(p&&!/baptist church|rocky hock|order of (service|worship)/i.test(p)){const x=tidy(p);if(ok(x))return x}
@@ -4000,7 +4007,7 @@ async function fillFromPdf(src,force){
   try{const lines=await pdfLines(src);
     if(force||dayAuto||!$("d-title").value.trim()){const x=(parseSpecial(lines)||"").replace(/[“”"]/g,"").replace(/\s+/g," ").trim();
       if(force&&!x)th.textContent="No special day was found in the PDF.";
-      if(x||!force){const m=matchName(x);$("d-title").value=m||x;dayAuto=true;$("d-title")._sync();
+      if(x||!force){const m=matchName(advName(x))||advName(x);$("d-title").value=m||x;dayAuto=true;$("d-title")._sync();
         th.textContent=m&&m!==x?"The PDF says “"+x+"”, so “"+m+"” was picked to match the name used before.":x?"Found in the PDF. Change it if needed.":"No special day was found in the PDF."}}
     if(keepSerm)return;
     const r=parseSermon(lines);
