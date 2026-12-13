@@ -3829,7 +3829,7 @@
   }
  ],
  "live": {
-  "mode": "auto",
+  "mode": "on",
   "before": 5,
   "after": 90,
   "url": "https://vimeo.com/event/1270700"
@@ -3846,6 +3846,9 @@
   },
   "493069644": {
    "t": "4th Sunday of Advent (Love)"
+  },
+  "530006566": {
+   "t": "Palm Sunday"
   },
   "648302699": {
    "t": "1st Sunday of Advent (Hope)"
@@ -3888,9 +3891,6 @@
    "t": "Children's Choir Christmas Musical",
    "title": "Christmas in the Chaos",
    "by": "Children's Choir"
-  },
-  "530006566": {
-   "t": "Palm Sunday"
   }
  },
  "locations": [],
