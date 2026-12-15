@@ -161,6 +161,26 @@ sup.ord{font-size:.62em;line-height:0;vertical-align:super;margin-left:.02em}
 @media (max-width:640px){.alert .wrap{grid-template-columns:minmax(0,1fr)}.al-ic{display:none}.al-edit{justify-self:start}}
 .nb-tools{display:flex;flex-wrap:wrap;gap:6px}
 
+/* special service banner (day of an event that replaces regular activities) */
+.spb{background:color-mix(in srgb,var(--gold) 12%,var(--surface));border-top:6px solid var(--gold);border-bottom:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.spb-row+.spb-row{border-top:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
+.spb-row .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding-block:22px}
+.spb-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--on-brand)}
+.spb-body{display:grid;gap:4px;min-width:0}
+.spb-kind{display:inline-flex;align-items:center;gap:8px;font:700 .74rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--gold) 80%,var(--ink))}
+.spb-row.now .spb-kind{color:var(--brand-hi)}
+.spb-dot{width:10px;height:10px;border-radius:50%;background:var(--brand-hi);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand-hi) 25%,transparent)}
+.spb-title{font-family:var(--display);font-size:clamp(1.4rem,1.1rem + 1.3vw,2rem);line-height:1.15;color:var(--ink);overflow-wrap:anywhere}
+.spb-when{font-weight:600;color:var(--ink)}
+.spb-line{color:var(--ink);opacity:.85;font-size:.97rem;white-space:pre-line}
+.spb-acts{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.spb-acts .btn{white-space:nowrap}
+.spb-acts .btn.ghost{border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+@media (max-width:700px){.spb-row .wrap{grid-template-columns:minmax(0,1fr);padding-block:18px}.spb-ic{display:none}.spb-acts{flex-direction:row;flex-wrap:wrap}.spb-acts .btn{flex:1 1 140px}}
+.cx-main{font-size:.85rem;color:var(--muted);margin:0}
+.spb-set{display:grid;gap:8px}
+.spb-set .hint{margin:0}
+
 /* home hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;pointer-events:none;
@@ -1092,6 +1112,7 @@ body.srch-open{overflow:hidden}
 </header>
 
 <section class="alert" id="alert" hidden aria-live="polite"></section>
+<section class="spb" id="spBanner" hidden aria-live="polite"></section>
 <a class="livebar" id="livebar" href="#worship" hidden><span class="ldot" aria-hidden="true"></span><b>LIVE NOW</b><span class="lt" id="liveText">Sunday worship is streaming</span><span class="lgo">Watch on our website →</span></a>
 <div class="notice" id="notice" hidden></div>
 
@@ -1970,6 +1991,12 @@ body.srch-open{overflow:hidden}
       <div class="full cat-pick" role="group" aria-labelledby="f-auds-lab"><span class="cat-lab" id="f-auds-lab">Who It’s For <span class="hint">Choose any that apply, or none</span></span><div class="cat-opts" id="f-auds"></div></div>
       <div id="f-att"></div>
       <div id="f-cx"></div>
+      <div class="full spb-set" id="f-spb">
+        <label class="full">Special Service Banner<select id="f-banner"><option value="">Automatic</option><option value="on">Always Show</option><option value="off">Don’t Show</option></select></label>
+        <p class="hint" id="f-bhint"></p>
+        <label class="cx-rd"><input type="checkbox" id="f-live"><span>Live Streamed</span></label>
+        <label class="full">Banner Message (optional)<input id="f-bmsg" maxlength="140" placeholder="Leave empty to say what it replaces"></label>
+      </div>
       <label class="full">Location<input id="f-loc" maxlength="80" placeholder="Sanctuary, Multi-Purpose Building, Fellowship Hall…"></label>
       <label class="full">Details<textarea id="f-desc" maxlength="400"></textarea></label>
       <label class="full">Link (optional)<input id="f-url" type="url" placeholder="https://"></label>
@@ -2534,7 +2561,12 @@ function moOn(m,k){if(moMove(m,k))return true;if((m.moves||[]).some(x=>x.from===
 function moInst(m,k){const mv=moMove(m,k),r={...m,loc:m.loc||"",desc:m.note||"",date:k,monthly:true,mid:m.id,id:"m:"+m.id};
   if(mv){r.movedFrom=mv.from;if(mv.start){r.start=mv.start;r.end=mv.end||""}}return r}
 /* weekly activities replaced by a special event, a recurring event, or a plain schedule change */
-function cxIds(c,dow){if(!c||(c.mode!=="all"&&c.mode!=="some"))return[];const day=(state.weekly||[]).filter(w=>w.dow===dow).map(w=>w.id);return c.mode==="all"?day:(c.ids||[]).filter(i=>day.includes(i))}
+/* practices and meetings keep meeting when an event replaces the main activities ("Cancel All" on an event) */
+const partOfDay=t=>!t?"":t>="16:00"?"evening":t>="12:00"?"afternoon":"morning";
+const isSideAct=w=>/\b(practices?|rehearsals?|meetings?)\b/i.test(w.title||"")||evCats(w).includes("meetings");
+function cxIds(c,dow){if(!c||(c.mode!=="all"&&c.mode!=="some"&&c.mode!=="main"))return[];const its=(state.weekly||[]).filter(w=>w.dow===dow),day=its.map(w=>w.id);
+  if(c.mode==="all")return day;const extra=(c.ids||[]).filter(i=>day.includes(i));
+  return c.mode==="main"?[...new Set([...its.filter(w=>!isSideAct(w)&&(!c.part||partOfDay(w.start)===c.part)).map(w=>w.id),...extra])]:extra}
 function canceledOn(k,src){const dow=fromKey(k).getDay(),out=new Map(),all=new Map(),add=(c,by,s)=>cxIds(c,dow).forEach(i=>{if(!out.has(i))out.set(i,by);if(!all.has(i))all.set(i,[]);all.get(i).push(s)});
   state.events.forEach(e=>{if(e.date===k&&e.cancels)add(e.cancels,e.title,{t:"event",o:e})});
   (state.monthly||[]).forEach(m=>{if(m.title&&m.cancels&&moOn(m,k))add(m.cancels,m.title,{t:"monthly",o:m})});
@@ -2542,7 +2574,16 @@ function canceledOn(k,src){const dow=fromKey(k).getDay(),out=new Map(),all=new M
   return src?all:out}
 const cxNames=(c,dow)=>{const ids=cxIds(c,dow);return (state.weekly||[]).filter(w=>ids.includes(w.id)).map(w=>w.title)};
 const andList=a=>a.length>1?a.slice(0,-1).join(", ")+" & "+a[a.length-1]:(a[0]||"");
-function cxLine(c,dow){if(!c)return"";if(c.mode==="all")return"Replaces all regular "+DAYNAMES[dow]+" activities";const n=cxNames(c,dow);return n.length?"Replaces "+andList(n):""}
+/* how a replaced evening is described (Calendar and banner); CX_WORD: "all" | "services" | "time" | "list" */
+var CX_WORD="all";
+function cxLine(c,dow,e){if(!c)return"";const ids=cxIds(c,dow);if(!ids.length)return"";
+  const its=(state.weekly||[]).filter(w=>ids.includes(w.id)).sort((a,b)=>(a.start||"").localeCompare(b.start||"")),n=its.map(w=>w.title);
+  const part=c.part||partOfDay(e&&e.start)||(its.length&&its.every(w=>partOfDay(w.start)===partOfDay(its[0].start))?partOfDay(its[0].start):""),main=(state.weekly||[]).filter(w=>w.dow===dow&&!isSideAct(w)&&(!part||partOfDay(w.start)===part)).map(w=>w.id),coversMain=c.mode==="all"||c.mode==="main"||(main.length>0&&main.every(i=>ids.includes(i)));
+  if(CX_WORD==="list"||!coversMain)return"Replaces "+andList(n);
+  const parts=new Set(its.map(w=>partOfDay(w.start)).filter(Boolean)),pd=parts.size===1?[...parts][0]:parts.size?"":partOfDay(e&&e.start),when=DAYNAMES[dow]+(pd?" "+pd:"");
+  if(CX_WORD==="services")return"In place of "+when+" services";
+  if(CX_WORD==="time")return"Replaces "+(its[0].start&&pd?fmtTime(its[0].start)+" ":"")+when+" services";
+  return"Replaces all regular "+when+" activities"}
 function changeItem(c){const dow=fromKey(c.date).getDay(),n=cxNames(c,dow);if(!n.length)return null;
   return {id:"sc:"+c.id,scid:c.id,change:true,date:c.date,start:"",title:c.mode==="all"?"No Regular "+DAYNAMES[dow]+" Activities":(n.length===1?n[0]+" Canceled":"Some "+DAYNAMES[dow]+" Activities Canceled"),
     desc:[c.note||"",c.mode==="all"?"":"Canceled: "+andList(n)].filter(Boolean).join("\n"),cats:[],auds:[]}}
@@ -2580,7 +2621,28 @@ function paintNotice(){
     box.append(el("div",{className:"nb-row"},wrap));
   });
 }
-function renderNotice(){paintAlert();paintNotice()}
+function renderNotice(){paintAlert();paintBanner();paintNotice()}
+/* special service banner: on the day of an event that replaces regular activities, or set to Always Show; gone after it ends */
+function bannerNow(){return window.__bnNow?new Date(window.__bnNow):new Date()}
+function bannerEvents(){const now=bannerNow(),k=keyOf(now),dow=now.getDay(),mins=now.getHours()*60+now.getMinutes(),m=t=>{const[h,mm]=t.split(":").map(Number);return h*60+mm};
+  return (state.events||[]).filter(e=>e.date===k&&e.title&&e.banner!=="off"&&(e.banner==="on"||(e.cancels&&cxIds(e.cancels,dow).length))).map(e=>{
+    const s=e.start?m(e.start):null,end=e.end?m(e.end):(s!=null?s+120:24*60);return{e,now:s!=null&&mins>=s&&mins<end,over:mins>=end}}).filter(x=>!x.over).sort((a,b)=>sortEv(a.e,b.e))}
+const SPB_IC={music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'};
+function paintBanner(){const box=$("spBanner");if(!box)return;box.replaceChildren();const list=bannerEvents();box.hidden=!list.length;
+  for(const {e,now} of list){const cats=evCats(e),svc=cats.includes("worship")||cats.includes("music"),eve=(e.start||"")>="16:00",dow=fromKey(e.date).getDay();
+    const kind=el("span",{className:"spb-kind"});if(now){const d=el("span",{className:"spb-dot"});d.setAttribute("aria-hidden","true");kind.append(d)}kind.append(now?"Happening Now":"Special "+(svc?"Service":"Event")+" "+(eve?"Tonight":"Today"));
+    const ic=el("span",{className:"spb-ic"});ic.setAttribute("aria-hidden","true");ic.innerHTML='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(cats.includes("music")?SPB_IC.music:SPB_IC.star)+'</svg>';
+    const when=[e.start?(now?"Started at "+calT(e.start):calRange(e)):"",e.loc||""].filter(Boolean).join(" · ");
+    const line=e.bmsg||(e.cancels?cxLine(e.cancels,dow,e):"");
+    const body=el("div",{className:"spb-body"},kind,el("h2",{className:"spb-title",textContent:e.title}));if(when)body.append(el("p",{className:"spb-when",textContent:when}));if(line)body.append(el("p",{className:"spb-line",textContent:line}));
+    const det=el("button",{type:"button",className:"btn "+(now&&e.live?"ghost":"primary"),textContent:"Event Details"});det.onclick=()=>srchGoDate(e.date);
+    const acts=el("div",{className:"spb-acts"});
+    if(e.live){const w=el("a",{className:"btn "+(now?"primary":"ghost"),href:"#worship",textContent:now?"Watch Live":"Watch Online"});if(now)acts.append(w,det);else acts.append(det,w)}else acts.append(det);
+    if(canEditFlag){const b=el("button",{type:"button",className:"btn ghost small",textContent:"Edit Event"});b.onclick=()=>openEvent(e.id);acts.append(b)}
+    box.append(el("div",{className:"spb-row"+(now?" now":"")},el("div",{className:"wrap"},ic,body,acts)))}}
+setInterval(()=>{try{paintBanner()}catch(err){}},60000);
+/* used only by test pages to preview a banner at another time or with other wording */
+window.__spbTest={set(o){if("now" in o)window.__bnNow=o.now||null;if(o.word)CX_WORD=o.word;if("live" in o){const e=(state.events||[]).find(x=>x.id===o.live.id);if(e){if(o.live.on)e.live=true;else delete e.live}}renderAll()},events:()=>state.events};
 const KIND_LABEL={cancel:"Canceled",delay:"Delay / Weather",info:"Schedule Change"};
 const ICONS={cancel:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',delay:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'};
 function alertActive(a){if(!a||!a.title)return false;if(!a.until)return true;const end=a.until.length>10?new Date(a.until):new Date(a.until+"T23:59:59");return !(end<new Date())}
@@ -2782,7 +2844,7 @@ function evRow(e,withDate){
   const body=el("div",{className:"ev-body"});
   if(e.desc)body.append(el("p",{className:"keep-lines",textContent:e.desc}));
   (e.labels||[]).forEach(l=>{if(l.desc)body.append(el("p",{className:"keep-lines ev-lbl"},el("b",{textContent:l.title+": "}),l.desc))});
-  if(e.cancels&&!e.change){const t=cxLine(e.cancels,fromKey(e.date).getDay());if(t)body.append(el("p",{className:"ev-rep",textContent:t}))}
+  if(e.cancels&&!e.change){const t=cxLine(e.cancels,fromKey(e.date).getDay(),e);if(t)body.append(el("p",{className:"ev-rep",textContent:t}))}
   const u=safeUrl(e.url||"");if(u)body.append(el("p",{},el("a",{href:u,target:"_blank",rel:"noopener",textContent:"More Info →"})));
   const right=el("div",{className:"ev-side"});
   evCats(e).forEach(c=>right.append(el("span",{className:"ev-cat",style:"--cat:"+catVar(c)},catIco(c),CATS[c].label)));
@@ -2886,8 +2948,10 @@ let cxN=0;
 function cxEditor(dowFn,opt){opt=opt||{};
   const box=el("div",{className:"full cx-pick"}),nm="cx"+(++cxN);let cur={mode:opt.noKeep?"all":"none",ids:[]};
   const lab=el("span",{className:"cat-lab"}),radios=el("div",{className:"cx-radios"}),quick=el("div",{className:"cx-quick"}),list=el("div",{className:"cx-list"}),none=el("p",{className:"hint"});
-  const choices=(opt.noKeep?[]:[["none","Keep as Usual"]]).concat([["all","Cancel All"],["some","Cancel Some"]]);
-  const rs=choices.map(([v,t])=>{const r=el("input",{type:"radio",name:nm,value:v});r.onchange=()=>{cur.mode=v;draw()};radios.append(el("label",{className:"cx-rd"},r,el("span",{textContent:t})));return r});
+  const choices=(opt.noKeep?[]:[["none","Keep as Usual"]]).concat([[opt.main?"main":"all","Cancel All"],["some","Cancel Some"]]);
+  const mainNote=el("p",{className:"cx-main"}),alsoList=el("div",{className:"cx-list"});
+  const rLab={};const rs=choices.map(([v,t])=>{const r=el("input",{type:"radio",name:nm,value:v});r.onchange=()=>{cur.mode=v;draw()};const sp=el("span",{textContent:t});rLab[v]=sp;radios.append(el("label",{className:"cx-rd"},r,sp));return r});
+  const partNow=()=>opt.partFn?opt.partFn():"";
   const items=()=>{const d=dowFn();return d==null?[]:(state.weekly||[]).filter(w=>w.dow===d)};
   function draw(){const d=dowFn(),its=items();
     rs.forEach(r=>r.checked=r.value===cur.mode);
@@ -2895,15 +2959,23 @@ function cxEditor(dowFn,opt){opt=opt||{};
     const has=its.length>0;radios.hidden=!has;none.hidden=has;none.textContent=d==null?(opt.dayHint||"Pick a date first."):"There are no weekly activities on "+DAYNAMES[d]+"s.";
     if(opt.hideEmpty)box.hidden=!has;
     quick.hidden=list.hidden=!has||cur.mode!=="some";
+    const pt=partNow(),inPart=w=>!pt||partOfDay(w.start)===pt,side=its.filter(w=>isSideAct(w)&&inPart(w)),mainIts=its.filter(w=>!isSideAct(w)&&inPart(w));
+    if(rLab.main)rLab.main.textContent="Cancel All"+(pt?" "+pt[0].toUpperCase()+pt.slice(1)+" Activities":"");mainNote.hidden=alsoList.hidden=!has||cur.mode!=="main";
+    if(cur.mode==="main"){mainNote.textContent=(mainIts.length?"Cancels "+andList(mainIts.map(w=>w.title))+".":"")+(side.length?" Practices and meetings keep meeting unless checked below.":"");
+      alsoList.hidden=!side.length;alsoList.replaceChildren(el("span",{className:"hint",textContent:"Also Cancel"}),...side.map(w=>{const cb=el("input",{type:"checkbox",value:w.id});cb.checked=cur.ids.includes(w.id);
+        cb.onchange=()=>{cur.ids=cb.checked?[...new Set([...cur.ids,w.id])]:cur.ids.filter(x=>x!==w.id)};
+        return el("label",{className:"cx-it"},cb,el("span",{className:"cx-tm",textContent:fmtTime(w.start)}),el("span",{textContent:w.title}))}))}
     list.replaceChildren(...its.map(w=>{const cb=el("input",{type:"checkbox",value:w.id});cb.checked=cur.ids.includes(w.id);
       cb.onchange=()=>{cur.ids=cb.checked?[...new Set([...cur.ids,w.id])]:cur.ids.filter(x=>x!==w.id)};
       return el("label",{className:"cx-it"},cb,el("span",{className:"cx-tm",textContent:fmtTime(w.start)}),el("span",{textContent:w.title}))}))}
   const qb=(t,fn)=>{const b=el("button",{type:"button",className:"btn ghost small",textContent:t});b.onclick=()=>{cur.ids=items().filter(fn).map(w=>w.id);draw()};return b};
   quick.append(el("span",{textContent:"Quick pick:"}),qb("Evening Only",w=>(w.start||"")>="16:00"),qb("Adults Only",w=>{const a=evAuds(w);return a.length>0&&a.every(x=>x==="adults"||x==="seniors")}),qb("Clear",()=>false));
-  box.append(lab,radios,none,quick,list);draw();
+  box.append(lab,radios,none,mainNote,alsoList,quick,list);draw();
   return {box,draw,
-    get(){if(cur.mode==="all")return{mode:"all"};if(cur.mode==="some"){const ok=items().map(w=>w.id),ids=cur.ids.filter(i=>ok.includes(i));return ids.length?{mode:"some",ids}:{mode:"some",ids:[]}}return null},
-    set(c){cur={mode:c&&c.mode?c.mode:(opt.noKeep?"all":"none"),ids:[...((c&&c.ids)||[])]};draw()}};
+    get(){if(cur.mode==="all")return{mode:"all"};if(cur.mode==="main"){const pt=partNow(),ok=items().filter(w=>isSideAct(w)&&(!pt||partOfDay(w.start)===pt)).map(w=>w.id),ids=cur.ids.filter(i=>ok.includes(i)),o={mode:"main"};if(pt)o.part=pt;if(ids.length)o.ids=ids;return o}if(cur.mode==="some"){const ok=items().map(w=>w.id),ids=cur.ids.filter(i=>ok.includes(i));return ids.length?{mode:"some",ids}:{mode:"some",ids:[]}}return null},
+    set(c){cur={mode:c&&c.mode?c.mode:(opt.noKeep?"all":"none"),ids:[...((c&&c.ids)||[])]};
+      if(opt.main&&cur.mode==="all"){const its=items();if(its.every(w=>!partNow()||partOfDay(w.start)===partNow())){cur.mode="main";cur.ids=its.filter(isSideAct).map(w=>w.id)}else{cur.mode="some";cur.ids=its.map(w=>w.id)}}
+      if(!opt.main&&cur.mode==="main"){cur.mode="some";const d=dowFn();cur.ids=d==null?[]:cxIds(c,d)}draw()}};
 }
 const fDow=()=>/^\d{4}-\d{2}-\d{2}$/.test(f.date.value)?fromKey(f.date.value).getDay():null;
 const fatt=(()=>{const box=el("div",{className:"full cx-pick"});
@@ -2916,18 +2988,21 @@ const fatt=(()=>{const box=el("div",{className:"full cx-pick"});
     if(its.some(w=>w.id===keep))sel.value=keep;if(!its.length){r0.checked=true;r1.checked=false}sel.hidden=!r1.checked}
   return {box,draw,r0,r1,sel,get:()=>!box.hidden&&r1.checked&&sel.value?sel.value:"",set(id){want=id||"";r1.checked=!!id;r0.checked=!id;sel.value="";draw()}}})();
 $("f-att").replaceWith(fatt.box);
-function syncEvForm(){fatt.draw();fcx.draw();if(fatt.get())fcx.box.hidden=true}
-[fatt.r0,fatt.r1,fatt.sel].forEach(x=>x.addEventListener("change",syncEvForm));f.date.addEventListener("input",syncEvForm);f.date.addEventListener("change",syncEvForm);
+function syncEvForm(){fatt.draw();fcx.draw();if(fatt.get())fcx.box.hidden=true;syncBanHint()}
+function syncBanHint(){const v=$("f-banner").value,cx=fatt.get()?null:fcx.get(),d=fDow(),reps=cx&&d!=null&&cxIds(cx,d).length;
+  $("f-bhint").textContent=v==="on"?"Shows at the top of every page on the day of the event.":v==="off"?"No banner for this event.":reps?"Will show on the day, because this event replaces regular activities.":"No banner, because this event doesn’t replace any regular activities. Choose Always Show to show one anyway.";
+  $("f-bmsg").closest("label").hidden=$("f-live").closest("label").hidden=v==="off"||(!v&&!reps)}
+[fatt.r0,fatt.r1,fatt.sel].forEach(x=>x.addEventListener("change",syncEvForm));$("f-banner").addEventListener("change",syncBanHint);f.date.addEventListener("input",syncEvForm);f.date.addEventListener("change",syncEvForm);
 const cxEmpty=c=>c&&c.mode==="some"&&!c.ids.length;
-const fcx=cxEditor(()=>/^\d{4}-\d{2}-\d{2}$/.test(f.date.value)?fromKey(f.date.value).getDay():null,{hideEmpty:true});
-$("f-cx").replaceWith(fcx.box);f.date.addEventListener("input",fcx.draw);f.date.addEventListener("change",fcx.draw);
+const fcx=cxEditor(()=>/^\d{4}-\d{2}-\d{2}$/.test(f.date.value)?fromKey(f.date.value).getDay():null,{hideEmpty:true,main:true,partFn:()=>partOfDay(f.start.value)});
+$("f-cx").replaceWith(fcx.box);f.start.addEventListener("input",()=>{fcx.draw();syncBanHint()});fcx.box.addEventListener("change",()=>setTimeout(syncBanHint,0));fcx.box.addEventListener("click",()=>setTimeout(syncBanHint,0));f.date.addEventListener("input",fcx.draw);f.date.addEventListener("change",fcx.draw);
 let editingId=null,delArmed=false;
 function openEvent(id){
   const e=id?state.events.find(x=>x.id===id):null;editingId=e?e.id:null;delArmed=false;
   dlgRet=null;$("dlgTitle").textContent=e?"Edit "+e.title:"Add a One-Time Event";
   f.title.value=e?e.title:"";f.date.value=e?e.date:selected;setCats(e?evCats(e):[]);setAuds(e?evAuds(e):[]);
   f.start.value=e?(e.start||""):"";f.end.value=e?(e.end||""):"";f.loc.value=e?(e.loc||""):"";f.loc._syncLoc();f.desc.value=e?(e.desc||""):"";f.url.value=e?(e.url||""):"";
-  fcx.set(e?e.cancels:null);fatt.set(e?e.attach:"");syncEvForm();$("delBtn").hidden=!e;$("delBtn").textContent="Delete";$("f-err").hidden=true;
+  fcx.set(e?e.cancels:null);fatt.set(e?e.attach:"");$("f-banner").value=e&&(e.banner==="on"||e.banner==="off")?e.banner:"";$("f-live").checked=!!(e&&e.live);$("f-bmsg").value=e?(e.bmsg||""):"";syncEvForm();$("delBtn").hidden=!e;$("delBtn").textContent="Delete";$("f-err").hidden=true;
   $("overlay").hidden=false;setTimeout(()=>f.title.focus(),30);
 }
 function closeDlg(){["overlay","overlay2","overlay3","overlay4","overlay5","overlay6","overlay7","overlay8","overlay9","overlay11","overlay12","overlay13","overlay14","overlay15","overlay16","overlay17"].forEach(i=>$(i).hidden=true);closeChg()}
@@ -2942,7 +3017,7 @@ $("evForm").addEventListener("submit",ev=>{
   if(f.end.value&&f.start.value&&f.end.value<=f.start.value)return err("The end time needs to be after the start time.");
   if(f.url.value.trim()&&!safeUrl(f.url.value.trim()))return err("The link should start with https://");
   const att=fatt.get();const cxv=att?null:fcx.get();if(cxEmpty(cxv))return err("Check at least one regular activity to cancel, or choose Keep as Usual.");
-  const rec={id:editingId||("e"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),title:t,date:d,cats:getCats(),auds:getAuds(),cat:getCats()[0]||"",start:f.start.value||"",end:f.end.value||"",loc:normLoc(f.loc.value),desc:f.desc.value.trim(),url:f.url.value.trim()};if(cxv)rec.cancels=cxv;if(att){rec.attach=att;const w=state.weekly.find(x=>x.id===att);if(w&&!rec.start){rec.start=w.start;rec.end=w.end||""}}rememberLocation(rec.loc);
+  const rec={id:editingId||("e"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),title:t,date:d,cats:getCats(),auds:getAuds(),cat:getCats()[0]||"",start:f.start.value||"",end:f.end.value||"",loc:normLoc(f.loc.value),desc:f.desc.value.trim(),url:f.url.value.trim()};if(cxv)rec.cancels=cxv;{const bv=$("f-banner").value;if(bv)rec.banner=bv;if($("f-live").checked)rec.live=true;const bm=$("f-bmsg").value.trim();if(bm)rec.bmsg=bm}if(att){rec.attach=att;const w=state.weekly.find(x=>x.id===att);if(w&&!rec.start){rec.start=w.start;rec.end=w.end||""}}rememberLocation(rec.loc);
   const i=state.events.findIndex(x=>x.id===rec.id);if(i>=0)state.events[i]=rec;else state.events.push(rec);
   state.events.sort(sortEv);dirty=true;selected=d;const dd=fromKey(d);view=new Date(dd.getFullYear(),dd.getMonth(),1);
   editing=true;closeDlg();renderAll();savedDlg();toast(i>=0?"Event updated. Press “Save Changes” to publish it.":"Event added. Press “Save Changes” to publish it.");
@@ -3213,7 +3288,7 @@ function moRow(m,open){
     row._cx&&row._cx.draw();
     skips.replaceChildren();if(row._moves.length){skips.append("Moved:");row._moves.slice().sort((a,b)=>a.from.localeCompare(b.from)).forEach(x=>{const b=el("button",{type:"button",title:"Undo this move",textContent:shortDate(x.from)+" → "+shortDate(x.to)+(x.start?" "+fmtTime(x.start):"")+" ✕"});b.onclick=()=>{row._moves=row._moves.filter(y=>y!==x);upd()};skips.append(b)});if(row._skip.length)skips.append(el("br"))}
     if(row._skip.length){skips.append("Skipped:");row._skip.slice().sort().forEach(k=>{const b=el("button",{type:"button",title:"Put this date back",textContent:shortDate(k)+" ✕"});b.onclick=()=>{row._skip=row._skip.filter(x=>x!==k);upd()};skips.append(b)})}};
-  row._cx=cxEditor(()=>r1.checked?+dSel.value:null,{dayHint:"Only recurring events on a set weekday (like the last Wednesday) can replace weekly activities.",hint:"Applies every month this event happens"});row._cx.set(m.cancels||null);
+  row._cx=cxEditor(()=>r1.checked?+dSel.value:null,{main:true,partFn:()=>partOfDay(st.value),dayHint:"Only recurring events on a set weekday (like the last Wednesday) can replace weekly activities.",hint:"Applies every month this event happens"});row._cx.set(m.cancels||null);st.addEventListener("input",()=>row._cx.draw());
   [ti,nSel,dSel,dayIn,r1,r2,st,fr,un].forEach(x=>{x.addEventListener("input",upd);x.addEventListener("change",upd)});upd();
   const L=(txt,inp,cls)=>el("label",{className:cls||""},txt,inp);
   const f=el("div",{className:"w-fields full"},L("Name",ti,"full"),
@@ -3471,7 +3546,7 @@ function restoreWk(wid,k){const dow=fromKey(k).getDay(),srcs=canceledOn(k,true).
   srcs.forEach(s=>{const o=s.o;
     if(s.t==="change"){if(o.mode==="all"){o.mode="some";o.ids=dayIds()}o.ids=(o.ids||[]).filter(i=>i!==wid);if(!o.ids.length)state.schedChanges=state.schedChanges.filter(x=>x!==o);return}
     if(!o.cancels)return;if(s.t==="monthly")mo=o.title;
-    if(o.cancels.mode==="all")o.cancels={mode:"some",ids:dayIds()};o.cancels.ids=(o.cancels.ids||[]).filter(i=>i!==wid);if(!o.cancels.ids.length)delete o.cancels});
+    if(o.cancels.mode==="all"||o.cancels.mode==="main")o.cancels={mode:"some",ids:cxIds(o.cancels,dow)};o.cancels.ids=(o.cancels.ids||[]).filter(i=>i!==wid);if(!o.cancels.ids.length)delete o.cancels});
   dirty=true;editing=true;renderAll();toast((w?w.title:"The activity")+" is back on "+shortDate(k)+(mo?". It will also stay on during "+mo+" every month":"")+". Press “Save Changes” to publish.")}
 function labelForm(wid,k,lid){const w=state.weekly.find(x=>x.id===wid);if(!w)return;const l=lid?state.events.find(x=>x.id===lid):null;dlgRet=null;
   const ti=el("input",{maxLength:90,value:l?l.title:"",placeholder:"Harvest Day Offering"}),de=el("textarea",{maxLength:400});de.value=l?(l.desc||""):"";
