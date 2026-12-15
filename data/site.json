@@ -625,6 +625,32 @@
    "loc": "Multi-Purpose Building",
    "desc": "Location: Rocky Hock Baptist Church\nGrade Groups & Game Times\nCo-Ed K-2: 4:30PM\nCo-Ed 3-5: 5:00PM\n6-8 Boys: 6:00PM\n6-12 Girls: 7:00PM\n9-12 Boys: 8:00PM",
    "url": ""
+  },
+  {
+   "id": "elivenativity2026",
+   "title": "Live Nativity Drive-Thru – The Christmas Journey",
+   "date": "2026-12-16",
+   "cats": [
+    "outreach"
+   ],
+   "auds": [
+    "all"
+   ],
+   "cat": "outreach",
+   "start": "19:00",
+   "end": "20:30",
+   "loc": "",
+   "desc": "Drive through and experience “The Christmas Journey.”\nThis takes the place of all regular Wednesday night activities.",
+   "url": "",
+   "cancels": {
+    "mode": "some",
+    "ids": [
+     "vertical",
+     "garas",
+     "seeds",
+     "mf"
+    ]
+   }
   }
  ],
  "bulletins": [
