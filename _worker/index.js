@@ -3,6 +3,7 @@
 // - Staff sign-in: Cloudflare Access protects /sign-in (and /api/staff/*). This Worker checks the
 //   Access sign-in token itself on every staff request, then saves to GitHub with the church key
 //   (secret GITHUB_TOKEN), so staff never handle GitHub keys.
+// - /calendar.ics is the Subscribe to Calendar feed, made from data/site.json (_worker/calendar.js).
 // - Everything else is a static file from the repository (binding ASSETS).
 //
 // Settings (Workers & Pages > rhbc-website > Settings > Variables and Secrets):
@@ -17,6 +18,7 @@
 
 import { describeChanges, commitMessage } from "./changes.js";
 import { route, finish, notFound } from "./domain.js";
+import { serveCalendar } from "./calendar.js";
 
 const R2_FOLDERS = ["/bulletins/", "/newsletters/", "/photos/"];
 const TYPES = { pdf: "application/pdf", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", heic: "image/heic" };
@@ -40,6 +42,7 @@ export default {
       console.error("[RHBC] staff request failed", p, e && e.stack || e);
       return json({ error: "server", status: e.status || 500 }, e.status === 409 ? 409 : 502);
     }
+    if (p === "/calendar.ics" && (request.method === "GET" || request.method === "HEAD")) return finish(await serveCalendar(request, env, url), url);
     if (R2_FOLDERS.some((f) => p.startsWith(f))) return finish(await serveFile(request, env, url), url);
     return finish(notFound(request, await env.ASSETS.fetch(request), url), url);
   },
