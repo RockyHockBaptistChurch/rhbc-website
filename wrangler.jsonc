@@ -33,8 +33,9 @@
   "vars": {
     // "yes" until GitHub Pages is turned off, so new PDFs and photos also reach GitHub Pages.
     "COPY_UPLOADS_TO_GITHUB": "yes",
-    // "yes" after launch: the main workers.dev address sends visitors to rockyhockbaptistchurch.org.
-    "SEND_TO_DOMAIN": "no"
+    // "yes" since launch (December 15, 2026): the main workers.dev address sends visitors to
+    // rockyhockbaptistchurch.org (staff sign-in and saving there are left alone).
+    "SEND_TO_DOMAIN": "yes"
   },
   "observability": { "enabled": true }
 }
