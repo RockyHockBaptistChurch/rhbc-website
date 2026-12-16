@@ -2,6 +2,7 @@
 // - www.rockyhockbaptistchurch.org goes to rockyhockbaptistchurch.org.
 // - Addresses from the old Sharefaith (WordPress) site go to the matching page of the new site,
 //   so bookmarks, search results and printed links keep working.
+// - Unknown page addresses go to the home page (notFound); http goes to https.
 // - Search engines may list only the church's address; the workers.dev address, preview versions
 //   and test pages get a "noindex" header.
 // - When SEND_TO_DOMAIN is "yes" (wrangler.jsonc), the main workers.dev address sends visitors to
@@ -78,7 +79,9 @@ export function route(request, env, url) {
   const host = url.hostname, p = url.pathname;
   const page = request.method === "GET" || request.method === "HEAD";
 
-  if (host === "www." + DOMAIN) return moved("https://" + DOMAIN + p + url.search);
+  if (host === "www." + DOMAIN || (host === DOMAIN && url.protocol === "http:")) {
+    return moved("https://" + DOMAIN + p + url.search);
+  }
 
   if (page && env.SEND_TO_DOMAIN === "yes" && mainWorkersDev(host) && !p.startsWith("/api/") && p !== "/sign-in") {
     return moved("https://" + DOMAIN + p + url.search);
@@ -103,6 +106,17 @@ export function route(request, env, url) {
   }
   if (OLD_PREFIXES.some((r) => r.test(p.toLowerCase()))) return moved(url.origin + "/");
   return null;
+}
+
+// Any other address that isn't a file on the site (no file ending such as .pdf or .json)
+// goes to the home page instead of a blank "not found" page.
+export function notFound(request, response, url) {
+  const page = request.method === "GET" || request.method === "HEAD";
+  const last = url.pathname.split("/").pop();
+  if (response.status === 404 && page && !last.includes(".") && !url.pathname.startsWith("/api/")) {
+    return moved(url.origin + "/");
+  }
+  return response;
 }
 
 // Adds "noindex" everywhere except the church's own address (and its test pages).

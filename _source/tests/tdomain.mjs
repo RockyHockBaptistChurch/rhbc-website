@@ -3,7 +3,8 @@
 import worker from "../../_worker/index.js";
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; console.log("FAIL", m); } else console.log("ok  ", m); };
-const ASSETS = { fetch: async (r) => new Response("<html>site</html>", { headers: { "Content-Type": "text/html" } }) };
+const MISSING = ["/some-old-hidden-page/", "/data/missing.json", "/images/gone.png"];
+const ASSETS = { fetch: async (r) => MISSING.includes(new URL(r.url).pathname) ? new Response("", { status: 404 }) : new Response("<html>site</html>", { headers: { "Content-Type": "text/html" } }) };
 const go = (u, env = {}, method = "GET") => worker.fetch(new Request(u, { method, redirect: "manual" }), { ASSETS, ...env });
 const D = "https://rockyhockbaptistchurch.org", W = "https://rhbc-website.tech-3fe.workers.dev";
 
@@ -40,4 +41,10 @@ ok(t.includes("Allow: /") && t.includes("Sitemap: " + D + "/sitemap.xml"), "chur
 r = await go(W + "/robots.txt"); ok((await r.text()).includes("Disallow: /"), "workers.dev robots.txt");
 r = await go(D + "/sitemap.xml"); ok(r.status === 200 && (await r.text()).includes("<loc>" + D + "/</loc>"), "sitemap");
 r = await go(D + "/our-beliefs/", {}, "POST"); ok(r.status === 200, "non-GET requests are not redirected");
+r = await go(D + "/some-old-hidden-page/");
+ok(r.status === 301 && r.headers.get("Location") === D + "/", "unknown page address → home");
+r = await go(D + "/data/missing.json"); ok(r.status === 404, "missing data file still reports 404");
+r = await go(D + "/images/gone.png"); ok(r.status === 404, "missing image still reports 404");
+r = await go("http://rockyhockbaptistchurch.org/#give");
+ok(r.status === 301 && r.headers.get("Location") === D + "/", "http goes to https");
 console.log(fails ? fails + " failed" : "all passed"); process.exit(fails ? 1 : 0);
