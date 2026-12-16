@@ -15,6 +15,7 @@
 //                           until GitHub Pages is turned off; "no" = R2 only.
 
 import { describeChanges, commitMessage } from "./changes.js";
+import { route, finish } from "./domain.js";
 
 const R2_FOLDERS = ["/bulletins/", "/newsletters/", "/photos/"];
 const TYPES = { pdf: "application/pdf", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", heic: "image/heic" };
@@ -26,6 +27,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const p = url.pathname;
+    const early = route(request, env, url);
+    if (early) return early;
     try {
       if (p === "/sign-in") return await signIn(request, env, url);
       if (p === "/api/me") return await me(request, env);
@@ -36,8 +39,8 @@ export default {
       console.error("[RHBC] staff request failed", p, e && e.stack || e);
       return json({ error: "server", status: e.status || 500 }, e.status === 409 ? 409 : 502);
     }
-    if (R2_FOLDERS.some((f) => p.startsWith(f))) return serveFile(request, env, url);
-    return env.ASSETS.fetch(request);
+    if (R2_FOLDERS.some((f) => p.startsWith(f))) return finish(await serveFile(request, env, url), url);
+    return finish(await env.ASSETS.fetch(request), url);
   },
 };
 

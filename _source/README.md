@@ -12,9 +12,11 @@ This folder holds the files used to build the website. Visitors never need it, a
 
 ## Build and publish
 
+Since the launch on rockyhockbaptistchurch.org, the live site is built **without** `--noindex`: the Worker (`_worker/domain.js`) adds a "noindex" header everywhere except the church's address, so only rockyhockbaptistchurch.org is listed by search engines. Test pages still use `--noindex`. `_worker/domain.js` also sends www and the old Sharefaith page addresses to the matching new pages; test it with `node _source/tests/tdomain.mjs` from the repository root.
+
 ```bash
 cd _source
-python3 build_gh.py RockyHockBaptistChurch rhbc-website out ../data/site.json --noindex
+python3 build_gh.py RockyHockBaptistChurch rhbc-website out ../data/site.json
 cp out/index.html ../index.html      # only index.html; never copy out/data
 cd .. && git add index.html _source && git commit -m "…" && git push
 ```

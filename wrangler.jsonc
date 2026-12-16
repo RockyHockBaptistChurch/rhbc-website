@@ -10,8 +10,19 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/sign-in"]
+    // The Worker sees every request, so it can send www and old addresses on and mark
+    // non-church addresses "noindex" (static files are still served from ASSETS).
+    "run_worker_first": true
   },
+  // The church's address. These routes only take effect once the DNS records for
+  // rockyhockbaptistchurch.org and www are switched to Proxied (orange cloud) in Cloudflare.
+  "routes": [
+    { "pattern": "rockyhockbaptistchurch.org/*", "zone_name": "rockyhockbaptistchurch.org" },
+    { "pattern": "www.rockyhockbaptistchurch.org/*", "zone_name": "rockyhockbaptistchurch.org" }
+  ],
+  // Keep the workers.dev address and preview versions on (adding routes would otherwise turn them off).
+  "workers_dev": true,
+  "preview_urls": true,
   "r2_buckets": [
     { "binding": "FILES", "bucket_name": "rhbc-files" }
   ],
@@ -21,7 +32,9 @@
   "keep_vars": true,
   "vars": {
     // "yes" until GitHub Pages is turned off, so new PDFs and photos also reach GitHub Pages.
-    "COPY_UPLOADS_TO_GITHUB": "yes"
+    "COPY_UPLOADS_TO_GITHUB": "yes",
+    // "yes" after launch: the main workers.dev address sends visitors to rockyhockbaptistchurch.org.
+    "SEND_TO_DOMAIN": "no"
   },
   "observability": { "enabled": true }
 }
