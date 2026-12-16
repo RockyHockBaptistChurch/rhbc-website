@@ -979,6 +979,22 @@ textarea{min-height:84px;resize:vertical}
 .pr-ch label:has(input:checked){border-color:var(--brand-hi);background:var(--wash)}
 .pr-ch input{margin-top:3px;accent-color:var(--brand-hi)}
 .pr-btn{white-space:nowrap}
+.sub-wrap{position:relative;display:inline-flex}
+.sub-btn{white-space:nowrap}
+.sub-btn::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:8px;opacity:.7}
+.sub-menu{position:fixed;z-index:40;max-height:calc(100vh - 24px);overflow:auto;width:min(320px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:6px;text-align:left}
+.sub-menu .h{font:700 .95rem var(--body);color:var(--ink);padding:8px 10px 2px}
+.sub-menu .h small{display:block;font-weight:500;font-size:.82rem;color:var(--muted);margin-top:2px}
+.sub-menu a,.sub-menu button.sub-help{display:block;width:100%;color:var(--ink);text-decoration:none;padding:9px 10px;border-radius:6px;font:600 .95rem var(--body);background:none;border:0;text-align:left;cursor:pointer}
+.sub-menu a small{display:block;font-weight:500;font-size:.8rem;color:var(--muted)}
+.sub-menu a:hover,.sub-menu a:focus-visible,.sub-menu button.sub-help:hover,.sub-menu button.sub-help:focus-visible{background:var(--wash);color:var(--brand-hi)}
+.sub-menu button.sub-help{color:var(--brand-hi);font-size:.9rem}
+.sub-menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.sub-menu .ft{font-size:.78rem;color:var(--muted);padding:2px 10px 6px;margin:0}
+.sub-steps{display:grid;gap:14px}
+.sub-steps h3{font-size:1.02rem;margin:0 0 4px}
+.sub-steps ol,.sub-steps ul{margin:0;padding-left:1.3em;display:grid;gap:3px}
+.sub-steps p{margin:0;color:var(--muted);font-size:.9rem}
 @media print{
   body.pr-on>*:not(#printView){display:none!important}
   body.pr-on #printView{position:static;background:none;overflow:visible}
@@ -1211,7 +1227,7 @@ body.srch-open{overflow:hidden}
 
 <!-- ============ CALENDAR ============ -->
 <div class="view" data-route="calendar" data-title="Calendar" hidden>
-  <section class="phero"><div class="wrap"><p class="eyebrow">Events</p><h1>Church Calendar</h1><p class="lede">Special services, fellowship meals, missions projects and more. Tap any day to see what’s happening.</p><div class="linkrow"><button class="btn ghost pr-btn" type="button">Print Schedule</button><button class="btn ghost edit-toggle" type="button" data-label="Edit Calendar" hidden>Edit Calendar</button><button class="btn ghost ms-edit" type="button" hidden>Manage Schedule</button><button class="btn primary hero-add" type="button" hidden>+ Add</button></div></div></section>
+  <section class="phero"><div class="wrap"><p class="eyebrow">Events</p><h1>Church Calendar</h1><p class="lede">Special services, fellowship meals, missions projects and more. Tap any day to see what’s happening.</p><div class="linkrow"><button class="btn ghost pr-btn" type="button">Print Schedule</button><span class="sub-wrap"><button class="btn ghost sub-btn" type="button" aria-haspopup="menu" aria-expanded="false">Subscribe to Calendar</button></span><button class="btn ghost edit-toggle" type="button" data-label="Edit Calendar" hidden>Edit Calendar</button><button class="btn ghost ms-edit" type="button" hidden>Manage Schedule</button><button class="btn primary hero-add" type="button" hidden>+ Add</button></div></div></section>
   <section class="band" style="padding-top:40px"><div class="wrap">
     <div id="restoreSlot"></div>
     <div class="cal">
@@ -3733,6 +3749,36 @@ function openPrint(){dlgRet=null;const o=prOpt||prDefaults();
   f.addEventListener("change",sync);sync();
   gOpen("Print Schedule","Choose what to print. You’ll see a preview first.",[f])}
 document.querySelectorAll(".pr-btn").forEach(b=>b.onclick=openPrint);
+/* Subscribe to Calendar: the Worker makes /calendar.ics from data/site.json (_worker/calendar.js) */
+function subFeed(){return new URL("calendar.ics",location.href.split("#")[0]).href}
+function subLinks(){const feed=subFeed(),web=feed.replace(/^https?:/,"webcal:"),nm=encodeURIComponent("Rocky Hock Baptist Church");
+  return [["Google Calendar","Best done on a computer; it then shows in the Google Calendar app too.","https://calendar.google.com/calendar/r?cid="+encodeURIComponent(web),1],
+    ["Apple Calendar","iPhone, iPad and Mac",web,0],
+    ["Outlook 365","Work or school accounts","https://outlook.office.com/calendar/0/addfromweb?url="+encodeURIComponent(feed)+"&name="+nm,1],
+    ["Outlook Live","Outlook.com, Hotmail and Live accounts","https://outlook.live.com/calendar/0/addfromweb?url="+encodeURIComponent(feed)+"&name="+nm,1]]}
+function openSubHelp(){dlgRet=null;const box=el("div",{className:"sub-steps"});
+  const sec=(h,steps,note,ul)=>{const ol=el(ul?"ul":"ol");steps.forEach(t=>ol.append(el("li",{textContent:t})));box.append(el("section",null,el("h3",{textContent:h}),ol,note?el("p",{textContent:note}):null))};
+  sec("Google Calendar",["On a computer, choose Subscribe to Calendar, then Google Calendar.","Sign in to Google if asked.","Press Add. “Rocky Hock Baptist Church” appears under Other Calendars."],"It shows in the Google Calendar app on your phone too, usually within a few minutes. Google’s phone app can’t add a calendar from a link, so start on a computer.");
+  sec("Apple Calendar (iPhone, iPad and Mac)",["Choose Subscribe to Calendar, then Apple Calendar.","Tap Subscribe, then Add."],"On a Mac, press Subscribe, then OK.");
+  sec("Outlook",["Choose Outlook 365 for a work or school account, or Outlook Live for Outlook.com, Hotmail or Live.","Sign in if asked.","Press Import (or Add)."]);
+  sec("Good to Know",["The church calendar is added as its own calendar, so you can hide it or change its color.","New and changed events update on their own. Changes on the website can take up to a day to show.","To stop, remove or unsubscribe from “Rocky Hock Baptist Church” in your calendar app’s settings."],"",1);
+  const close=el("div",{className:"dialog-actions"},gBtn("Close","primary",cancelDlg));
+  gOpen("How to Subscribe","Add the church calendar to your own calendar app. It stays up to date on its own.",[box,close])}
+var subOpen=null;
+/* the hero section clips anything that hangs below it, so the menu is placed on the screen next to the button */
+function placeSub(){if(!subOpen)return;const {m,b}=subOpen,r=b.getBoundingClientRect(),vw=document.documentElement.clientWidth,mw=m.offsetWidth;
+  m.style.left=Math.max(16,Math.min(r.left,vw-16-mw))+"px";m.style.top=(r.bottom+6)+"px"}
+addEventListener("scroll",placeSub,{passive:true});addEventListener("resize",placeSub);
+function closeSub(){if(subOpen){subOpen.m.remove();subOpen.b.setAttribute("aria-expanded","false");subOpen=null}}
+document.addEventListener("click",e=>{if(subOpen&&!subOpen.wrap.contains(e.target))closeSub()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&subOpen){const b=subOpen.b;closeSub();b.focus()}});
+document.querySelectorAll(".sub-btn").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const wrap=b.parentNode;if(subOpen&&subOpen.wrap===wrap){closeSub();return}closeSub();
+  const m=el("div",{className:"sub-menu",role:"menu"});
+  m.append(el("div",{className:"h"},"Subscribe to the Church Calendar",el("small",{textContent:"Church events appear in your own calendar and update on their own."})),el("hr"));
+  subLinks().forEach(([t,s,u,nw])=>{const a=el("a",{href:u,role:"menuitem"},t,el("small",{textContent:s}));if(nw){a.target="_blank";a.rel="noopener"}a.onclick=()=>setTimeout(closeSub,0);m.append(a)});
+  const hb=el("button",{type:"button",className:"sub-help",role:"menuitem",textContent:"How to Subscribe →"});hb.onclick=()=>{closeSub();openSubHelp()};
+  m.append(el("hr"),el("p",{className:"ft",textContent:"Changes on the website can take up to a day to show in your calendar."}),hb);
+  wrap.append(m);subOpen={wrap,m,b};const need=b.getBoundingClientRect().bottom+6+m.offsetHeight-(innerHeight-12);if(need>0)scrollBy(0,need);placeSub();b.setAttribute("aria-expanded","true");const f=m.querySelector("a");if(f&&ev.detail===0)f.focus()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("pr-on"))prClose()});
 
 /* staff */
