@@ -3781,16 +3781,16 @@
    "reg": null,
    "links": [
     {
-     "text": "League Rules (PDF)",
-     "a": "files/2026-11-03-2026-church-basketball-league-schedule.pdf"
-    },
-    {
      "text": "Church Calendar",
      "url": "#calendar"
     },
     {
-     "text": "2026 League Schedule",
-     "a": "files/2026-11-03-1-2026-church-basketball-league-schedule.pdf"
+     "text": "League Rules",
+     "a": "files/2026-12-15-church-basketball-league-rules-revised-2026-final.pdf"
+    },
+    {
+     "text": "2027 Schedule",
+     "a": "files/2026-12-15-2027-church-basketball-league-schedule.pdf"
     }
    ]
   },
