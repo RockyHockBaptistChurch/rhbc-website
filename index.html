@@ -4859,7 +4859,7 @@ if(CF){
     for(const p of files){
       const f=GH.files[p];
       if(R2(p)&&!GH.sent[p]){await cf("/api/staff/upload?path="+encodeURIComponent(p),{method:"PUT",body:f,headers:{"Content-Type":f.type||"application/octet-stream"}});GH.sent[p]=true}
-      if(R2(p)&&!GH.copy)continue;
+      if(R2(p)&&(!GH.copy||/^photos\//.test(p)))continue; /* photos: R2 only */
       if(!GH.blobs[p])GH.blobs[p]=(await cf("/api/staff/blob",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:await fileB64(f),encoding:"base64"})})).sha;
       list.push({path:p,sha:GH.blobs[p]});
     }

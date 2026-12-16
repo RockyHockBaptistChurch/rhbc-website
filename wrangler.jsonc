@@ -31,7 +31,8 @@
   // GITHUB_TOKEN is a secret there too, never in this file.
   "keep_vars": true,
   "vars": {
-    // "yes" until GitHub Pages is turned off, so new PDFs and photos also reach GitHub Pages.
+    // "yes": new bulletin and newsletter PDFs are also saved to GitHub, as a backup and for the
+    // evening details in the Vimeo update. Gallery photos stay in R2 only (never copied to GitHub).
     "COPY_UPLOADS_TO_GITHUB": "yes",
     // "yes" since launch (December 15, 2026): the main workers.dev address sends visitors to
     // rockyhockbaptistchurch.org (staff sign-in and saving there are left alone).

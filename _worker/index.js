@@ -11,7 +11,8 @@
 //   GITHUB_TOKEN  secret    fine-grained GitHub key: rhbc-website only, Contents read and write
 //   STAFF_NAMES   variable  optional, names for emails not on the Our Staff page:
 //                           {"someone@example.com": "Their Name"}
-//   COPY_UPLOADS_TO_GITHUB  "yes" (in wrangler.jsonc) also saves new PDFs and photos to GitHub
+//   COPY_UPLOADS_TO_GITHUB  "yes" (in wrangler.jsonc) also saves new bulletin and newsletter PDFs to GitHub
+//                           (a backup, and the evening details read them there); gallery photos never are
 //                           until GitHub Pages is turned off; "no" = R2 only.
 
 import { describeChanges, commitMessage } from "./changes.js";
@@ -130,7 +131,9 @@ async function staff(request, env, url) {
     const { base, data, files, uploaded } = await request.json();
     if (!/^[0-9a-f]{40}$/.test(base || "") || typeof data !== "string") return json({ error: "bad request" }, 400);
     try { if (typeof JSON.parse(data) !== "object") throw 0; } catch { return json({ error: "bad data" }, 400); }
-    const list = Array.isArray(files) ? files : [];
+    // Gallery photos live only in R2 (December 15, 2026): never copied into GitHub, so its history doesn't grow
+    // with full-size photos, even from a page loaded before this change. PDFs still get their GitHub copy.
+    const list = (Array.isArray(files) ? files : []).filter((f) => !(typeof f.path === "string" && f.path.startsWith("photos/")));
     for (const f of list) {
       if (!cleanPath(f.path) || f.path.startsWith("data/") || !/^[0-9a-f]{40}$/.test(f.sha || "")) return json({ error: "bad file" }, 400);
     }
