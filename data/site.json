@@ -490,7 +490,7 @@
    "start": "18:00",
    "end": "",
    "loc": "Sanctuary",
-   "desc": "Everyone meets in the Sanctuary (in lieu of regular Sunday night services and activities).",
+   "desc": "",
    "url": "",
    "cancels": {
     "mode": "some",
