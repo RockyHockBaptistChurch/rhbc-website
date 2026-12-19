@@ -254,6 +254,10 @@ body:not(.editing) .phero .linkrow:not(:has(> :not([hidden]):not(.editor-tools))
 .loc-pick{display:grid;gap:8px;min-width:0}
 .loc-pick select,.loc-pick input{width:100%;max-width:100%;min-width:0}
 .keep-lines,figcaption,.lb-cap,#lbCap{white-space:pre-line}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.desc-more{background:none;border:0;padding:2px 0;margin:2px 0 0;color:var(--brand-hi);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.desc-more:hover{text-decoration-thickness:2px}
+@media print{.clamp2{display:block;-webkit-line-clamp:unset;overflow:visible}.desc-more{display:none}}
 .kverses{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .kverses .fact{gap:6px}
 .kverses .fact span{font-family:var(--display);font-weight:400;font-size:1.1rem}
@@ -2727,7 +2731,7 @@ function renderNext(){
     const chip=el("div",{className:"datechip"},el("b",{textContent:d.toLocaleDateString("en-US",{month:"short"})}),el("span",{textContent:String(d.getDate())}));
     const h=el("h3",{textContent:e.title});if(e.sample)h.append(el("span",{className:"tag",textContent:"Example"}));
     const body=el("div",{style:"display:grid;gap:4px;min-width:0"},el("p",{className:"next-when",textContent:d.toLocaleDateString("en-US",{weekday:"long"})+" · "+fmtRange(e)}),h);{const lc=wkLoc(e),au=wkAuds(e);if(lc||au)body.append(el("div",{className:"ev-meta"},lc,au))}
-    if(e.desc)body.append(el("p",{className:"meta keep-lines",textContent:e.desc}));
+    if(e.desc)body.append(descEl(e.desc,"meta"));
     box.append(el("article",{className:"next-card"},chip,body));
   }
 }
@@ -2871,6 +2875,15 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
   $("grid").addEventListener("mouseout",e=>{const c=e.target.closest(".cell");const to=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest(".cell[data-k]");if(c&&!to&&!(e.relatedTarget&&c.contains(e.relatedTarget))){clearTimeout(dpT);dpT=setTimeout(hideDpop,80)}});
   addEventListener("scroll",hideDpop,{passive:true});addEventListener("hashchange",hideDpop);
 }
+/* long event details: show 2 lines with Show More (more than DESC_LONG characters or DESC_LINES lines) */
+const DESC_LONG=200,DESC_LINES=3;
+function descEl(t,cls){const p=el("p",{className:((cls||"")+" keep-lines").trim(),textContent:t});
+  if(t.length<=DESC_LONG&&t.split("\n").length<=DESC_LINES)return p;
+  p.classList.add("clamp2");const b=el("button",{type:"button",className:"desc-more",textContent:"Show More"});b.setAttribute("aria-expanded","false");
+  b.addEventListener("click",ev=>{ev.stopPropagation();ev.preventDefault();const open=p.classList.toggle("clamp2")===false;b.textContent=open?"Show Less":"Show More";b.setAttribute("aria-expanded",String(open))});
+  /* if the text fits in 2 lines after all (wide screens), drop the link */
+  requestAnimationFrame(()=>{if(p.isConnected&&p.clientHeight>0&&p.scrollHeight<=p.clientHeight+2){p.classList.remove("clamp2");b.remove()}});
+  return el("div",{className:"desc-wrap"},p,b)}
 function evRow(e,withDate){
   const h=el("h4",{textContent:e.title});if(e.sample)h.append(el("span",{className:"tag",textContent:"Example"}));
   (e.labels||[]).forEach(l=>h.append(el("span",{className:"tag lbl-tag",textContent:l.title})));
@@ -2881,7 +2894,7 @@ function evRow(e,withDate){
   const info=el("div",{style:"min-width:0"},when,h);
   const lc=wkLoc(e),au=wkAuds(e);if(lc||au)info.append(el("div",{className:"ev-meta"},lc,au));
   const body=el("div",{className:"ev-body"});
-  if(e.desc)body.append(el("p",{className:"keep-lines",textContent:e.desc}));
+  if(e.desc)body.append(descEl(e.desc));
   (e.labels||[]).forEach(l=>{if(l.desc)body.append(el("p",{className:"keep-lines ev-lbl"},el("b",{textContent:l.title+": "}),l.desc))});
   if(e.cancels&&!e.change){const t=cxLine(e.cancels,fromKey(e.date).getDay(),e);if(t)body.append(el("p",{className:"ev-rep",textContent:t}))}
   const u=safeUrl(e.url||"");if(u)body.append(el("p",{},el("a",{href:u,target:"_blank",rel:"noopener",textContent:"More Info →"})));
@@ -3661,7 +3674,7 @@ function prWeeklyPage(o){
   page.append(g,el("p",{className:"pr-note",textContent:"Check the calendar for holiday weeks and other dates when regular activities are canceled or changed."}),prFoot());return page}
 function prAg(it,o){const li=evRow(it);const w=li.querySelector(".when");if(w)w.remove();
   if((o.mark||"none")==="icon"){const bar=li.querySelector(".bar");if(bar){const c=evCats(it)[0];const ic=el("span",{className:"pr-ico"});ic.setAttribute("style",bar.getAttribute("style")||"");if(c)ic.append(catIco(c));bar.replaceWith(ic)}}
-  li.querySelectorAll(".edit,.chg-wrap,button").forEach(x=>x.remove());
+  li.querySelectorAll(".edit,.chg-wrap,button").forEach(x=>x.remove());li.querySelectorAll(".clamp2").forEach(x=>x.classList.remove("clamp2"));
   if(!o.loc){const l=li.querySelector(".wk-loc");if(l)l.remove()}
   const b=li.querySelector(".ev-body");if(b){if(!o.det){[...b.children].forEach(x=>{if(!x.classList.contains("ev-rep"))x.remove()});if(!b.children.length)b.remove()}else b.querySelectorAll("a").forEach(a=>{const p=a.closest("p");if(p)p.remove()})}
   const m=li.querySelector(".ev-meta");if(m&&!m.children.length)m.remove();
