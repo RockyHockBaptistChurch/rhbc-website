@@ -4172,7 +4172,7 @@
   }
  ],
  "live": {
-  "mode": "on",
+  "mode": "auto",
   "before": 5,
   "after": 90,
   "url": "https://vimeo.com/event/1270700"
