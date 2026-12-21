@@ -476,6 +476,68 @@
    }
   },
   {
+   "id": "elivenativity2026",
+   "title": "Live Nativity Drive-Thru – The Christmas Journey",
+   "date": "2026-12-16",
+   "cats": [
+    "outreach"
+   ],
+   "auds": [
+    "all"
+   ],
+   "cat": "outreach",
+   "start": "19:00",
+   "end": "20:30",
+   "loc": "",
+   "desc": "Drive through and experience “The Christmas Journey.”",
+   "url": "",
+   "cancels": {
+    "mode": "some",
+    "ids": [
+     "vertical",
+     "garas",
+     "seeds",
+     "mf"
+    ]
+   }
+  },
+  {
+   "cat": "missions",
+   "start": "11:00",
+   "end": "",
+   "loc": "",
+   "desc": "",
+   "url": "",
+   "id": "e20261220lottie",
+   "title": "Lottie Moon Christmas Walk Offering",
+   "date": "2026-12-20",
+   "cats": [
+    "missions"
+   ],
+   "auds": [
+    "all"
+   ],
+   "attach": "worship"
+  },
+  {
+   "cat": "bible",
+   "start": "17:00",
+   "end": "",
+   "loc": "",
+   "desc": "",
+   "url": "",
+   "id": "e20261220drill",
+   "title": "Bible Drill",
+   "date": "2026-12-20",
+   "cats": [
+    "bible"
+   ],
+   "auds": [
+    "kids",
+    "students"
+   ]
+  },
+  {
    "id": "emx981i3bggtj",
    "title": "Sanctuary Choir Program – Hope in a Manger",
    "date": "2026-12-20",
@@ -506,17 +568,104 @@
    "title": "Children's Ministry Christmas Lights Outing & Holy Night Express",
    "date": "2026-12-21",
    "cats": [
-    "worship"
+    "fellowship"
    ],
    "auds": [
+    "all",
     "kids"
    ],
-   "cat": "worship",
+   "cat": "fellowship",
    "start": "16:30",
    "end": "22:00",
    "loc": "Elizabethan Gardens, Manteo, NC",
    "desc": "Come experience the story of Jesus' birth and enjoy the beauty of Christmas lights as we celebrate the true meaning of Christmas together!\n• Destination: Elizabethan Gardens Christmas Lights & Holy Night Express, Manteo, NC\n• Departure: 4:30 PM from Rocky Hock Baptist Church\n• Return: Approximately 10:00 PM\n• Meal: Provided\n• Transportation: Charter bus (the bus is full)\n• Chaperones: Children younger than the K–5 group must be accompanied by an adult.\n• Parents are welcome to attend!\n• Medical Form: All children and youth attending must have a notarized medical release form on file. Please give completed forms to Cache' Hapner or drop them off at the church office.",
    "url": ""
+  },
+  {
+   "cat": "outreach",
+   "start": "12:00",
+   "end": "13:00",
+   "loc": "Multi-Purpose Building",
+   "desc": "",
+   "url": "",
+   "id": "e20261222food",
+   "title": "Senior Food Distribution",
+   "date": "2026-12-22",
+   "cats": [
+    "outreach"
+   ],
+   "auds": [
+    "seniors"
+   ]
+  },
+  {
+   "cat": "",
+   "start": "",
+   "end": "",
+   "loc": "",
+   "desc": "The Church Office will be closed on Thursday & Friday, December 24th & 25th for the Christmas holiday.",
+   "url": "",
+   "id": "e20261224office",
+   "title": "Church Office Closed",
+   "date": "2026-12-24",
+   "cats": [],
+   "auds": [
+    "all"
+   ]
+  },
+  {
+   "cat": "worship",
+   "start": "17:00",
+   "end": "",
+   "loc": "Sanctuary",
+   "desc": "Be sure to join us for our annual Christmas Eve Candlelight Service.",
+   "url": "",
+   "id": "e20261224eve",
+   "title": "Christmas Eve Candlelight Service",
+   "date": "2026-12-24",
+   "cats": [
+    "worship"
+   ],
+   "auds": [
+    "all"
+   ]
+  },
+  {
+   "cat": "",
+   "start": "",
+   "end": "",
+   "loc": "",
+   "desc": "The Church Office will be closed on Thursday & Friday, December 24th & 25th for the Christmas holiday.",
+   "url": "",
+   "id": "e20261225office",
+   "title": "Church Office Closed",
+   "date": "2026-12-25",
+   "cats": [],
+   "auds": [
+    "all"
+   ]
+  },
+  {
+   "cat": "prayer",
+   "start": "18:00",
+   "end": "",
+   "loc": "Sanctuary",
+   "desc": "As we go into 2027, we will gather for an intentional time of prayer. Together, we will seek God's direction for the coming year and especially pray for God to send us those He has prepared to serve as our next Youth Pastor and Worship Pastor.",
+   "url": "",
+   "id": "e20270103prayer",
+   "title": "A Special Night of Prayer",
+   "date": "2027-01-03",
+   "cats": [
+    "prayer"
+   ],
+   "auds": [
+    "all"
+   ],
+   "cancels": {
+    "mode": "main",
+    "part": "evening",
+    "ids": []
+   }
   },
   {
    "id": "emw1isx64276g",
@@ -625,154 +774,6 @@
    "loc": "Multi-Purpose Building",
    "desc": "Location: Rocky Hock Baptist Church\nGrade Groups & Game Times\nCo-Ed K-2: 4:30PM\nCo-Ed 3-5: 5:00PM\n6-8 Boys: 6:00PM\n6-12 Girls: 7:00PM\n9-12 Boys: 8:00PM",
    "url": ""
-  },
-  {
-   "id": "elivenativity2026",
-   "title": "Live Nativity Drive-Thru – The Christmas Journey",
-   "date": "2026-12-16",
-   "cats": [
-    "outreach"
-   ],
-   "auds": [
-    "all"
-   ],
-   "cat": "outreach",
-   "start": "19:00",
-   "end": "20:30",
-   "loc": "",
-   "desc": "Drive through and experience “The Christmas Journey.”",
-   "url": "",
-   "cancels": {
-    "mode": "some",
-    "ids": [
-     "vertical",
-     "garas",
-     "seeds",
-     "mf"
-    ]
-   }
-  },
-  {
-   "cat": "missions",
-   "start": "11:00",
-   "end": "",
-   "loc": "",
-   "desc": "",
-   "url": "",
-   "id": "e20261220lottie",
-   "title": "Lottie Moon Christmas Walk Offering",
-   "date": "2026-12-20",
-   "cats": [
-    "missions"
-   ],
-   "auds": [
-    "all"
-   ],
-   "attach": "worship"
-  },
-  {
-   "cat": "bible",
-   "start": "17:00",
-   "end": "",
-   "loc": "",
-   "desc": "",
-   "url": "",
-   "id": "e20261220drill",
-   "title": "Bible Drill",
-   "date": "2026-12-20",
-   "cats": [
-    "bible"
-   ],
-   "auds": [
-    "kids",
-    "students"
-   ]
-  },
-  {
-   "cat": "outreach",
-   "start": "12:00",
-   "end": "13:00",
-   "loc": "Multi-Purpose Building",
-   "desc": "",
-   "url": "",
-   "id": "e20261222food",
-   "title": "Senior Food Distribution",
-   "date": "2026-12-22",
-   "cats": [
-    "outreach"
-   ],
-   "auds": [
-    "seniors"
-   ]
-  },
-  {
-   "cat": "worship",
-   "start": "17:00",
-   "end": "",
-   "loc": "Sanctuary",
-   "desc": "Be sure to join us for our annual Christmas Eve Candlelight Service.",
-   "url": "",
-   "id": "e20261224eve",
-   "title": "Christmas Eve Candlelight Service",
-   "date": "2026-12-24",
-   "cats": [
-    "worship"
-   ],
-   "auds": [
-    "all"
-   ]
-  },
-  {
-   "cat": "",
-   "start": "",
-   "end": "",
-   "loc": "",
-   "desc": "The Church Office will be closed on Thursday & Friday, December 24th & 25th for the Christmas holiday.",
-   "url": "",
-   "id": "e20261224office",
-   "title": "Church Office Closed",
-   "date": "2026-12-24",
-   "cats": [],
-   "auds": [
-    "all"
-   ]
-  },
-  {
-   "cat": "",
-   "start": "",
-   "end": "",
-   "loc": "",
-   "desc": "The Church Office will be closed on Thursday & Friday, December 24th & 25th for the Christmas holiday.",
-   "url": "",
-   "id": "e20261225office",
-   "title": "Church Office Closed",
-   "date": "2026-12-25",
-   "cats": [],
-   "auds": [
-    "all"
-   ]
-  },
-  {
-   "cat": "prayer",
-   "start": "18:00",
-   "end": "",
-   "loc": "Sanctuary",
-   "desc": "As we go into 2027, we will gather for an intentional time of prayer. Together, we will seek God's direction for the coming year and especially pray for God to send us those He has prepared to serve as our next Youth Pastor and Worship Pastor.",
-   "url": "",
-   "id": "e20270103prayer",
-   "title": "A Special Night of Prayer",
-   "date": "2027-01-03",
-   "cats": [
-    "prayer"
-   ],
-   "auds": [
-    "all"
-   ],
-   "cancels": {
-    "mode": "main",
-    "part": "evening",
-    "ids": []
-   }
   },
   {
    "cat": "fellowship",
@@ -4236,7 +4237,9 @@
    "by": "Children's Choir"
   }
  },
- "locations": [],
+ "locations": [
+  "Elizabethan Gardens, Manteo, NC"
+ ],
  "monthly": [
   {
    "id": "mmw1o412felqw",
