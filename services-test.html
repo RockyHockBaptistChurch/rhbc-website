@@ -498,12 +498,13 @@ a.card:hover{border-color:var(--muted)}
 .svc-filters.opt-b{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:640px){.svc-filters.opt-b label:not(.sv-ym){grid-column:1/-1}.svc-arch .arch-body{padding:0 8px 8px}.prose .svc-list li.svc-mh{padding:10px 14px}}
 .svc-pop .all{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:10px;font:600 .92rem/1.2 var(--body);cursor:pointer}
+.svc-pop-two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .svc-pop .all:hover,.svc-pop button.on{border-color:var(--brand-hi);color:var(--brand-hi)}
 .svc-count{margin:0;font-size:.88rem;color:var(--muted)}
 .svc-count button{font:600 .88rem/1 var(--body);color:var(--brand-hi);background:none;border:0;padding:0 0 0 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .svc-count:empty{display:none}
 .svc-list{list-style:none;margin:0;padding:0;display:grid;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.prose .svc-list{padding:0;margin:0}
+.prose .svc-list{padding:0;margin:0;gap:0}
 .svc-list li,.prose .svc-list li{margin:0;padding:0}
 .svc-list li.has-ed{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
 .svc-list .svc-ed{margin-right:14px}
@@ -1117,11 +1118,11 @@ body.srch-open{overflow:hidden}
 @media print{.srch-btn,.srch{display:none!important}}
 </style>
 
-<div id="testBanner" style="background:#D4A017;color:#1d1b1f;font:14px/1.45 system-ui,sans-serif;padding:10px 14px;text-align:center"><b>TEST SITE · Earlier Services</b> · Pick an option, then scroll to Earlier Services. Save Changes is turned off here.
+<div id="testBanner" style="background:#D4A017;color:#1d1b1f;font:14px/1.45 system-ui,sans-serif;padding:10px 14px;text-align:center"><b>TEST SITE · Earlier Services</b> · Option C, with All Dates and All (Year) buttons. Scroll to Earlier Services and open Date of Service. Save Changes is turned off here.
 <div style="margin-top:8px"><label style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center">Option <select id="svOpt" style="font:inherit;padding:4px 6px;border-radius:5px;border:1px solid #8a6a0a;background:#fff;color:#1d1b1f">
 <option value="a">A · Years &amp; Months That Open (Like Bulletins)</option><option value="b">B · Year &amp; Month Dropdowns</option><option value="c">C · Date Dropdown Sets the List</option><option value="">Today (Live Site)</option></select></label></div></div><style>@media print{#testBanner{display:none!important}}</style>
-<script>(function(){var o="a";try{var k=localStorage.getItem("rhbc-svtest");if(k!==null)o=k}catch(e){}window.__svcOpt=o;var s=document.getElementById("svOpt");s.value=o;
-s.onchange=function(){try{localStorage.setItem("rhbc-svtest",s.value)}catch(e){}window.__svcSet(s.value);if(location.hash!=="#worship")location.hash="#worship";setTimeout(function(){document.getElementById("svcHead").scrollIntoView({behavior:"smooth",block:"start"})},150)}})();</script>
+<script>(function(){var o="c";try{var k=localStorage.getItem("rhbc-svtest2");if(k!==null)o=k}catch(e){}window.__svcOpt=o;var s=document.getElementById("svOpt");s.value=o;
+s.onchange=function(){try{localStorage.setItem("rhbc-svtest2",s.value)}catch(e){}window.__svcSet(s.value);if(location.hash!=="#worship")location.hash="#worship";setTimeout(function(){document.getElementById("svcHead").scrollIntoView({behavior:"smooth",block:"start"})},150)}})();</script>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Rocky Hock Baptist Church home">
@@ -4493,7 +4494,8 @@ function drawDp(){
     pop.append(g);
   }else if(dp.step==="m"){
     back("Years",()=>dp.step="y");head.append(el("b",{textContent:dp.y}));
-    if(svcOpt==="c"){const b=el("button",{type:"button",className:"all"+(svM?"":" on"),textContent:"All of "+dp.y});b.onclick=e=>{e.stopPropagation();svY=dp.y;svM="";svcLimit=12;closeDp();renderServices()};pop.append(b)}
+    if(svcOpt==="c"){const two=el("div",{className:"svc-pop-two"}),mk=(t,on,y)=>{const b=el("button",{type:"button",className:"all"+(on?" on":""),textContent:t});b.onclick=e=>{e.stopPropagation();svY=y;svM="";svcLimit=y?12:8;closeDp();renderServices()};two.append(b)};
+      mk("All Dates",!svY,"");mk("All "+dp.y,svY===dp.y&&!svM,dp.y);pop.append(two)}
     const g=el("div",{className:"svc-pop-grid"}),cnt=Array(12).fill(0);all.forEach(v=>{if(v.date.slice(0,4)===dp.y)cnt[+v.date.slice(5,7)-1]++});
     MONTHS.forEach((mn,i)=>{const b=el("button",{type:"button",disabled:!cnt[i]},el("span",{textContent:mn.slice(0,3)}),el("small",{textContent:cnt[i]?cnt[i]+(cnt[i]>1?" services":" service"):"—"}));
       b.setAttribute("aria-label",mn+" "+dp.y+(cnt[i]?", "+cnt[i]+" services":", no services"));b.onclick=e=>{e.stopPropagation();if(svcOpt==="c"){svY=dp.y;svM=pad(i+1);closeDp();renderServices();return}dp.step="d";dp.m=i;drawDp()};g.append(b)});
