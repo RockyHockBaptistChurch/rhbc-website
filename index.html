@@ -350,6 +350,9 @@ a.card:hover{border-color:var(--muted)}
 .bel-group .bref[aria-expanded="true"]{background:var(--brand-hi);color:var(--surface);border-color:var(--brand-hi)}
 .vpop{position:absolute;z-index:25;width:min(380px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--brand-hi);border-radius:10px;box-shadow:0 12px 32px rgb(0 0 0 / .18);padding:16px 18px 14px;display:grid;gap:8px}
 .vpop h4{margin:0;font:600 .8rem/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--brand-hi);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.vpop h4 b{font-weight:inherit}
+.vpop h4 i{font-style:normal;text-transform:none}
+.vpop h4.vnext{margin-top:8px;padding-top:14px;border-top:1px solid var(--line)}
 .vpop h4 span{color:var(--muted);letter-spacing:.06em}
 .vpop p{margin:0;font-family:var(--display);font-size:1.06rem;line-height:1.5}
 .dpop{pointer-events:none;width:min(340px,calc(100vw - 32px))}
@@ -561,6 +564,11 @@ a.card:hover{border-color:var(--muted)}
 .lp-sermon .bref{font:600 .95rem/1.4 var(--body);color:var(--brand-hi);background:color-mix(in srgb,var(--brand-hi) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--brand-hi) 22%,transparent);border-radius:999px;padding:3px 12px;cursor:pointer}
 .lp-sermon .bref:hover,.lp-sermon .bref[aria-expanded="true"]{background:var(--brand-hi);color:var(--surface);border-color:var(--brand-hi)}
 .lp-sermon dl>div{align-items:center}
+.lp-sermon dd.scr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+.lp-sermon .bref{border-radius:18px;text-align:left}
+.scr-chk{display:flex;flex-wrap:wrap;gap:5px 6px;align-items:center;font-weight:400}
+.scr-chk b{font-weight:600;font-size:.84rem;color:var(--brand-hi);background:color-mix(in srgb,var(--brand-hi) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--brand-hi) 22%,transparent);border-radius:14px;padding:1px 9px}
+.scr-chk em{font-style:normal;flex-basis:100%;color:var(--brand-hi);font-weight:600}
 .lp-sermon .series{font-size:.88rem;font-weight:600;color:var(--muted)}
 .lp-sermon .series b{color:var(--brand-hi);font-weight:700}
 .lp-sermon a{font-size:.92rem;font-weight:600}
@@ -2181,7 +2189,7 @@ body.srch-open{overflow:hidden}
     <form id="svForm" class="form" novalidate>
       <label class="full">Special day <span class="hint">Optional, e.g. “Revival” or “Senior Adults Sunday”</span><input id="sv-t" maxlength="80"></label>
       <label class="full">Sermon title<input id="sv-title" maxlength="200"></label>
-      <label>Scripture<input id="sv-scr" maxlength="80" placeholder="Jonah 3:3–10"></label>
+      <label class="full">Scripture<input id="sv-scr" maxlength="160" placeholder="1 Kings 1:1–4 &amp; Luke 1:30–33"><span class="hint scr-chk" id="sv-scr-chk" aria-live="polite"></span></label>
       <label>Speaker<input id="sv-by" maxlength="80" list="sv-by-list" placeholder="Pastor Trey Rogers"><datalist id="sv-by-list"></datalist></label>
       <p class="hint full" id="sv-hint">Details from that Sunday’s bulletin fill in on their own. Anything you change here is shown instead.</p>
       <div class="dialog-actions full">
@@ -2328,7 +2336,7 @@ body.srch-open{overflow:hidden}
         <p class="hint" id="d-s-hint">Filled in from the PDF when you upload it. Check it, or type it in.</p>
         <button class="btn ghost small" type="button" id="d-read" style="justify-self:start">Read From PDF</button>
         <label>Sermon Title<input id="d-s-title" maxlength="200"></label>
-        <label>Scripture<input id="d-s-scr" maxlength="80" placeholder="Jonah 3:3–10"></label>
+        <label>Scripture<input id="d-s-scr" maxlength="160" placeholder="1 Kings 1:1–4 &amp; Luke 1:30–33"><span class="hint scr-chk" id="d-s-scr-chk" aria-live="polite"></span></label>
         <label>Preacher or Speaker<input id="d-s-by" maxlength="80" placeholder="Pastor Trey Rogers"></label>
         <label>Sermon Series <span class="hint">Optional</span><input id="d-s-series" maxlength="200"></label>
       </fieldset>
@@ -3111,7 +3119,7 @@ function openDoc(kind,i){
   $("d-current").hidden=!it;if(it)$("d-current").textContent="Current file: "+(it.a?"uploaded PDF":"linked PDF")+". Leave this empty to keep it.";
   $("d-del").hidden=!it;$("d-del").textContent="Remove";$("d-err").hidden=true;
   $("d-serm").hidden=!isB;const sm=(it&&it.s)||{};sermAuto=false;
-  $("d-s-title").value=sm.title||"";$("d-s-scr").value=sm.scr||"";$("d-s-by").value=sm.by||"";$("d-s-series").value=sm.series||"";
+  $("d-s-title").value=sm.title||"";$("d-s-scr").value=sm.scr||"";$("d-s-by").value=sm.by||"";$("d-s-series").value=sm.series||"";scrCheck("d-s-scr");
   $("d-s-hint").textContent="Filled in from the PDF when you upload it. Check it, or type it in.";
   $("d-read").hidden=!(it&&(it.a||it.u));$("d-read").disabled=false;$("d-read").textContent="Read From PDF";
   $("overlay3").hidden=false;
@@ -3146,7 +3154,7 @@ $("dForm").addEventListener("submit",async ev=>{
     if(!u&&old&&(old.a||old.u)){if(old.a)rec.a=old.a;else rec.u=old.u}
     else{if(!safeUrl(u))return err("Paste the full link to the PDF, starting with https://");rec.u=u}
   }
-  if(isB){const sm={title:$("d-s-title").value.trim(),scr:$("d-s-scr").value.trim(),by:cleanBy($("d-s-by").value),series:$("d-s-series").value.trim()};
+  if(isB){const sm={title:$("d-s-title").value.trim(),scr:tidyScr($("d-s-scr").value),by:cleanBy($("d-s-by").value),series:$("d-s-series").value.trim()};
     if(sm.title||sm.scr||sm.by)rec.s=sm}
   const list=state[docKind]||(state[docKind]=[]);
   if(docIdx>=0)list.splice(docIdx,1);
@@ -3854,26 +3862,52 @@ $("sForm").addEventListener("submit",async ev=>{
 
 /* verse pop-ups (KJV, public domain) */
 const VERSES={"2 Timothy 3:16": [[16, "All scripture is given by inspiration of God, and is profitable for doctrine, for reproof, for correction, for instruction in righteousness:"]], "Revelation 22:18–19": [[18, "For I testify unto every man that heareth the words of the prophecy of this book, If any man shall add unto these things, God shall add unto him the plagues that are written in this book:"], [19, "And if any man shall take away from the words of the book of this prophecy, God shall take away his part out of the book of life, and out of the holy city, and from the things which are written in this book."]], "2 Corinthians 13:14": [[14, "The grace of the Lord Jesus Christ, and the love of God, and the communion of the Holy Ghost, be with you all. Amen."]], "Matthew 1:18": [[18, "Now the birth of Jesus Christ was on this wise: When as his mother Mary was espoused to Joseph, before they came together, she was found with child of the Holy Ghost."]], "John 1:14": [[14, "And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth."]], "1 Peter 2:24": [[24, "Who his own self bare our sins in his own body on the tree, that we, being dead to sins, should live unto righteousness: by whose stripes ye were healed."]], "1 Corinthians 15:3–4": [[3, "For I delivered unto you first of all that which I also received, how that Christ died for our sins according to the scriptures;"], [4, "And that he was buried, and that he rose again the third day according to the scriptures:"]], "Hebrews 4:14–16": [[14, "Seeing then that we have a great high priest, that is passed into the heavens, Jesus the Son of God, let us hold fast our profession."], [15, "For we have not an high priest which cannot be touched with the feeling of our infirmities; but was in all points tempted like as we are, yet without sin."], [16, "Let us therefore come boldly unto the throne of grace, that we may obtain mercy, and find grace to help in time of need."]], "Acts 1:11": [[11, "Which also said, Ye men of Galilee, why stand ye gazing up into heaven? this same Jesus, which is taken up from you into heaven, shall so come in like manner as ye have seen him go into heaven."]], "Romans 3:23": [[23, "For all have sinned, and come short of the glory of God;"]], "Ephesians 1:7": [[7, "In whom we have redemption through his blood, the forgiveness of sins, according to the riches of his grace;"]], "Ephesians 2:8–9": [[8, "For by grace are ye saved through faith; and that not of yourselves: it is the gift of God:"], [9, "Not of works, lest any man should boast."]], "1 John 5:11–13": [[11, "And this is the record, that God hath given to us eternal life, and this life is in his Son."], [12, "He that hath the Son hath life; and he that hath not the Son of God hath not life."], [13, "These things have I written unto you that believe on the name of the Son of God; that ye may know that ye have eternal life, and that ye may believe on the name of the Son of God."]], "Hebrews 9:27": [[27, "And as it is appointed unto men once to die, but after this the judgment:"]], "2 Thessalonians 1:8": [[8, "In flaming fire taking vengeance on them that know not God, and that obey not the gospel of our Lord Jesus Christ:"]]};
-function parseRef(ref){
-  const m=/^\s*((?:[1-3]\s*|I{1,3}\s+))?([A-Za-z][A-Za-z ]*?)\s+(\d+)(?:\s*:\s*(\d+)(?:\s*[-–—]\s*(\d+)(?:\s*:\s*(\d+))?)?)?((?:\s*,\s*\d+(?:\s*[-–—]\s*\d+)?)*)\s*$/.exec(ref||"");
-  if(!m)return null;
-  const num={I:"1",II:"2",III:"3"}[(m[1]||"").trim()]||(m[1]||"").trim();
-  let book=m[2].trim().replace(/^Psalm$/i,"Psalms").replace(/^Song of Songs$/i,"Song of Solomon").replace(/^Revelations$/i,"Revelation");
-  const slug=((num?num+" ":"")+book).toLowerCase().replace(/[^a-z0-9]+/g,"-");
-  const c1=+m[3],v1=m[4]?+m[4]:0;let c2=c1,v2=v1;
-  if(m[6]){c2=+m[5];v2=+m[6]}else if(m[5])v2=+m[5];
-  const extra=(m[7]||"").split(",").map(x=>x.trim()).filter(Boolean).map(x=>{const r=x.split(/\s*[-–—]\s*/).map(Number);return[c2,r[0],r[1]||r[0]]});
-  return{slug,c1,v1,c2,v2,extra};
+/* Scripture references: finds every reference in what staff typed or a bulletin printed.
+   "1 Kings 1:1-4 & Luke 1:30-33" is two references; "1 Kings 1:1-4, 6-10, 2:1-4" is one, with three parts.
+   Each book gets its own bubble. No regex lookbehind here: older iPhones can't read it. */
+var BIBLE={list:"Genesis Exodus Leviticus Numbers Deuteronomy Joshua Judges Ruth Samuel Kings Chronicles Ezra Nehemiah Esther Job Psalms Proverbs Ecclesiastes Song_of_Solomon Isaiah Jeremiah Lamentations Ezekiel Daniel Hosea Joel Amos Obadiah Jonah Micah Nahum Habakkuk Zephaniah Haggai Zechariah Malachi Matthew Mark Luke John Acts Romans Corinthians Galatians Ephesians Philippians Colossians Thessalonians Timothy Titus Philemon Hebrews James Peter Jude Revelation".split(" ").map(x=>x.replace(/_/g," ").toLowerCase()),
+  nums:{samuel:2,kings:2,chronicles:2,corinthians:2,thessalonians:2,timothy:2,peter:2,john:3},
+  also:{"song of songs":"song of solomon",song:"song of solomon",revelations:"revelation",psalm:"psalms",ps:"psalms",pss:"psalms",gn:"genesis",ex:"exodus",lv:"leviticus",nm:"numbers",dt:"deuteronomy",jdg:"judges",sm:"samuel",kgs:"kings",pr:"proverbs",prv:"proverbs",is:"isaiah",jer:"jeremiah",mt:"matthew",mk:"mark",mr:"mark",lk:"luke",jn:"john",jhn:"john",rm:"romans",tm:"timothy",pt:"peter",phlm:"philemon",php:"philippians",jas:"james",jms:"james",rv:"revelation"},
+  one:["obadiah","philemon","2 john","3 john","jude"]};
+function bibleBook(w,full){w=w.toLowerCase().replace(/\s+/g," ");if(BIBLE.list.includes(w))return w;
+  if(full)return ["psalm","song of songs","revelations"].includes(w)?BIBLE.also[w]:"";
+  return BIBLE.also[w]||(w.length>=3&&BIBLE.list.find(b=>b.startsWith(w)))||""}
+function tidyScr(x){return (x||"").replace(/(\d)\s*:\s*(?=\d)/g,"$1:").replace(/(\d[a-d]?)\s*[-–—]\s*(?=\d)/g,"$1–").replace(/(\d[a-d]?)\s*([,;])\s*/g,"$1$2 ").replace(/\s+/g," ").trim()}
+function scanRefs(txt,full){
+  txt=txt||"";const books=[],B=/(^|[^\w:–—-])([1-3]\s*|(?:I{1,3}|First|Second|Third)\s+)?(Song\s+of\s+(?:Solomon|Songs)|[A-Za-z]{2,})\.?(?=\s*\d)/gi;let m;
+  while((m=B.exec(txt))){const bk=bibleBook(m[3],full);if(!bk)continue;
+    let at=m.index+m[1].length,num=(m[2]||"").trim().toLowerCase();num={i:1,ii:2,iii:3,first:1,second:2,third:3}[num]||+num||0;
+    if(num&&!(num<=(BIBLE.nums[bk]||0))){at+=m[2].length;num=0}
+    if(!num&&BIBLE.nums[bk]&&bk!=="john")continue; /* "Kings 1:1" doesn't say which Kings */
+    books.push({at,after:m.index+m[0].length,key:(num?num+" ":"")+bk})}
+  const N="\\d+(?:\\s*:\\s*\\d+)?(?:[a-d](?![A-Za-z]))?",I=N+"(?:\\s*[-–—]\\s*"+N+")?",LIST=new RegExp("^\\s*"+I+"(?:(?:\\s*[,;&]\\s*(?:and\\s+)?|\\s+and\\s+)"+I+")*","i");
+  return books.map((b,i)=>{const seg=txt.slice(b.after,i+1<books.length?books[i+1].at:txt.length),q=LIST.exec(seg);if(!q)return null;
+    const spans=[],one=BIBLE.one.includes(b.key);let c=one?1:0,last=0,verse=one&&!/^\s*1\s*$/.test(q[0])&&!/:/.test(q[0]);
+    const R=new RegExp("([,;&]|and)?\\s*("+N+")(?:\\s*[-–—]\\s*("+N+"))?","gi");let r;
+    const nums=x=>x.replace(/[^\d:]/g,"").split(":").map(Number);
+    while((r=R.exec(q[0]))){const A=nums(r[2]),Z=r[3]?nums(r[3]):null;let c1,v1,c2,v2;
+      if(A.length>1){c1=A[0];v1=A[1];verse=true}
+      else if(verse&&!(r[1]===";"&&A[0]<=last)){c1=c;v1=A[0]}
+      else{c1=A[0];v1=0;verse=false}
+      if(!Z){c2=c1;v2=v1}else if(Z.length>1){c2=Z[0];v2=Z[1];verse=true}else if(v1){c2=c1;v2=Z[0]}else{c2=Z[0];v2=0}
+      c=c2;last=v2;const raw=tidyScr(r[2]+(r[3]?"–"+r[3]:""));spans.push({c1,v1,c2,v2,t:(v1&&!one&&!/^\d+:/.test(raw)?c1+":":"")+raw})}
+    return{at:b.at,end:b.after+q[0].length,ref:tidyScr(txt.slice(b.at,b.after+q[0].length)),slug:b.key.replace(/ /g,"-"),name:txt.slice(b.at,b.after).replace(/\s+/g," ").trim(),spans}}).filter(Boolean);
 }
+/* what's between the references: just "&", "and", commas and so on, or words worth showing */
+function scrRest(x){return (x||"").replace(/^(?:[\s,;&+\/.]|and\b|with\b)+|(?:[\s,;&+\/.]|\band|\bwith)+$/gi,"")}
+/* the whole Scripture line, in order: a reference object for each bubble, a string for anything else */
+function scrParts(txt){const out=[];let p=0;scanRefs(txt).forEach(r=>{const t=scrRest(txt.slice(p,r.at));if(t)out.push(t);out.push(r);p=r.end});
+  const t=scrRest((txt||"").slice(p));if(t)out.push(t);return out}
+function parseRef(ref){const r=scanRefs(ref);return r.length===1?r[0]:null}
 const kjvCache={};
 async function passage(ref){
   if(VERSES[ref])return VERSES[ref];
   const r=parseRef(ref);if(!r)throw 0;
   const bk=await(kjvCache[r.slug]||(kjvCache[r.slug]=fetch("data/kjv/"+r.slug+".json").then(x=>{if(!x.ok)throw 0;return x.json()})));
-  const out=[],add=(c,v)=>{const t=(bk[c-1]||[])[v-1];if(t&&out.length<60)out.push([(r.c2>r.c1&&(v===1||!out.length)?c+":":"")+v,t])};
-  if(!r.v1){(bk[r.c1-1]||[]).forEach((_,i)=>add(r.c1,i+1))}
-  else for(let c=r.c1;c<=r.c2;c++){const a=c===r.c1?r.v1:1,z=c===r.c2?r.v2:(bk[c-1]||[]).length;for(let v=a;v<=z;v++)add(c,v)}
-  r.extra.forEach(([c,a,z])=>{for(let v=a;v<=z;v++)add(c,v)});
+  /* each verse: [number, words, which passage it belongs to]; chapter shown only when one passage runs into the next chapter */
+  const out=[];let lc=0;
+  r.spans.forEach((x,k)=>{lc=0;for(let c=x.c1;c<=x.c2&&c<=bk.length;c++){const ch=bk[c-1]||[],n=ch.length,a=c===x.c1&&x.v1?x.v1:1,z=c===x.c2&&x.v2?Math.min(x.v2,n):n;
+    for(let v=a;v<=z&&out.length<200;v++)if(ch[v-1]){out.push([(x.c2>x.c1&&c!==lc?c+":":"")+v,ch[v-1],k]);lc=c}}});
   if(!out.length)throw 0;return out;
 }
 (function(){
@@ -3884,12 +3918,16 @@ async function passage(ref){
     pop.style.left=(left+scrollX)+"px";pop.style.top=(top+scrollY)+"px"}
   function open(b,pin){clearTimeout(hideT);if(cur&&cur!==b)cur.setAttribute("aria-expanded","false");cur=b;pinned=pin;
     const ref=b.dataset.ref;
-    const h=el("h4",{id:"vpopH"},ref,el("span",{textContent:"KJV"}));
+    /* several passages from one book: each gets its own title and starts on a new line */
+    const pr=parseRef(ref),many=pr&&pr.spans.length>1,ttl=k=>pr.name+" "+pr.spans[k].t,
+      low=t=>t.split(/(\d[a-d]\b)/).map(x=>/^\d[a-d]$/.test(x)?el("i",{textContent:x}):x); /* titles are in capitals, but 9b stays 9b */
+    const h=el("h4",{id:"vpopH"},el("b",{},...low(many?ttl(0):ref)),el("span",{textContent:"KJV"}));
     const p=el("p",{textContent:"Loading…"});
     const c=el("button",{type:"button",className:"vclose",textContent:"Close"});c.onclick=()=>{close();b.focus()};
     pop.replaceChildren(h,p,c);pop.hidden=false;b.setAttribute("aria-expanded","true");place(b);
-    passage(ref).then(vs=>{if(cur!==b)return;p.replaceChildren();
-      vs.forEach(([n,t],i)=>{if(vs.length>1)p.append(el("sup",{textContent:n}));p.append(t+(i<vs.length-1?" ":""))});place(b)},
+    passage(ref).then(vs=>{if(cur!==b||p.parentNode!==pop)return; /* opened again since (hover, then click) */p.replaceChildren();let q=p,at=0;
+      vs.forEach(([n,t,k],i)=>{if(many&&k!==at){at=k;q=el("p");pop.insertBefore(el("h4",{className:"vnext"},el("b",{},...low(ttl(k)))),c);pop.insertBefore(q,c)}
+        if(vs.length>1)q.append(el("sup",{textContent:n}));q.append(t+(i<vs.length-1?" ":""))});place(b)},
       ()=>{if(cur===b){p.textContent="This passage couldn’t be loaded right now.";place(b)}})}
   function close(){pop.hidden=true;pinned=false;if(cur)cur.setAttribute("aria-expanded","false");cur=null}
   /* delegated, so references added later (like the sermon) work too */
@@ -4064,9 +4102,18 @@ function parseSermon(L){
   const res={title:"",scr:"",by:"",series:""};
   const txt=W.join("\n");
   let m=WHO.exec(txt);if(m)res.by=cleanBy(m[0]).replace(/\s*(Title|Scripture|Sermon|Message|Text|Series|Passage)$/,"").replace(/[,;]$/,"");
-  // scripture: labeled, else first reference
-  m=/Scripture\s*[:\-–]\s*([^\n]+)/i.exec(txt);let sc=m?m[1]:"";const r=REF.exec(sc||txt);if(r)sc=r[0];
-  if(sc)res.scr=sc.replace(/\s*:\s*/g,":").replace(/\s*[-–—]\s*/g,"–").replace(/\s*,\s*/g,", ").replace(/\s+/g," ").trim();
+  // scripture: every reference on the labeled line (Scripture:, Text:, Main Text:), else on the first line that has one
+  const LAB=/\b(?:Scriptures?|Text|Passage)(?:\s+(?:Focus|Reading|Lesson|Passage|Text|References?))?\s*[:\-–]\s*/i;
+  const seg=(l,lab)=>{const q=LAB.exec(l),x=q?l.slice(q.index+q[0].length):l;let rs=scanRefs(x,true);if(!q&&!lab)rs=rs.filter(r=>/:/.test(r.ref));
+    return rs.length?{t:x.slice(rs[0].at,rs[rs.length-1].end),pre:x.slice(0,rs[0].at),post:x.slice(rs[rs.length-1].end)}:null};
+  let k=W.findIndex(l=>LAB.test(l)&&seg(l)),sc="";if(k<0)k=W.findIndex(l=>seg(l));
+  if(k>=0){let g=seg(W[k]);sc=g.t;
+    // a second reference on the next line ("… &" / "Luke 1:30-33", or its own "Reference Text:" line)
+    while(++k<W.length){const cut=/(?:[,;&]|\band)\s*$/i.exec(g.post),n=seg(W[k],true);if(!n)break;
+      if(!(cut||LAB.test(W[k])||(!scrRest(n.pre)&&!scrRest(n.post))))break;
+      sc+=(cut?cut[0].trim().replace(/^(?=[&a])/i," "):/^\s*[,;]/.test(n.pre)?n.pre.trim():" &")+" "+n.t;g=n}}
+  else{m=/Scripture\s*[:\-–]\s*([^\n]+)/i.exec(txt);if(m)sc=m[1]}
+  if(sc)res.scr=tidyScr(sc);
   // quoted blocks (may span lines), noting the label before each
   const blocks=[];const re=/((?:Sermon\s+)?Series(?:\s+(?:entitled|titled|called|named))?|Title|Message)?\s*[:\-–]?\s*“([^”]+)”([^\n“]*)/gi;let q;
   while((q=re.exec(txt))){blocks.push({lab:(q[1]||"").toLowerCase(),text:q[2].replace(/\s*\n\s*/g," ").trim(),tail:q[3].trim()})}
@@ -4145,7 +4192,7 @@ async function fillFromPdf(src,force){
         th.textContent=palm?"This Sunday is Palm Sunday, so it was filled in.":m&&m!==x?"The PDF says “"+x+"”, so “"+m+"” was picked to match the name used before.":x?"Found in the PDF. Change it if needed.":"No special day was found in the PDF."}}
     if(keepSerm)return;
     const r=parseSermon(lines);
-    if(r){ids.forEach((i,k)=>{const v=[r.title,r.scr,r.by,r.series][k];if(v||!force)$(i).value=v});sermAuto=true;
+    if(r){ids.forEach((i,k)=>{const v=[r.title,r.scr,r.by,r.series][k];if(v||!force)$(i).value=v});scrCheck("d-s-scr");sermAuto=true;
       hint.textContent="Filled in from the bulletin. Please check it before saving."+(r.title&&r.scr&&r.by?"":" Some parts weren’t found, so type those in.")}
     else hint.textContent=lines.join("").trim()?"The sermon wasn’t found in this PDF. Type it in if you’d like it shown.":"This PDF is saved as a picture, so its words can’t be read. Type the sermon in if you’d like it shown."}
   catch(e){hint.textContent="This PDF couldn’t be read. Type the sermon in if you’d like it shown."}
@@ -4164,12 +4211,21 @@ function curSermon(t){
   t=t||nyKey();const b=(state.bulletins||[]).find(x=>x.d&&x.d.slice(0,10)===t);
   return b&&(b.s&&(b.s.title||b.s.scr||b.s.by)||b.t)?b:null;
 }
+/* under a Scripture box: the bubbles visitors will get, and a note about anything that won't open */
+const SCR_TIP="Put “&” between books: 1 Kings 1:1–4 & Luke 1:30–33. Same book: 1 Kings 1:1–4, 6–10, 2:1–4.";
+function scrCheck(id){const box=$(id+"-chk"),v=$(id).value.trim();box.dataset.v=v;if(!v){box.replaceChildren(SCR_TIP);return}
+  const ps=scrParts(v),refs=ps.filter(x=>x.ref),odd=ps.filter(x=>!x.ref);box.replaceChildren();
+  if(refs.length)box.append(refs.length>1?"Bubbles:":"Bubble:",...refs.map(r=>el("b",{textContent:r.ref})));
+  const warn=t=>box.append(el("em",{textContent:t}));
+  if(odd.length)warn("“"+odd.join("”, “")+"” will show as plain text. Check the spelling.");
+  refs.forEach(r=>passage(r.ref).catch(e=>{if(e===0&&box.dataset.v===v)warn(r.ref+" wasn’t found in the Bible. Check the chapter and verse.")}))}
+["sv-scr","d-s-scr"].forEach(id=>$(id).addEventListener("input",()=>scrCheck(id)));
 function refBtn(r){const b=el("button",{type:"button",className:"bref",textContent:r,title:"Read "+r});b.dataset.ref=r;b.setAttribute("aria-haspopup","dialog");b.setAttribute("aria-expanded","false");return b}
 function renderSermon(dk,live,label,bo){
   const box=$("lpSermon"),b=bo!==undefined?bo:curSermon(dk);
   box.hidden=!b;$("lpHead").hidden=!!b;if(!b){box.replaceChildren();return}
   const s=b.s||{},dl=el("dl");
-  if(s.scr)dl.append(el("div",{},el("dt",{textContent:"Scripture"}),el("dd",{},parseRef(s.scr)?refBtn(s.scr):s.scr)));
+  if(s.scr)dl.append(el("div",{},el("dt",{textContent:"Scripture"}),el("dd",{className:"scr"},...scrParts(s.scr).map(x=>x.ref?refBtn(x.ref):el("span",{textContent:x})))));
   if(s.by)dl.append(el("div",{},el("dt",{textContent:"Preaching"}),el("dd",{textContent:s.by})));
   const tag=live?el("span",{className:"lp-live"},el("span",{className:"ldot",ariaHidden:"true"}),el("b",{textContent:"LIVE NOW"})):el("span",{className:"lp-live lp-rec"},el("b",{textContent:(label||"Most Recent Service")+" · "+shortDate(dk)}));
   box.replaceChildren(el("div",{className:"lp-top"},el("p",{className:"eyebrow",textContent:(s.title||s.scr||s.by)?(live?"Today’s Sermon":"Sermon"):(live?"Today’s Service":"Service")}),tag));
@@ -4347,7 +4403,7 @@ let svcFilled="",svcByWant="",svcAll=[],dp={step:"y",y:"",m:-1},svEditing=null;
 function openSvcEdit(v){
   svEditing=v;const b=svcSermon(v),s=(b&&b.s)||{};
   $("sv-when").textContent=longDate(v.date)+", "+fromKey(v.date).getFullYear()+(isMorning(v)?"":" (evening)")+(v.dur?" · "+fmtDur(v.dur):"");
-  $("sv-t").value=(b&&b.t)||"";$("sv-title").value=s.title||"";$("sv-scr").value=s.scr||"";$("sv-by").value=s.by||"";
+  $("sv-t").value=(b&&b.t)||"";$("sv-title").value=s.title||"";$("sv-scr").value=s.scr||"";$("sv-by").value=s.by||"";scrCheck("sv-scr");
   const names=new Set(["Pastor Trey Rogers"]);svcAll.forEach(x=>{const y=svcSermon(x);if(y&&y.s&&y.s.by)names.add(y.s.by)});
   $("sv-by-list").replaceChildren(...[...names].sort().map(n=>el("option",{value:n})));
   $("sv-clear").hidden=!((state.svcNotes||{})[v.id]);
@@ -4358,7 +4414,7 @@ $("sv-clear").onclick=()=>{if(!svEditing)return;const n=state.svcNotes||{};delet
   dirty=true;editing=true;closeDlg();renderAll();toast("Changes cleared. Press “Save Changes” to publish.")};
 $("svForm").addEventListener("submit",ev=>{ev.preventDefault();if(!svEditing)return;
   const v=svEditing,base=isMorning(v)?curSermon(v.date):null,bs=(base&&base.s)||{};
-  const val={t:advName($("sv-t").value),title:$("sv-title").value.trim().replace(/^[“"]|[”"]$/g,""),scr:$("sv-scr").value.trim(),by:$("sv-by").value.trim()};
+  const val={t:advName($("sv-t").value),title:$("sv-title").value.trim().replace(/^[“"]|[”"]$/g,""),scr:tidyScr($("sv-scr").value),by:$("sv-by").value.trim()};
   const from={t:(base&&base.t)||"",title:bs.title||"",scr:bs.scr||"",by:bs.by||""};
   const note={};for(const k in val)if(val[k]&&val[k]!==from[k])note[k]=val[k];
   const n=state.svcNotes||(state.svcNotes={});if(Object.keys(note).length)n[v.id]=note;else delete n[v.id];

@@ -953,7 +953,7 @@
    "a": "bulletins/2026/20261220 RHBC Bulletin.pdf",
    "s": {
     "title": "King Him! How God Kept a Thousand-Year-Old Promise on the First-Ever Christmas",
-    "scr": "1 Kings 1:1–4",
+    "scr": "1 Kings 1:1–4 & Luke 1:30–33",
     "by": "Pastor Trey Rogers",
     "series": "Christmas Kings"
    }
@@ -1052,7 +1052,7 @@
    "a": "bulletins/2026/20261018 RHBC Bulletin.pdf",
    "s": {
     "title": "The God of Second Chances: From the Mess of Yesterday to the Mission of Tomorrow",
-    "scr": "Jonah 2:9",
+    "scr": "Jonah 2:9b–3:1",
     "by": "Pastor Trey Rogers",
     "series": "Jonah: A Man Who Went Down, Down, Down, but Found His Way Up & Out by the Grace of God"
    }
@@ -1593,7 +1593,8 @@
    "a": "bulletins/2025/20251012 RHBC Bulletin.pdf",
    "s": {
     "title": "Coming Home to What?",
-    "by": "Dr. Ron Cava"
+    "by": "Dr. Ron Cava",
+    "scr": "Genesis 35:1–15 & Luke 15:11–20"
    }
   },
   {
@@ -2192,7 +2193,11 @@
    "d": "2024-08-04",
    "t": "",
    "a": "bulletins/2024/20240804 RHBC Bulletin.pdf",
-   "s": {}
+   "s": {
+    "title": "Whom Do You Seek?",
+    "scr": "John 1:35–51",
+    "by": "Rev. Matt Dupuy"
+   }
   },
   {
    "d": "2024-07-28",
