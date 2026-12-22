@@ -46,7 +46,7 @@ async def main():
       await pg.screenshot(path=f'{SHOTS}/series_{tag}_listview.png')
       # choose a series in the dropdown
       await pg.select_option('#svcBy','series:Jonah');await pg.wait_for_timeout(300)
-      r=await pg.evaluate('({cnt:document.getElementById("svcCount").textContent,n:document.querySelectorAll("#svcList li").length,parts:[...document.querySelectorAll("#svcList .ser-part")].map(x=>+x.textContent.replace(/\\D/g,"")),more:document.getElementById("svcMore").hidden})')
+      r=await pg.evaluate('({cnt:document.getElementById("svcCount").textContent,n:document.querySelectorAll("#svcList li:not(.svc-mh)").length,parts:[...document.querySelectorAll("#svcList .ser-part")].map(x=>+x.textContent.replace(/\\D/g,"")),more:document.getElementById("svcMore").hidden})')
       chk('Jonah' in r['cnt'] and 'oldest first' in r['cnt'],f'count line {r["cnt"]}')
       chk(r['parts']==sorted(r['parts']) and r['parts'][0]==1 and r['n']>=12 and r['more'],f'Jonah oldest first, all shown, parts {r["parts"]}')
       await pg.evaluate('document.getElementById("svcHead").scrollIntoView()');await pg.wait_for_timeout(200)
@@ -78,7 +78,7 @@ async def main():
       chk(r['v']=='series:You’ve Got Mail' and r['parts'][-1].endswith('7'),f'video box link opens the series; missing recording keeps numbering {r}')
       # every Nehemiah sermon shows "Series: Nehemiah · Part N"; parts follow the titles (no May 17 bulletin), and "– Part N" leaves the title
       await pg.select_option('#svcBy','series:Nehemiah');await pg.wait_for_timeout(300)
-      r=await pg.evaluate('[...document.querySelectorAll("#svcList li")].map(li=>({t:li.querySelector(".t").textContent,s:(li.querySelector(".ser")||{}).textContent||""}))')
+      r=await pg.evaluate('[...document.querySelectorAll("#svcList li:not(.svc-mh)")].map(li=>({t:li.querySelector(".t").textContent,s:(li.querySelector(".ser")||{}).textContent||""}))')
       parts=[int(x['s'].split('Part ')[-1]) if 'Part ' in x['s'] else 0 for x in r]
       chk(all(x['s'].startswith('Series: Nehemiah · Part') for x in r) and parts[:6]==[1,2,4,5,6,7] and not any('– Part' in x['t'] for x in r),f'Nehemiah lines and parts {parts} {[x["t"][:40] for x in r[:4]]}')
       await pg.evaluate('document.getElementById("svcHead").scrollIntoView()');await pg.wait_for_timeout(200)
@@ -89,7 +89,7 @@ async def main():
       await pg.click('#svcCount button');await pg.wait_for_timeout(200)
       # Jonah: part numbers from the titles, which leave the titles
       await pg.select_option('#svcBy','series:Jonah');await pg.wait_for_timeout(300)
-      r=await pg.evaluate('[...document.querySelectorAll("#svcList li")].map(li=>li.querySelector(".t").textContent+" | "+li.querySelector(".ser").textContent)')
+      r=await pg.evaluate('[...document.querySelectorAll("#svcList li:not(.svc-mh)")].map(li=>li.querySelector(".t").textContent+" | "+li.querySelector(".ser").textContent)')
       # November 8 (Part 11, "The Great Revival of Nineveh – Part 2") has no recording, so the list goes Part 10, Part 12
       ps=[int(x.split('Part ')[-1]) for x in r]
       chk(ps==[1,2,3,4,5,6,7,8,9,10,12,13] and any('Nineveh' in x and x.endswith('Part 10') for x in r) and not any('– Part' in x.split(' | ')[0] for x in r),f'Jonah parts {ps}')
@@ -145,12 +145,12 @@ async def main():
       # evening and weekday recordings get the event and speaker from that week's bulletin
       r=await pg.evaluate('[...document.querySelectorAll("#svcList .svc-hit")].map(b=>b.getAttribute("aria-label")).length')
       await pg.select_option('#svcBy','Rev. Keith Nuckolls');await pg.wait_for_timeout(300)
-      r=await pg.evaluate('[...document.querySelectorAll("#svcList li")].map(li=>li.innerText.replace(/\\s+/g," "))')
+      r=await pg.evaluate('[...document.querySelectorAll("#svcList li:not(.svc-mh)")].map(li=>li.innerText.replace(/\\s+/g," "))')
       chk(len(r)>=5 and sum('REVIVAL' in x.upper() for x in r)>=5,f'revival nights show Revival and Rev. Keith Nuckolls ({len(r)}): {r[:2]}')
       await pg.evaluate('document.getElementById("svcHead").scrollIntoView()');await pg.wait_for_timeout(200)
       await pg.screenshot(path=f'{SHOTS}/series_{tag}_evening.png')
       await pg.select_option('#svcBy',"Children's Choir");await pg.wait_for_timeout(300)
-      r=await pg.evaluate('({rows:[...document.querySelectorAll("#svcList li")].map(li=>li.innerText.replace(/\\s+/g," ")),days:[...document.querySelectorAll("#svcDay option")].map(o=>o.textContent)})')
+      r=await pg.evaluate('({rows:[...document.querySelectorAll("#svcList li:not(.svc-mh)")].map(li=>li.innerText.replace(/\\s+/g," ")),days:[...document.querySelectorAll("#svcDay option")].map(o=>o.textContent)})')
       chk(len(r['rows'])==3 and all("CHILDREN'S CHOIR CHRISTMAS MUSICAL" in x.upper() for x in r['rows']) and any('Christmas in the Chaos' in x for x in r['rows']) and any('Sunday Evening Service' in x for x in r['rows']) and any(d.startswith("Children's Choir Christmas Musical (3)") for d in r['days']),f'choir program: Special Day, group as Speaker, title kept {r["rows"]}')
       await pg.select_option('#svcBy','');await pg.wait_for_timeout(200)
       chk(await pg.evaluate('document.documentElement.scrollWidth<=innerWidth'),f'{tag} no sideways scroll')

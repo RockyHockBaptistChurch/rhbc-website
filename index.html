@@ -297,7 +297,6 @@ a.card:hover{border-color:var(--muted)}
 #bulletinList,#newsList{grid-template-columns:repeat(2,minmax(0,1fr))}
 #bulletinList a,#newsList a{padding:16px 18px;font-size:1.05rem}
 @media (max-width:480px){#bulletinList,#newsList{grid-template-columns:1fr}}
-.arch-body > .doclist{padding:0 4px 4px}
 .jobs{display:grid;gap:14px}
 .job{display:grid;gap:8px;padding:20px 22px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand-hi);border-radius:8px;min-width:0}
 .job h3{font-size:1.3rem}
@@ -313,20 +312,8 @@ a.card:hover{border-color:var(--muted)}
 .hist .era h2{margin-top:0}
 .hist p{line-height:1.7}
 .hist-close{font-family:var(--display);font-size:1.3rem;color:var(--ink);line-height:1.4!important}
-.archive{display:grid;gap:10px;margin-top:22px}
+.archive{display:grid;gap:14px;margin-top:22px}
 .arch-h{font-size:1.5rem;margin-bottom:4px}
-.archive details{border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-.archive summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:10px}
-.archive summary::-webkit-details-marker{display:none}
-.archive summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--brand-hi);border-bottom:2px solid var(--brand-hi);transform:rotate(-45deg);transition:transform .15s ease;flex:none}
-.archive details[open] > summary::before{transform:rotate(45deg)}
-.archive summary:hover{background:var(--wash)}
-.arch-name{font-weight:600}
-.arch-year > summary .arch-name{font-family:var(--display);font-weight:400;font-size:1.3rem}
-.arch-count{margin-left:auto;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.arch-body{display:grid;gap:8px;padding:0 12px 12px}
-.arch-month{background:var(--bg)!important}
-.arch-month .doclist{padding:0 12px 12px}
 .doclist .dl-text{display:grid;gap:2px;min-width:0}
 .doclist .dl-sub{font-size:.8rem;font-weight:500;color:var(--brand-hi);line-height:1.3}
 .doclist .tagline{font-size:.78rem;color:var(--muted);font-weight:500}
@@ -480,22 +467,37 @@ a.card:hover{border-color:var(--muted)}
 .svc-pop-grid button small{font-size:.72rem;font-weight:500;color:var(--muted)}
 .svc-pop-grid button:hover:not(:disabled){border-color:var(--brand-hi);color:var(--brand-hi)}
 .svc-pop-grid button:disabled{opacity:.35;cursor:default}
-.svc-pop-days{display:grid;gap:4px;max-height:300px;overflow:auto}
-.svc-pop-days button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;text-align:left;border:1px solid transparent;background:transparent;color:var(--ink);border-radius:8px;padding:8px;cursor:pointer;font:inherit}
-.svc-pop-days button:hover,.svc-pop-days button[aria-current="true"]{background:var(--wash);border-color:var(--line)}
-.svc-pop-days .dn{display:grid;justify-items:center;color:var(--brand-hi)}
-.svc-pop-days .dn small{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.svc-pop-days .dn b{font-family:var(--display);font-weight:400;font-size:1.35rem;line-height:1}
-.svc-pop-days .dt{display:grid;gap:1px;min-width:0}
-.svc-pop-days .dt span{font-weight:600;font-size:.9rem;line-height:1.3;overflow:hidden;text-overflow:ellipsis}
-.svc-pop-days .dt small{font-size:.78rem;color:var(--muted)}
 .svc-filters select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.svc-list li.svc-mh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 18px;background:var(--wash);font-weight:700;font-size:.92rem}
+.svc-list li.svc-mh span{font-weight:500;font-size:.82rem;color:var(--muted)}
+@media (max-width:640px){.prose .svc-list li.svc-mh{padding:10px 14px}}
+.svc-pop .all{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:10px;font:600 .92rem/1.2 var(--body);cursor:pointer}
+#newsArchive .svc-dp{max-width:340px}
+.doc-mon{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 12px 12px;display:grid;gap:10px}
+.doc-mon h3{margin:0;padding:12px 4px 0;font:600 1rem/1.3 var(--body);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.doc-mon h3 span{font-size:.82rem;font-weight:400;color:var(--muted)}
+.doc-mon .doclist{grid-template-columns:repeat(2,minmax(0,1fr))}
+.doc-mon .doclist a{background:var(--bg)}
+/* boxes in a group are all the size of the tallest one */
+.doc-mon .doclist,#bulletinList,#newsList{grid-auto-rows:1fr}
+.doc-mon .doclist li,#bulletinList li,#newsList li{grid-template-rows:minmax(0,1fr)}
+/* a special day tag is tucked under the date, so a box with a tag is the same size as one without */
+.archive .doclist a{min-height:52px;padding:4px 14px}
+#bulletinList a,#newsList a{min-height:62px;padding:6px 18px}
+.archive .dl-text,#bulletinList .dl-text{gap:1px}
+.archive .dl-name,#bulletinList .dl-name{line-height:1.25}
+.archive .dl-sub,#bulletinList .dl-sub{font-size:.78rem;line-height:1.25}
+.archive .dl-sub sup,#bulletinList .dl-sub sup{line-height:0}
+#newsArchive .doc-mon .doclist{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.doc-mon .doclist{grid-template-columns:1fr}#newsArchive .doc-mon .doclist{grid-template-columns:1fr 1fr}}
+.svc-pop-two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.svc-pop .all:hover,.svc-pop button.on{border-color:var(--brand-hi);color:var(--brand-hi)}
 .svc-count{margin:0;font-size:.88rem;color:var(--muted)}
 .svc-count button{font:600 .88rem/1 var(--body);color:var(--brand-hi);background:none;border:0;padding:0 0 0 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .svc-count:empty{display:none}
 .svc-list{list-style:none;margin:0;padding:0;display:grid;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.prose .svc-list{padding:0;margin:0}
-.svc-list li{margin:0}
+.prose .svc-list{padding:0;margin:0;gap:0}
+.svc-list li,.prose .svc-list li{margin:0;padding:0}
 .svc-list li.has-ed{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
 .svc-list .svc-ed{margin-right:14px}
 .svc-list li+li{border-top:1px solid var(--line)}
@@ -1901,9 +1903,9 @@ body.srch-open{overflow:hidden}
       <button class="btn ghost small" type="button" id="svcMore" hidden>Show More</button>
     </section>
     <div class="linkrow">
-      <a class="btn primary" href="https://www.youtube.com/channel/UCNcU2BuMTbw6eIVW7TTb0tQ" target="_blank" rel="noopener">Watch on YouTube</a>
+      <a class="btn primary" href="https://vimeo.com/user43232863" target="_blank" rel="noopener">Watch on Vimeo</a>
+      <a class="btn ghost" href="https://www.youtube.com/channel/UCNcU2BuMTbw6eIVW7TTb0tQ" target="_blank" rel="noopener">YouTube</a>
       <a class="btn ghost" href="https://www.facebook.com/pages/Rocky-Hock-Baptist-Church/247245175582" target="_blank" rel="noopener">Facebook</a>
-      <a class="btn ghost" href="https://vimeo.com/user43232863" target="_blank" rel="noopener">Vimeo</a>
     </div>
     <p>Past services are also posted on our channels after each Sunday. Homebound members can also request DVDs of services through the church office.</p>
     <div class="linkrow"><a class="btn ghost" href="#bulletins">This Week’s Bulletin</a></div>
@@ -1999,9 +2001,9 @@ body.srch-open{overflow:hidden}
     <div>
       <p class="fh">Stay connected</p>
       <ul>
+        <li><a href="https://vimeo.com/user43232863" target="_blank" rel="noopener">Vimeo</a></li>
         <li><a href="https://www.youtube.com/channel/UCNcU2BuMTbw6eIVW7TTb0tQ" target="_blank" rel="noopener">YouTube</a></li>
         <li><a href="https://www.facebook.com/pages/Rocky-Hock-Baptist-Church/247245175582" target="_blank" rel="noopener">Facebook</a></li>
-        <li><a href="https://vimeo.com/user43232863" target="_blank" rel="noopener">Vimeo</a></li>
         <li><a href="#give">Give Online</a></li>
       </ul>
     </div>
@@ -2509,41 +2511,52 @@ function docLi(kind,it,i){
   const eb=el("button",{type:"button",className:"btn ghost small edit",textContent:"Edit"});eb.onclick=()=>openDoc(kind,i);
   return el("li",{},a,eb);
 }
-const archOpen=new Set();let archInit=false;
-function archDetails(key,cls,label,count,noun,defOpen){
-  const d=el("details",{className:cls});
-  if(archOpen.has(key)||(!archInit&&defOpen)){d.open=true;archOpen.add(key)}
-  d.addEventListener("toggle",()=>{d.open?archOpen.add(key):archOpen.delete(key)});
-  d.append(el("summary",{},el("span",{className:"arch-name",textContent:label}),el("span",{className:"arch-count",textContent:count+" "+noun+(count===1?"":"s")})));
-  return d;
-}
 const RECENT=4;
-const ARCH={bulletins:{box:"bulletinArchive",noun:"bulletin",title:"Earlier Bulletins",byMonth:true},newsletters:{box:"newsArchive",noun:"newsletter",title:"Earlier Newsletters",byMonth:false}};
-function renderArchive(kind){
-  const cfg=ARCH[kind],arc=$(cfg.box);arc.replaceChildren();
-  const rest=(state[kind]||[]).map((it,i)=>[it,i]).slice(RECENT);
-  arc.hidden=!rest.length;if(!rest.length)return;
-  arc.append(el("h2",{className:"arch-h",textContent:cfg.title}));
-  const years=new Map();
-  for(const [it,i] of rest){const y=(it.d||"").slice(0,4)||"Undated";if(!years.has(y))years.set(y,[]);years.get(y).push([it,i])}
-  let first=true;
-  for(const [y,list] of [...years].sort((a,b)=>b[0].localeCompare(a[0]))){
-    const yd=archDetails(kind+"y"+y,"arch-year",y,list.length,cfg.noun,first);first=false;
-    const body=el("div",{className:"arch-body"});
-    if(cfg.byMonth){
-      const ms=new Map();for(const r of list){const m=(r[0].d||"").slice(0,7)||"Undated";if(!ms.has(m))ms.set(m,[]);ms.get(m).push(r)}
-      for(const [m,ml] of [...ms].sort((a,b)=>b[0].localeCompare(a[0]))){
-        const label=m==="Undated"?m:new Date(+m.slice(0,4),+m.slice(5,7)-1,1).toLocaleDateString("en-US",{month:"long"});
-        const md=archDetails(kind+"m"+m,"arch-month",label,ml.length,cfg.noun,false);
-        const ul=el("ul",{className:"doclist"});ml.forEach(([it,i])=>ul.append(docLi(kind,it,i)));
-        md.append(ul);body.append(md);
-      }
-    }else{
-      const ul=el("ul",{className:"doclist"});list.forEach(([it,i])=>ul.append(docLi(kind,it,i)));body.append(ul);
-    }
-    yd.append(body);arc.append(yd);
-  }
+const ARCH={bulletins:{box:"bulletinArchive"},newsletters:{box:"newsArchive"}};
+/* Bulletins: a date dropdown (year, then month), speaker and special day, over small boxes grouped by month.
+   Newsletters: a year dropdown, over that year's boxes only */
+var docF={bulletins:{y:"",m:"",by:"",t:"",n:3},newsletters:{y:"",all:false,n:3}},docPopOpen="";
+function renderDocBrowse(kind,arc){
+  const F=docF[kind],isB=kind==="bulletins",N=n=>n+(isB?" Bulletin":" Issue")+(n===1?"":"s"),again=()=>renderArchive(kind);
+  const all=(state[kind]||[]).map((it,i)=>[it,i]).filter(r=>r[0].d);arc.hidden=!all.length;if(!all.length)return;
+  const spk=r=>(r[0].s&&r[0].s.by)||"",day=r=>r[0].t?spGroup(r[0].t):"",yr=r=>r[0].d.slice(0,4),mo=r=>r[0].d.slice(5,7);
+  if(!isB&&!F.all&&!all.some(r=>yr(r)===F.y))F.y=yr(all[0]);
+  const base=isB?all.filter(r=>(!F.by||spk(r)===F.by)&&(!F.t||day(r)===F.t)):all;
+  const when=F.m?MONTHS[+F.m-1]+" "+F.y:F.y,filtered=isB&&(F.y||F.by||F.t);
+  arc.append(el("h2",{className:"arch-h",textContent:isB?(filtered?"Bulletins":"Earlier Bulletins"):"Newsletters by Year"}));
+  const dp=el("div",{className:"svc-dp"}),btn=el("button",{type:"button",className:"svc-dpbtn",textContent:when||"All Dates"}),pop=el("div",{className:"svc-pop",hidden:true});
+  const lab=isB?"Date of Bulletin":"Year";btn.setAttribute("aria-label",lab+": "+btn.textContent);btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-expanded","false");pop.setAttribute("role","dialog");pop.setAttribute("aria-label",isB?"Choose a date":"Choose a year");
+  dp.append(el("span",{className:"svc-lab",textContent:lab}),btn,pop);
+  const set=(y,m,keep)=>{F.y=y;F.m=m;F.all=!y;F.n=y?6:3;docPopOpen=keep?kind:"";again();const b=$(ARCH[kind].box).querySelector(".svc-dpbtn");if(b&&!keep)b.focus({preventScroll:true})};
+  const B=(cls,on,t,sub,fn,off)=>{const b=el("button",{type:"button",className:cls+(on?" on":""),disabled:!!off},el("span",{textContent:t}));if(sub)b.append(el("small",{textContent:sub}));b.onclick=e=>{e.stopPropagation();fn()};return b};
+  const draw=y=>{const head=el("div",{className:"svc-pop-head"}),g=el("div",{className:"svc-pop-grid"});pop.replaceChildren(head);
+    if(!y||!isB){head.append(el("b",{textContent:"Choose a Year"}));pop.append(B("all",!F.y,"All Dates","",()=>set("","")));
+      [...new Set(base.map(yr))].sort().reverse().forEach(x=>g.append(B("",F.y===x,x,N(base.filter(r=>yr(r)===x).length).toLowerCase(),()=>set(x,"",isB))))}
+    else{head.append(B("bk",false,"← Years","",()=>draw("")),el("b",{textContent:y}));
+      pop.append(el("div",{className:"svc-pop-two"},B("all",!F.y,"All Dates","",()=>set("","")),B("all",F.y===y&&!F.m,"All "+y,"",()=>set(y,""))));
+      MONTHS.forEach((x,i)=>{const k=pad(i+1),n=base.filter(r=>yr(r)===y&&mo(r)===k).length;g.append(B("",F.y===y&&F.m===k,x.slice(0,3),n?N(n).toLowerCase():"—",()=>set(y,k),!n))})}
+    pop.append(g)};
+  const show=()=>{pop.hidden=false;btn.setAttribute("aria-expanded","true");draw(F.y)};
+  btn.onclick=e=>{e.stopPropagation();if(!pop.hidden){pop.hidden=true;btn.setAttribute("aria-expanded","false")}else show()};pop.onclick=e=>e.stopPropagation();
+  const bar=el("div",{className:"svc-filters"},dp);
+  const drop=(label,first,key,get)=>{const c=new Map();all.forEach(r=>{const v=get(r);if(v)c.set(v,(c.get(v)||0)+1)});if(!c.size)return;
+    const q=el("select",{},el("option",{value:"",textContent:first}),...[...c].map(([v,n])=>el("option",{value:v,textContent:v+" ("+n+")"})));q.value=F[key];q.onchange=()=>{F[key]=q.value;F.n=6;again()};bar.append(el("label",{},label,q))};
+  if(isB){drop("Speaker","All Speakers","by",spk);drop("Special Day","All Bulletins","t",day)}
+  arc.append(bar);if(docPopOpen===kind){docPopOpen="";show()}
+  /* the four in Most Recent aren't repeated until someone picks something */
+  const list=(isB&&!filtered?base.slice(RECENT):base).filter(r=>(!F.y||yr(r)===F.y)&&(!F.m||mo(r)===F.m));
+  if(filtered){const c=el("button",{type:"button",textContent:"Show All Bulletins"});c.onclick=()=>{Object.assign(F,{y:"",m:"",by:"",t:"",n:3});again()};
+    arc.append(el("p",{className:"svc-count"},N(list.length).toLowerCase()+(F.by?" with "+F.by:"")+(F.t?(F.by?", ":" for ")+F.t:"")+(F.y?" in "+when:"")+".",c));
+    if(!list.length)arc.append(el("p",{className:"meta",textContent:"No bulletins match. Try another date, speaker or special day."}))}
+  const G=new Map();list.forEach(r=>{const k=isB?r[0].d.slice(0,7):yr(r);if(!G.has(k))G.set(k,[]);G.get(k).push(r)});
+  [...G].slice(0,F.n).forEach(([k,rs])=>{const ul=el("ul",{className:"doclist"});rs.forEach(([it,i])=>ul.append(docLi(kind,it,i)));
+    arc.append(el("section",{className:"doc-mon"},el("h3",{},isB?MONTHS[+k.slice(5,7)-1]+" "+k.slice(0,4):k,el("span",{textContent:N(rs.length)})),ul))});
+  if(G.size>F.n){const b=el("button",{type:"button",className:"btn ghost small",style:"justify-self:start",textContent:isB?"Show Earlier Months":"Show Earlier Years"});b.onclick=()=>{const at=F.n;F.n+=isB?6:3;again();
+    const q=$(ARCH[kind].box).querySelectorAll(".doc-mon")[at],a=q&&q.querySelector("a");if(a)a.focus({preventScroll:true})};arc.append(b)}
 }
+function closeDocPop(){document.querySelectorAll("#bulletinArchive .svc-pop:not([hidden]),#newsArchive .svc-pop:not([hidden])").forEach(p=>{p.hidden=true;p.previousElementSibling.setAttribute("aria-expanded","false")})}
+document.addEventListener("click",closeDocPop);document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDocPop()});addEventListener("hashchange",closeDocPop);
+function renderArchive(kind){const arc=$(ARCH[kind].box);arc.replaceChildren();renderDocBrowse(kind,arc)}
 function renderDocs(){
   for(const kind in KINDS){
     const ul=$(KINDS[kind].list);ul.replaceChildren();
@@ -2552,7 +2565,6 @@ function renderDocs(){
     items.slice(0,RECENT).forEach((it,i)=>ul.append(docLi(kind,it,i)));
     renderArchive(kind);
   }
-  archInit=true;
   const lb=(state.bulletins||[])[0],ln=(state.newsletters||[])[0];
   const setCard=(id,it,fallback)=>{const c=$(id),h=it&&docHref(it);if(h){c.href=h;c.target="_blank";c.rel="noopener"}else{c.href=fallback;c.removeAttribute("target")}};
   setCard("latestBulletin",lb,"#bulletins");setCard("latestNews",ln,"#newsletters");
@@ -4292,10 +4304,10 @@ function serPart(k,d){const x=SERIES[k];return x&&x.part?x.part[d]||0:0}
 /* the sermon title without its series part number, which shows beside the series name instead */
 function serTitle(s,d){const k=serKey(s),x=k&&SERIES[k];return x&&x.strip&&x.strip[d]?(s.title||"").replace(/\s+[–—-]\s+Part\s+([IVX]+|\d+)\s*$/i,""):(s.title||"")}
 /* show one series in Earlier Services, oldest first, and scroll the list into view */
-function showSeries(k){const sel=$("svcBy");if(!SERIES[k])return;svcView="list";sel.value=SER_PRE+k;$("svcDay").value="";svcLimit=8;renderServices();scrollToEl($("svcHead"))}
+function showSeries(k){const sel=$("svcBy");if(!SERIES[k])return;svcView="list";svY="";svM="";sel.value=SER_PRE+k;$("svcDay").value="";svcLimit=8;renderServices();scrollToEl($("svcHead"))}
 /* recordings in a series, oldest first */
 function serVids(k){return (SERVICES||[]).filter(v=>{if(!validSvc(v))return false;const b=svcSermon(v);return b&&serKey(b.s)===k}).slice().reverse()}
-function playSvc(v){picked=v;setDateBtn(v);renderLive();renderServices();const p=$("livePlayer");if(p)scrollToEl(p)}
+function playSvc(v){picked=v;renderLive();renderServices();const p=$("livePlayer");if(p)scrollToEl(p)}
 /* the series being preached now: the series of the latest bulletin, if that bulletin is from the last three weeks */
 function curSeries(){let best=null,bd="";for(const k in SERIES){const d=SERIES[k].dates.slice(-1)[0]||"";if(d>bd){bd=d;best=k}}
   if(!best)return null;const cut=fromKey(nyKey());cut.setDate(cut.getDate()-21);return bd>=keyOf(cut)&&SERIES[best].n?best:null}
@@ -4332,6 +4344,11 @@ const svcName=v=>DAYNAMES[fromKey(v.date).getDay()]+(isMorning(v)?" Worship Serv
 const latestSvc=()=>SERVICES.find(validSvc)||null;
 const fmtDur=d=>{d=Math.round((+d||0)/60);return d<60?d+" min":Math.floor(d/60)+" hr"+(d%60?" "+(d%60)+" min":"")};
 const PLAY_ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>';
+/* the year and month chosen in the Date of Service dropdown; dpAll is what the dropdown counts (after speaker and special service) */
+var svY="",svM="",dpAll=[];
+function svcClear(){svY="";svM="";$("svcBy").value="";$("svcDay").value="";svcLimit=8}
+const svcMon=k=>MONTHS[+k.slice(5,7)-1],svcN=n=>n+(n===1?" Service":" Services");
+const svcWhen=()=>svM?MONTHS[+svM-1]+" "+svY:svY;
 function renderServices(){
   const wrap=$("svcWrap"),ul=$("svcList");if(!wrap||!SERVICES)return;
   const all=SERVICES.filter(validSvc),latest=latestSvc();
@@ -4339,19 +4356,23 @@ function renderServices(){
   fillSvcFilters(all);
   const bySer=svcView==="series";$("svcViewList").setAttribute("aria-pressed",String(!bySer));$("svcViewSer").setAttribute("aria-pressed",String(bySer));
   document.querySelector("#svcWrap .svc-filters:not(.svc-years)").hidden=bySer;$("svcSers").hidden=!bySer;$("svcYears").hidden=!bySer;ul.hidden=bySer;
+  $("svcDateBtn").textContent=svY?svcWhen():"All Dates";
   if(bySer){renderSerCards();$("svcCount").replaceChildren();$("svcMore").hidden=true;return}
   const fv=$("svcBy").value,fSer=fv.startsWith(SER_PRE)?fv.slice(SER_PRE.length):"",fBy=fSer?"":fv,fDay=$("svcDay").value;
   let list=all.filter(v=>{const b=svcSermon(v);return(!fBy||(b&&b.s&&b.s.by===fBy))&&(!fSer||(b&&serKey(b.s)===fSer))&&(!fDay||(b&&spGroup(b.t)===fDay))});
+  dpAll=list;
+  if(svY)list=list.filter(v=>v.date.slice(0,4)===svY&&(!svM||v.date.slice(5,7)===svM));
+  if(svM)svcLimit=Math.max(svcLimit,list.length);
   /* a series reads in order: oldest first, all of it at once */
   if(fSer){list=list.slice().reverse();svcLimit=Math.max(svcLimit,list.length)}
   const cnt=$("svcCount");cnt.replaceChildren();
   if(fSer){const x=SERIES[fSer]||{full:fSer};cnt.append(list.length+(list.length===1?" service":" services")+" in the series ",el("span",{className:"ser-full",textContent:x.full}),(x.by?" with "+x.by:"")+(fDay?", "+fDay:"")+", oldest first.");
-    const c=el("button",{type:"button",textContent:"Show All Services"});c.onclick=()=>{$("svcBy").value="";$("svcDay").value="";svcLimit=8;renderServices()};cnt.append(c)}
-  else if(fBy||fDay){cnt.append(list.length+(list.length===1?" service":" services")+(fBy?" with "+fBy:"")+(fDay?(fBy?", ":" for ")+fDay:"")+".");
-    const c=el("button",{type:"button",textContent:"Show All Services"});c.onclick=()=>{$("svcBy").value="";$("svcDay").value="";svcLimit=8;renderServices()};cnt.append(c)}
+    const c=el("button",{type:"button",textContent:"Show All Services"});c.onclick=()=>{svcClear();renderServices()};cnt.append(c)}
+  else if(fBy||fDay||svY){cnt.append(list.length+(list.length===1?" service":" services")+(fBy?" with "+fBy:"")+(fDay?(fBy?", ":" for ")+fDay:"")+(svY?" in "+svcWhen():"")+".");
+    const c=el("button",{type:"button",textContent:"Show All Services"});c.onclick=()=>{svcClear();renderServices()};cnt.append(c)}
   if(!list.length){ul.append(el("li",{className:"meta",style:"padding:16px 18px",textContent:"No services match. Try another speaker, series or special service."}))}
   const showingRecent=!picked&&/^r/.test(liveShown||"");
-  list.slice(0,svcLimit).forEach(v=>{
+  const li1=v=>{
     const b=svcSermon(v),s=(b&&b.s)||{},dt=fromKey(v.date);
     const date=el("span",{className:"svc-date"},el("small",{textContent:MONTHS[dt.getMonth()].slice(0,3)}),el("b",{textContent:String(dt.getDate())}),el("small",{textContent:String(dt.getFullYear())}));
     const body=el("span",{className:"svc-body"});
@@ -4369,11 +4390,14 @@ function renderServices(){
     const btn=el("button",{type:"button",className:"svc-hit"});
     btn.setAttribute("aria-label","Watch the "+longDate(v.date)+" service"+(s.title?": "+s.title:"")+(part?", "+sk+" part "+part:""));
     if(cur)btn.setAttribute("aria-current","true");
-    btn.onclick=()=>{picked=v;setDateBtn(v);renderLive();renderServices();const p=$("livePlayer");if(p&&p.scrollIntoView)p.scrollIntoView({behavior:"smooth",block:"start"})};
+    btn.onclick=()=>{picked=v;renderLive();renderServices();const p=$("livePlayer");if(p&&p.scrollIntoView)p.scrollIntoView({behavior:"smooth",block:"start"})};
     const li=el("li",{},btn,row);
     if(canEditFlag){const eb=el("button",{type:"button",className:"btn ghost small svc-ed",textContent:"Edit"});eb.setAttribute("aria-label","Edit details for the "+longDate(v.date)+" service");eb.onclick=e=>{e.stopPropagation();openSvcEdit(v)};li.classList.add("has-ed");li.append(eb)}
-    ul.append(li);
-  });
+    return li;
+  };
+  let mh="";list.slice(0,svcLimit).forEach(v=>{const m=v.date.slice(0,7);
+    if(!fSer&&m!==mh){mh=m;ul.append(el("li",{className:"svc-mh"},svcMon(m)+" "+m.slice(0,4),el("span",{textContent:svcN(list.filter(x=>x.date.slice(0,7)===m).length)})))}
+    ul.append(li1(v))});
   const more=$("svcMore");more.hidden=list.length<=svcLimit;more.textContent="Show More ("+(list.length-svcLimit)+" Earlier)";
 }
 $("svcMore").onclick=()=>{svcLimit+=12;renderServices()};
@@ -4402,7 +4426,7 @@ function renderSerCards(){
     c.onclick=()=>showSeries(k);g.append(c)});
 }
 
-let svcFilled="",svcByWant="",svcAll=[],dp={step:"y",y:"",m:-1},svEditing=null;
+let svcFilled="",svcByWant="",svcAll=[],dp={step:"y",y:""},svEditing=null;
 function openSvcEdit(v){
   svEditing=v;const b=svcSermon(v),s=(b&&b.s)||{};
   $("sv-when").textContent=longDate(v.date)+", "+fromKey(v.date).getFullYear()+(isMorning(v)?"":" (evening)")+(v.dur?" · "+fmtDur(v.dur):"");
@@ -4422,41 +4446,30 @@ $("svForm").addEventListener("submit",ev=>{ev.preventDefault();if(!svEditing)ret
   const note={};for(const k in val)if(val[k]&&val[k]!==from[k])note[k]=val[k];
   const n=state.svcNotes||(state.svcNotes={});if(Object.keys(note).length)n[v.id]=note;else delete n[v.id];
   svcFilled="";dirty=true;editing=true;closeDlg();renderAll();toast("Service details updated. Press “Save Changes” to publish.")});
-function svcLabel(v){const d=fromKey(v.date),b=svcSermon(v);
-  return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"})+(isMorning(v)?"":" · Evening")+(b&&b.t?" · "+b.t:"")}
-function setDateBtn(v){$("svcDateBtn").textContent=v?svcLabel(v):"Choose a Date…"}
-function pickSvc(v){picked=v;setDateBtn(v);closeDp();renderLive();renderServices();const p=$("livePlayer");if(p&&p.scrollIntoView)p.scrollIntoView({behavior:"smooth",block:"start"})}
 function closeDp(){$("svcPop").hidden=true;$("svcDateBtn").setAttribute("aria-expanded","false")}
 function drawDp(){
-  const pop=$("svcPop"),all=svcAll;pop.replaceChildren();
+  const pop=$("svcPop"),all=dpAll;pop.replaceChildren();
   const head=el("div",{className:"svc-pop-head"});pop.append(head);
   const back=(label,fn)=>{const b=el("button",{type:"button",className:"bk",textContent:"← "+label});b.onclick=e=>{e.stopPropagation();fn();drawDp()};head.append(b)};
   if(dp.step==="y"){
-    head.append(el("b",{textContent:"Choose a year"}));
+    head.append(el("b",{textContent:"Choose a Year"}));
+    {const b=el("button",{type:"button",className:"all"+(svY?"":" on"),textContent:"All Dates"});b.onclick=e=>{e.stopPropagation();svY="";svM="";svcLimit=8;closeDp();renderServices()};pop.append(b)}
     const g=el("div",{className:"svc-pop-grid"}),cnt={};all.forEach(v=>{const y=v.date.slice(0,4);cnt[y]=(cnt[y]||0)+1});
-    Object.keys(cnt).sort().reverse().forEach(y=>{const b=el("button",{type:"button"},el("span",{textContent:y}),el("small",{textContent:cnt[y]+" services"}));b.onclick=e=>{e.stopPropagation();dp={step:"m",y,m:-1};drawDp()};g.append(b)});
-    pop.append(g);
-  }else if(dp.step==="m"){
-    back("Years",()=>dp.step="y");head.append(el("b",{textContent:dp.y}));
-    const g=el("div",{className:"svc-pop-grid"}),cnt=Array(12).fill(0);all.forEach(v=>{if(v.date.slice(0,4)===dp.y)cnt[+v.date.slice(5,7)-1]++});
-    MONTHS.forEach((mn,i)=>{const b=el("button",{type:"button",disabled:!cnt[i]},el("span",{textContent:mn.slice(0,3)}),el("small",{textContent:cnt[i]?cnt[i]+(cnt[i]>1?" services":" service"):"—"}));
-      b.setAttribute("aria-label",mn+" "+dp.y+(cnt[i]?", "+cnt[i]+" services":", no services"));b.onclick=e=>{e.stopPropagation();dp.step="d";dp.m=i;drawDp()};g.append(b)});
+    Object.keys(cnt).sort().reverse().forEach(y=>{const b=el("button",{type:"button",className:y===svY?"on":""},el("span",{textContent:y}),el("small",{textContent:cnt[y]+" services"}));b.onclick=e=>{e.stopPropagation();dp={step:"m",y};svY=y;svM="";svcLimit=12;renderServices();drawDp()};g.append(b)});
     pop.append(g);
   }else{
-    back(dp.y,()=>dp.step="m");head.append(el("b",{textContent:MONTHS[dp.m]+" "+dp.y}));
-    const list=el("div",{className:"svc-pop-days"}),mk=dp.y+"-"+pad(dp.m+1);
-    all.filter(v=>v.date.slice(0,7)===mk).slice().reverse().forEach(v=>{const d=fromKey(v.date),b=svcSermon(v),s=(b&&b.s)||{};
-      const t=el("span",{className:"dt"},el("span",{textContent:s.title?"“"+serTitle(s,v.date)+"”":svcName(v)}));
-      const sub=[isMorning(v)?"":"Evening",b&&b.t,s.by].filter(Boolean).join(" · ");if(sub)t.append(el("small",{textContent:sub}));
-      const btn=el("button",{type:"button"},el("span",{className:"dn"},el("small",{textContent:DOWS[d.getDay()]}),el("b",{textContent:String(d.getDate())})),t);
-      if(picked&&picked.id===v.id)btn.setAttribute("aria-current","true");
-      btn.onclick=e=>{e.stopPropagation();pickSvc(v)};list.append(btn)});
-    pop.append(list);
+    back("Years",()=>dp.step="y");head.append(el("b",{textContent:dp.y}));
+    {const two=el("div",{className:"svc-pop-two"}),mk=(t,on,y)=>{const b=el("button",{type:"button",className:"all"+(on?" on":""),textContent:t});b.onclick=e=>{e.stopPropagation();svY=y;svM="";svcLimit=y?12:8;closeDp();renderServices()};two.append(b)};
+      mk("All Dates",!svY,"");mk("All "+dp.y,svY===dp.y&&!svM,dp.y);pop.append(two)}
+    const g=el("div",{className:"svc-pop-grid"}),cnt=Array(12).fill(0);all.forEach(v=>{if(v.date.slice(0,4)===dp.y)cnt[+v.date.slice(5,7)-1]++});
+    MONTHS.forEach((mn,i)=>{const b=el("button",{type:"button",className:svY===dp.y&&svM===pad(i+1)?"on":"",disabled:!cnt[i]},el("span",{textContent:mn.slice(0,3)}),el("small",{textContent:cnt[i]?cnt[i]+(cnt[i]>1?" services":" service"):"—"}));
+      b.setAttribute("aria-label",mn+" "+dp.y+(cnt[i]?", "+cnt[i]+" services":", no services"));b.onclick=e=>{e.stopPropagation();svY=dp.y;svM=pad(i+1);closeDp();renderServices()};g.append(b)});
+    pop.append(g);
   }
   const f=pop.querySelector("button:not(:disabled):not(.bk)")||pop.querySelector("button");if(f)f.focus({preventScroll:true});
 }
 $("svcDateBtn").onclick=e=>{e.stopPropagation();const pop=$("svcPop");if(!pop.hidden){closeDp();return}
-  dp=picked?{step:"d",y:picked.date.slice(0,4),m:+picked.date.slice(5,7)-1}:{step:"y",y:"",m:-1};
+  dp=svY?{step:"m",y:svY}:{step:"y",y:""};
   pop.hidden=false;$("svcDateBtn").setAttribute("aria-expanded","true");drawDp()};
 $("svcPop").addEventListener("click",e=>e.stopPropagation());
 document.addEventListener("click",()=>{if(!$("svcPop").hidden)closeDp()});
@@ -4483,7 +4496,7 @@ function fillSvcFilters(all){
   if(keep&&[...sel.options].some(o=>o.value===keep))sel.value=keep;
   $("svcBy").closest("label").hidden=!by.size;$("svcDay").closest("label").hidden=!day.size;
 }
-$("svcBy").onchange=$("svcDay").onchange=()=>{svcLimit=8;renderServices()};
+$("svcBy").onchange=$("svcDay").onchange=()=>{svcLimit=8;if($("svcBy").value.startsWith(SER_PRE)){svY="";svM=""}renderServices()};
 /* evening and weekday recordings: the event and speaker from that week's bulletin, written by _source/evening_notes.py */
 var EVENINGS={};
 fetch("data/evenings.json?v="+Math.floor(Date.now()/3e5),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d==="object"&&!Array.isArray(d)){EVENINGS=d;svcFilled="";if(SERVICES.length){renderServices();renderLive()}}}).catch(()=>{});
@@ -4497,7 +4510,7 @@ function renderLive(){
   const latest=latestSvc();
   /* choosing the most recent service (from the list, Next in Series or search) when nothing is live shows it as the Most Recent Service,
      not an earlier one, so "Back to the Most Recent Service" doesn't appear; it still starts playing */
-  if(picked&&latest&&picked.id===latest.id&&!ls.on&&L.mode!=="off"){picked=null;setDateBtn(null);playLatest=true;if(liveShown==="r"+latest.id)liveShown=null}
+  if(picked&&latest&&picked.id===latest.id&&!ls.on&&L.mode!=="off"){picked=null;playLatest=true;if(liveShown==="r"+latest.id)liveShown=null}
   const recent=!ls.on&&L.mode!=="off"&&(latest?latest.date:/vimeo\.com\/event\/\d+/.test(L.url||"")&&lastServiceKey());
   let wait=false;if(ls.on&&ls.svc&&L.mode!=="on"){const[wh,wm]=ls.svc.start.split(":").map(Number);wait=nyNow().min<wh*60+wm}
   const mode=picked?"picked":ls.on?(wait?"wait":"live"):recent?"recent":"none";
@@ -4508,7 +4521,7 @@ function renderLive(){
   head.querySelector("b").textContent=mode==="recent"?"MOST RECENT SERVICE":mode==="picked"?"EARLIER SERVICE":mode==="wait"?"STARTING SOON":"LIVE NOW";
   $("lpTitle").textContent=mode==="recent"?longDate(recent):mode==="picked"?longDate(picked.date):name;
   const note=$("lpNote");
-  if(mode==="picked"){const back=el("button",{type:"button",className:"lp-note-btn",textContent:ls.on?"Return to the Live Stream":"Back to the Most Recent Service"});back.onclick=()=>{picked=null;setDateBtn(null);renderLive();renderServices()};note.replaceChildren("You’re watching an earlier service.",back)}
+  if(mode==="picked"){const back=el("button",{type:"button",className:"lp-note-btn",textContent:ls.on?"Return to the Live Stream":"Back to the Most Recent Service"});back.onclick=()=>{picked=null;renderLive();renderServices()};note.replaceChildren("You’re watching an earlier service.",back)}
   else note.textContent=mode==="wait"?"The live stream will appear here at "+fmtTime(ls.svc.start)+". If it doesn’t start shortly after, refresh this page.":mode==="recent"?"Press play to watch. Earlier services are listed below.":"If the live stream doesn’t start shortly, refresh this page.";
   const key=mode==="picked"?"p"+picked.id:mode==="recent"?"r"+(latest?latest.id:""):mode;
   if(mode==="wait"&&liveShown!==key)$("lpFrame").replaceChildren(el("div",{className:"lp-wait"},el("span",{className:"lp-dot"}),el("b",{textContent:"Live stream will begin shortly."}),el("span",{textContent:"Service starts at "+fmtTime(ls.svc.start)+"."})));
@@ -4779,7 +4792,7 @@ function srchSermonHits(words){
     if(!words.every(w=>srchHas(hay,w)))continue;
     const tn=srchNorm([s.title,s.scr,s.by,s.series,day].join(" "));let sc=srchSc(tn,words);
     out.push({grp:"sermons",title:s.title?"“"+serTitle(s,v.date)+"”":svcName(v),sub:[longDate(v.date)+", "+fromKey(v.date).getFullYear(),day].filter(Boolean).join(" · "),note:[fmtScr(s.scr),s.by,s.series?"Series: "+s.series.split(":")[0].trim():""].filter(Boolean).join(" · "),dt:v.date,ic:"date",score:sc,
-      go:()=>srchRoute("worship",()=>{picked=v;setDateBtn(v);renderLive();renderServices();const p=$("livePlayer");if(p)scrollToEl(p)})})}
+      go:()=>srchRoute("worship",()=>{picked=v;renderLive();renderServices();const p=$("livePlayer");if(p)scrollToEl(p)})})}
   return out.sort((a,b)=>b.score-a.score||b.dt.localeCompare(a.dt));
 }
 /* Sermon Series: opens the whole series on Worship Services */
