@@ -563,6 +563,7 @@ a.card:hover{border-color:var(--muted)}
 .lp-sermon .bref{border-radius:18px;text-align:left}
 .scr-chk{display:flex;flex-wrap:wrap;gap:5px 6px;align-items:center;font-weight:400}
 .scr-chk b{font-weight:600;font-size:.84rem;color:var(--brand-hi);background:color-mix(in srgb,var(--brand-hi) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--brand-hi) 22%,transparent);border-radius:14px;padding:1px 9px}
+.scr-chk .tip{flex-basis:100%}
 .scr-chk em{font-style:normal;flex-basis:100%;color:var(--brand-hi);font-weight:600}
 .lp-sermon .series{font-size:.88rem;font-weight:600;color:var(--muted)}
 .lp-sermon .series b{color:var(--brand-hi);font-weight:700}
@@ -2181,7 +2182,7 @@ body.srch-open{overflow:hidden}
     <form id="svForm" class="form" novalidate>
       <label class="full">Special day <span class="hint">Optional, e.g. “Revival” or “Senior Adults Sunday”</span><input id="sv-t" maxlength="80"></label>
       <label class="full">Sermon title<input id="sv-title" maxlength="200"></label>
-      <label class="full">Scripture<input id="sv-scr" maxlength="160" placeholder="1 Kings 1:1–4 &amp; Luke 1:30–33"><span class="hint scr-chk" id="sv-scr-chk" aria-live="polite"></span></label>
+      <label class="full">Scripture<input id="sv-scr" maxlength="160" placeholder="Acts 1:1–4; John 3:1"><span class="hint scr-chk" id="sv-scr-chk" aria-live="polite"></span></label>
       <label>Speaker<input id="sv-by" maxlength="80" list="sv-by-list" placeholder="Pastor Trey Rogers"><datalist id="sv-by-list"></datalist></label>
       <p class="hint full" id="sv-hint">Details from that Sunday’s bulletin fill in on their own. Anything you change here is shown instead.</p>
       <div class="dialog-actions full">
@@ -2313,7 +2314,7 @@ body.srch-open{overflow:hidden}
         <p class="hint" id="d-s-hint">Filled in from the PDF when you upload it. Check it, or type it in.</p>
         <button class="btn ghost small" type="button" id="d-read" style="justify-self:start">Read From PDF</button>
         <label>Sermon Title<input id="d-s-title" maxlength="200"></label>
-        <label>Scripture<input id="d-s-scr" maxlength="160" placeholder="1 Kings 1:1–4 &amp; Luke 1:30–33"><span class="hint scr-chk" id="d-s-scr-chk" aria-live="polite"></span></label>
+        <label>Scripture<input id="d-s-scr" maxlength="160" placeholder="Acts 1:1–4; John 3:1"><span class="hint scr-chk" id="d-s-scr-chk" aria-live="polite"></span></label>
         <label>Preacher or Speaker<input id="d-s-by" maxlength="80" placeholder="Pastor Trey Rogers"></label>
         <label>Sermon Series <span class="hint">Optional</span><input id="d-s-series" maxlength="200"></label>
       </fieldset>
@@ -3096,7 +3097,7 @@ function openDoc(kind,i){
   $("d-current").hidden=!it;if(it)$("d-current").textContent="Current file: "+(it.a?"uploaded PDF":"linked PDF")+". Leave this empty to keep it.";
   $("d-del").hidden=!it;$("d-del").textContent="Remove";$("d-err").hidden=true;
   $("d-serm").hidden=!isB;const sm=(it&&it.s)||{};sermAuto=false;
-  $("d-s-title").value=sm.title||"";$("d-s-scr").value=sm.scr||"";$("d-s-by").value=sm.by||"";$("d-s-series").value=sm.series||"";scrCheck("d-s-scr");
+  $("d-s-title").value=sm.title||"";$("d-s-scr").value=fmtScr(sm.scr);$("d-s-by").value=sm.by||"";$("d-s-series").value=sm.series||"";scrCheck("d-s-scr");
   $("d-s-hint").textContent="Filled in from the PDF when you upload it. Check it, or type it in.";
   $("d-read").hidden=!(it&&(it.a||it.u));$("d-read").disabled=false;$("d-read").textContent="Read From PDF";
   $("overlay3").hidden=false;
@@ -3131,7 +3132,7 @@ $("dForm").addEventListener("submit",async ev=>{
     if(!u&&old&&(old.a||old.u)){if(old.a)rec.a=old.a;else rec.u=old.u}
     else{if(!safeUrl(u))return err("Paste the full link to the PDF, starting with https://");rec.u=u}
   }
-  if(isB){const sm={title:$("d-s-title").value.trim(),scr:tidyScr($("d-s-scr").value),by:cleanBy($("d-s-by").value),series:$("d-s-series").value.trim()};
+  if(isB){const sm={title:$("d-s-title").value.trim(),scr:fmtScr($("d-s-scr").value),by:cleanBy($("d-s-by").value),series:$("d-s-series").value.trim()};
     if(sm.title||sm.scr||sm.by)rec.s=sm}
   const list=state[docKind]||(state[docKind]=[]);
   if(docIdx>=0)list.splice(docIdx,1);
@@ -3859,19 +3860,21 @@ function scanRefs(txt,full){
     books.push({at,after:m.index+m[0].length,key:(num?num+" ":"")+bk})}
   const N="\\d+(?:\\s*:\\s*\\d+)?(?:[a-d](?![A-Za-z]))?",I=N+"(?:\\s*[-–—]\\s*"+N+")?",LIST=new RegExp("^\\s*"+I+"(?:(?:\\s*[,;&]\\s*(?:and\\s+)?|\\s+and\\s+)"+I+")*","i");
   return books.map((b,i)=>{const seg=txt.slice(b.after,i+1<books.length?books[i+1].at:txt.length),q=LIST.exec(seg);if(!q)return null;
-    const spans=[],one=BIBLE.one.includes(b.key);let c=one?1:0,last=0,verse=one&&!/^\s*1\s*$/.test(q[0])&&!/:/.test(q[0]);
+    const spans=[],one=BIBLE.one.includes(b.key);let c=one?1:0,last=0,jump=false,verse=one&&!/^\s*1\s*$/.test(q[0])&&!/:/.test(q[0]);
     const R=new RegExp("([,;&]|and)?\\s*("+N+")(?:\\s*[-–—]\\s*("+N+"))?","gi");let r;
     const nums=x=>x.replace(/[^\d:]/g,"").split(":").map(Number);
     while((r=R.exec(q[0]))){const A=nums(r[2]),Z=r[3]?nums(r[3]):null;let c1,v1,c2,v2;
       if(A.length>1){c1=A[0];v1=A[1];verse=true}
       else if(verse&&!(r[1]===";"&&A[0]<=last)){c1=c;v1=A[0]}
-      else{c1=A[0];v1=0;verse=false}
+      else{if(verse)jump=true;c1=A[0];v1=0;verse=false}
       if(!Z){c2=c1;v2=v1}else if(Z.length>1){c2=Z[0];v2=Z[1];verse=true}else if(v1){c2=c1;v2=Z[0]}else{c2=Z[0];v2=0}
       c=c2;last=v2;const raw=tidyScr(r[2]+(r[3]?"–"+r[3]:""));spans.push({c1,v1,c2,v2,t:(v1&&!one&&!/^\d+:/.test(raw)?c1+":":"")+raw})}
-    return{at:b.at,end:b.after+q[0].length,ref:tidyScr(txt.slice(b.at,b.after+q[0].length)),slug:b.key.replace(/ /g,"-"),name:txt.slice(b.at,b.after).replace(/\s+/g," ").trim(),spans}}).filter(Boolean);
+    return{at:b.at,end:b.after+q[0].length,ref:(x=>jump?x:x.replace(/\s*[,;&]\s*(?:and\s+)?|\s+and\s+/gi,", "))(tidyScr(txt.slice(b.at,b.after+q[0].length))),slug:b.key.replace(/ /g,"-"),name:txt.slice(b.at,b.after).replace(/\s+/g," ").trim(),spans}}).filter(Boolean);
 }
 /* what's between the references: just "&", "and", commas and so on, or words worth showing */
 function scrRest(x){return (x||"").replace(/^(?:[\s,;&+\/.]|and\b|with\b)+|(?:[\s,;&+\/.]|\band|\bwith)+$/gi,"")}
+/* the standard way to write a Scripture line: ";" between books, "," between parts of the same book */
+function fmtScr(txt){txt=txt||"";let out="",p=0;scanRefs(txt).forEach((r,i)=>{const g=txt.slice(p,r.at);out+=(i&&!scrRest(g)?"; ":g)+r.ref;p=r.end});return tidyScr(out+txt.slice(p))}
 /* the whole Scripture line, in order: a reference object for each bubble, a string for anything else */
 function scrParts(txt){const out=[];let p=0;scanRefs(txt).forEach(r=>{const t=scrRest(txt.slice(p,r.at));if(t)out.push(t);out.push(r);p=r.end});
   const t=scrRest((txt||"").slice(p));if(t)out.push(t);return out}
@@ -4090,7 +4093,7 @@ function parseSermon(L){
       if(!(cut||LAB.test(W[k])||(!scrRest(n.pre)&&!scrRest(n.post))))break;
       sc+=(cut?cut[0].trim().replace(/^(?=[&a])/i," "):/^\s*[,;]/.test(n.pre)?n.pre.trim():" &")+" "+n.t;g=n}}
   else{m=/Scripture\s*[:\-–]\s*([^\n]+)/i.exec(txt);if(m)sc=m[1]}
-  if(sc)res.scr=tidyScr(sc);
+  if(sc)res.scr=fmtScr(sc);
   // quoted blocks (may span lines), noting the label before each
   const blocks=[];const re=/((?:Sermon\s+)?Series(?:\s+(?:entitled|titled|called|named))?|Title|Message)?\s*[:\-–]?\s*“([^”]+)”([^\n“]*)/gi;let q;
   while((q=re.exec(txt))){blocks.push({lab:(q[1]||"").toLowerCase(),text:q[2].replace(/\s*\n\s*/g," ").trim(),tail:q[3].trim()})}
@@ -4189,8 +4192,8 @@ function curSermon(t){
   return b&&(b.s&&(b.s.title||b.s.scr||b.s.by)||b.t)?b:null;
 }
 /* under a Scripture box: the bubbles visitors will get, and a note about anything that won't open */
-const SCR_TIP="Put “&” between books: 1 Kings 1:1–4 & Luke 1:30–33. Same book: 1 Kings 1:1–4, 6–10, 2:1–4.";
-function scrCheck(id){const box=$(id+"-chk"),v=$(id).value.trim();box.dataset.v=v;if(!v){box.replaceChildren(SCR_TIP);return}
+const SCR_TIP=["Different Books (;): Acts 1:1–4; John 3:1","Same Book (,): Acts 1:1–4, 6–8, 2:1"];
+function scrCheck(id){const box=$(id+"-chk"),v=$(id).value.trim();box.dataset.v=v;if(!v){box.replaceChildren(...SCR_TIP.map(t=>el("span",{className:"tip",textContent:t})));return}
   const ps=scrParts(v),refs=ps.filter(x=>x.ref),odd=ps.filter(x=>!x.ref);box.replaceChildren();
   if(refs.length)box.append(refs.length>1?"Bubbles:":"Bubble:",...refs.map(r=>el("b",{textContent:r.ref})));
   const warn=t=>box.append(el("em",{textContent:t}));
@@ -4337,7 +4340,7 @@ function renderServices(){
     const sk=serKey(s),part=sk?serPart(sk,v.date):0;
     /* every sermon in a series shows the same line, even when its title is the series name */
     if(sk)body.append(el("span",{className:"ser"},el("b",{textContent:"Series:"})," ",serLink(sk,sk),part?el("span",{className:"ser-part",textContent:" · Part "+part}):""));
-    const meta=[s.scr,s.by].filter(Boolean).join(" · ");if(meta)body.append(el("span",{className:"m",textContent:meta}));
+    const meta=[fmtScr(s.scr),s.by].filter(Boolean).join(" · ");if(meta)body.append(el("span",{className:"m",textContent:meta}));
     const side=el("span",{className:"svc-side"});if(v.dur)side.append(fmtDur(v.dur));side.insertAdjacentHTML("beforeend",PLAY_ICON);
     const row=el("div",{className:"svc-item"+(cur?" cur":"")},date,body,side);
     const btn=el("button",{type:"button",className:"svc-hit"});
@@ -4380,7 +4383,7 @@ let svcFilled="",svcByWant="",svcAll=[],dp={step:"y",y:"",m:-1},svEditing=null;
 function openSvcEdit(v){
   svEditing=v;const b=svcSermon(v),s=(b&&b.s)||{};
   $("sv-when").textContent=longDate(v.date)+", "+fromKey(v.date).getFullYear()+(isMorning(v)?"":" (evening)")+(v.dur?" · "+fmtDur(v.dur):"");
-  $("sv-t").value=(b&&b.t)||"";$("sv-title").value=s.title||"";$("sv-scr").value=s.scr||"";$("sv-by").value=s.by||"";scrCheck("sv-scr");
+  $("sv-t").value=(b&&b.t)||"";$("sv-title").value=s.title||"";$("sv-scr").value=fmtScr(s.scr);$("sv-by").value=s.by||"";scrCheck("sv-scr");
   const names=new Set(["Pastor Trey Rogers"]);svcAll.forEach(x=>{const y=svcSermon(x);if(y&&y.s&&y.s.by)names.add(y.s.by)});
   $("sv-by-list").replaceChildren(...[...names].sort().map(n=>el("option",{value:n})));
   $("sv-clear").hidden=!((state.svcNotes||{})[v.id]);
@@ -4391,8 +4394,8 @@ $("sv-clear").onclick=()=>{if(!svEditing)return;const n=state.svcNotes||{};delet
   dirty=true;editing=true;closeDlg();renderAll();toast("Changes cleared. Press “Save Changes” to publish.")};
 $("svForm").addEventListener("submit",ev=>{ev.preventDefault();if(!svEditing)return;
   const v=svEditing,base=isMorning(v)?curSermon(v.date):null,bs=(base&&base.s)||{};
-  const val={t:advName($("sv-t").value),title:$("sv-title").value.trim().replace(/^[“"]|[”"]$/g,""),scr:tidyScr($("sv-scr").value),by:$("sv-by").value.trim()};
-  const from={t:(base&&base.t)||"",title:bs.title||"",scr:bs.scr||"",by:bs.by||""};
+  const val={t:advName($("sv-t").value),title:$("sv-title").value.trim().replace(/^[“"]|[”"]$/g,""),scr:fmtScr($("sv-scr").value),by:$("sv-by").value.trim()};
+  const from={t:(base&&base.t)||"",title:bs.title||"",scr:fmtScr(bs.scr),by:bs.by||""};
   const note={};for(const k in val)if(val[k]&&val[k]!==from[k])note[k]=val[k];
   const n=state.svcNotes||(state.svcNotes={});if(Object.keys(note).length)n[v.id]=note;else delete n[v.id];
   svcFilled="";dirty=true;editing=true;closeDlg();renderAll();toast("Service details updated. Press “Save Changes” to publish.")});
@@ -4749,7 +4752,7 @@ function srchSermonHits(words){
     const hay=srchHay([s.title,s.scr,s.by,s.series,day,spGroup(day),svcName(v),longDate(v.date),fromKey(v.date).getFullYear(),"sermon worship service video"]);
     if(!words.every(w=>srchHas(hay,w)))continue;
     const tn=srchNorm([s.title,s.scr,s.by,s.series,day].join(" "));let sc=srchSc(tn,words);
-    out.push({grp:"sermons",title:s.title?"“"+serTitle(s,v.date)+"”":svcName(v),sub:[longDate(v.date)+", "+fromKey(v.date).getFullYear(),day].filter(Boolean).join(" · "),note:[s.scr,s.by,s.series?"Series: "+s.series.split(":")[0].trim():""].filter(Boolean).join(" · "),dt:v.date,ic:"date",score:sc,
+    out.push({grp:"sermons",title:s.title?"“"+serTitle(s,v.date)+"”":svcName(v),sub:[longDate(v.date)+", "+fromKey(v.date).getFullYear(),day].filter(Boolean).join(" · "),note:[fmtScr(s.scr),s.by,s.series?"Series: "+s.series.split(":")[0].trim():""].filter(Boolean).join(" · "),dt:v.date,ic:"date",score:sc,
       go:()=>srchRoute("worship",()=>{picked=v;setDateBtn(v);renderLive();renderServices();const p=$("livePlayer");if(p)scrollToEl(p)})})}
   return out.sort((a,b)=>b.score-a.score||b.dt.localeCompare(a.dt));
 }
@@ -4773,7 +4776,7 @@ function srchDocHits(words,kind){
     else{const [y,m]=it.d.split("-").map(Number);title=MONTHS[m-1]+" "+y+" Newsletter"+(it.t?": "+it.t:"");hay=srchHay([title,"newsletter"]);tn=srchNorm(title)}
     if(!words.every(w=>srchHas(hay,w)))return;
     let sc=srchSc(tn,words);
-    out.push({grp:kind,title,sub:kind==="bulletins"?[it.t,s.title?"“"+s.title+"”":""].filter(Boolean).join(" · "):"",note:kind==="bulletins"?[s.scr,s.by].filter(Boolean).join(" · "):"",dt:it.d,ic:"pdf",icT:"PDF",href,score:sc})});
+    out.push({grp:kind,title,sub:kind==="bulletins"?[it.t,s.title?"“"+s.title+"”":""].filter(Boolean).join(" · "):"",note:kind==="bulletins"?[fmtScr(s.scr),s.by].filter(Boolean).join(" · "):"",dt:it.d,ic:"pdf",icT:"PDF",href,score:sc})});
   return out.sort((a,b)=>b.score-a.score||b.dt.localeCompare(a.dt));
 }
 function srchStaffHits(words){
