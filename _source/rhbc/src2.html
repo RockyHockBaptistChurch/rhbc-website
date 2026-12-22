@@ -345,6 +345,7 @@ a.card:hover{border-color:var(--muted)}
 .bel-group .bref[aria-expanded="true"]{background:var(--brand-hi);color:var(--surface);border-color:var(--brand-hi)}
 .vpop{position:absolute;z-index:25;width:min(380px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--brand-hi);border-radius:10px;box-shadow:0 12px 32px rgb(0 0 0 / .18);padding:16px 18px 14px;display:grid;gap:8px}
 .vpop h4{margin:0;font:600 .8rem/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--brand-hi);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.vpop h4.vnext{margin-top:8px;padding-top:14px;border-top:1px solid var(--line)}
 .vpop h4 span{color:var(--muted);letter-spacing:.06em}
 .vpop p{margin:0;font-family:var(--display);font-size:1.06rem;line-height:1.5}
 .dpop{pointer-events:none;width:min(340px,calc(100vw - 32px))}
@@ -3864,8 +3865,8 @@ function scanRefs(txt,full){
       else if(verse&&!(r[1]===";"&&A[0]<=last)){c1=c;v1=A[0]}
       else{c1=A[0];v1=0;verse=false}
       if(!Z){c2=c1;v2=v1}else if(Z.length>1){c2=Z[0];v2=Z[1];verse=true}else if(v1){c2=c1;v2=Z[0]}else{c2=Z[0];v2=0}
-      c=c2;last=v2;spans.push({c1,v1,c2,v2})}
-    return{at:b.at,end:b.after+q[0].length,ref:tidyScr(txt.slice(b.at,b.after+q[0].length)),slug:b.key.replace(/ /g,"-"),spans}}).filter(Boolean);
+      c=c2;last=v2;const raw=tidyScr(r[2]+(r[3]?"–"+r[3]:""));spans.push({c1,v1,c2,v2,t:(v1&&!one&&!/^\d+:/.test(raw)?c1+":":"")+raw})}
+    return{at:b.at,end:b.after+q[0].length,ref:tidyScr(txt.slice(b.at,b.after+q[0].length)),slug:b.key.replace(/ /g,"-"),name:txt.slice(b.at,b.after).replace(/\s+/g," ").trim(),spans}}).filter(Boolean);
 }
 /* what's between the references: just "&", "and", commas and so on, or words worth showing */
 function scrRest(x){return (x||"").replace(/^(?:[\s,;&+\/.]|and\b|with\b)+|(?:[\s,;&+\/.]|\band|\bwith)+$/gi,"")}
@@ -3878,9 +3879,10 @@ async function passage(ref){
   if(VERSES[ref])return VERSES[ref];
   const r=parseRef(ref);if(!r)throw 0;
   const bk=await(kjvCache[r.slug]||(kjvCache[r.slug]=fetch("data/kjv/"+r.slug+".json").then(x=>{if(!x.ok)throw 0;return x.json()})));
-  const out=[],many=r.spans.some(x=>x.c1!==r.spans[0].c1||x.c2!==r.spans[0].c1);let lc=0;
-  const add=(c,v)=>{const t=(bk[c-1]||[])[v-1];if(t&&out.length<200){out.push([(many&&c!==lc?c+":":"")+v,t]);lc=c}};
-  r.spans.forEach(x=>{for(let c=x.c1;c<=x.c2&&c<=bk.length;c++){const n=(bk[c-1]||[]).length,a=c===x.c1&&x.v1?x.v1:1,z=c===x.c2&&x.v2?Math.min(x.v2,n):n;for(let v=a;v<=z;v++)add(c,v)}});
+  /* each verse: [number, words, which passage it belongs to]; chapter shown only when one passage runs into the next chapter */
+  const out=[];let lc=0;
+  r.spans.forEach((x,k)=>{lc=0;for(let c=x.c1;c<=x.c2&&c<=bk.length;c++){const ch=bk[c-1]||[],n=ch.length,a=c===x.c1&&x.v1?x.v1:1,z=c===x.c2&&x.v2?Math.min(x.v2,n):n;
+    for(let v=a;v<=z&&out.length<200;v++)if(ch[v-1]){out.push([(x.c2>x.c1&&c!==lc?c+":":"")+v,ch[v-1],k]);lc=c}}});
   if(!out.length)throw 0;return out;
 }
 (function(){
@@ -3891,12 +3893,15 @@ async function passage(ref){
     pop.style.left=(left+scrollX)+"px";pop.style.top=(top+scrollY)+"px"}
   function open(b,pin){clearTimeout(hideT);if(cur&&cur!==b)cur.setAttribute("aria-expanded","false");cur=b;pinned=pin;
     const ref=b.dataset.ref;
-    const h=el("h4",{id:"vpopH"},ref,el("span",{textContent:"KJV"}));
+    /* several passages from one book: each gets its own title and starts on a new line */
+    const pr=parseRef(ref),many=pr&&pr.spans.length>1,ttl=k=>pr.name+" "+pr.spans[k].t;
+    const h=el("h4",{id:"vpopH"},many?ttl(0):ref,el("span",{textContent:"KJV"}));
     const p=el("p",{textContent:"Loading…"});
     const c=el("button",{type:"button",className:"vclose",textContent:"Close"});c.onclick=()=>{close();b.focus()};
     pop.replaceChildren(h,p,c);pop.hidden=false;b.setAttribute("aria-expanded","true");place(b);
-    passage(ref).then(vs=>{if(cur!==b)return;p.replaceChildren();
-      vs.forEach(([n,t],i)=>{if(vs.length>1)p.append(el("sup",{textContent:n}));p.append(t+(i<vs.length-1?" ":""))});place(b)},
+    passage(ref).then(vs=>{if(cur!==b||p.parentNode!==pop)return; /* opened again since (hover, then click) */p.replaceChildren();let q=p,at=0;
+      vs.forEach(([n,t,k],i)=>{if(many&&k!==at){at=k;q=el("p");pop.insertBefore(el("h4",{className:"vnext",textContent:ttl(k)}),c);pop.insertBefore(q,c)}
+        if(vs.length>1)q.append(el("sup",{textContent:n}));q.append(t+(i<vs.length-1?" ":""))});place(b)},
       ()=>{if(cur===b){p.textContent="This passage couldn’t be loaded right now.";place(b)}})}
   function close(){pop.hidden=true;pinned=false;if(cur)cur.setAttribute("aria-expanded","false");cur=null}
   /* delegated, so references added later (like the sermon) work too */

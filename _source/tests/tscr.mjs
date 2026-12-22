@@ -21,7 +21,10 @@ is("words beside one",P("Psalm 23 (read together)"),["Psalm 23","plain:(read tog
 is("misspelled",P("Jhonn 3:16 & Luke 2:1"),["plain:Jhonn 3:16","Luke 2:1"]);
 is("no book number",P("Kings 1:1"),["plain:Kings 1:1"]);
 is("empty",P(""),[]);
-is("verses in parts",await V("1 Kings 1:1–4, 6–10, 2:1–4"),"1:1 2 3 4 6 7 8 9 10 2:1 2 3 4");
+is("verses in parts",await V("1 Kings 1:1–4, 6–10, 2:1–4"),"1 2 3 4 6 7 8 9 10 1 2 3 4");
+const T=t=>scanRefs(t).map(r=>r.spans.map(x=>r.name+" "+x.t));
+is("titles",T("1 Kings 1:1-4, 6-12, 2:1-4 & Jude 3, 5"),[["1 Kings 1:1–4","1 Kings 1:6–12","1 Kings 2:1–4"],["Jude 3","Jude 5"]]);
+is("titles, across chapters and whole chapters",T("Jonah 2:9b-3:1, 5; Ruth 1, 3"),[["Jonah 2:9b–3:1","Jonah 3:5"],["Ruth 1","Ruth 3"]]);
 is("same chapter",await V("Matthew 13:1–9; 18–23"),"1 2 3 4 5 6 7 8 9 18 19 20 21 22 23");
 is("across chapters",await V("Mark 2:27–3:2"),"2:27 28 3:1 2");
 is("letters ignored",await V("Jonah 2:9b–3:1"),"2:9 10 3:1");
