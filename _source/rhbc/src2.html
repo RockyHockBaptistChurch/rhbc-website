@@ -494,9 +494,13 @@ a.card:hover{border-color:var(--muted)}
 .svc-pop .all{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:10px;font:600 .92rem/1.2 var(--body);cursor:pointer}
 .archive.browse{gap:14px}
 #newsArchive .svc-dp{max-width:340px}
-.svc-date.mo small:first-child{padding:4px 0;font-size:.66rem}.svc-date.mo small:last-child{font-size:.8rem;padding:5px 0 4px;letter-spacing:0;color:var(--ink)}
-a.svc-hit{display:block}
-.svc-side svg{flex:none}
+.doc-mon{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 12px 12px;display:grid;gap:10px}
+.doc-mon h3{margin:0;padding:12px 4px 0;font:600 1rem/1.3 var(--body);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.doc-mon h3 span{font-size:.82rem;font-weight:400;color:var(--muted)}
+.doc-mon .doclist{grid-template-columns:repeat(2,minmax(0,1fr))}
+.doc-mon .doclist a{background:var(--bg)}
+#newsArchive .doc-mon .doclist{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.doc-mon .doclist{grid-template-columns:1fr}#newsArchive .doc-mon .doclist{grid-template-columns:1fr 1fr}}
 .svc-pop-two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .svc-pop .all:hover,.svc-pop button.on{border-color:var(--brand-hi);color:var(--brand-hi)}
 .svc-count{margin:0;font-size:.88rem;color:var(--muted)}
@@ -559,7 +563,7 @@ a.svc-hit{display:block}
 .svc-body .now{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-hi)}
 .svc-side{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.84rem;white-space:nowrap}
 .svc-side svg{color:var(--brand-hi)}
-@media (max-width:640px){.svc-item{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:12px 14px}.svc-side{grid-column:2}.svc-item.pdf{grid-template-columns:48px minmax(0,1fr) auto}.svc-item.pdf .svc-side{grid-column:3}}
+@media (max-width:640px){.svc-item{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:12px 14px}.svc-side{grid-column:2}}
 .lp-note-btn{margin-left:8px;font:600 .86rem/1 var(--body);color:var(--brand-hi);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .lp-head.recent b{color:var(--muted)}
 .lp-rec b{color:var(--muted)!important;font-weight:700;text-transform:uppercase}
@@ -2513,24 +2517,25 @@ function archDetails(key,cls,label,count,noun,defOpen){
 }
 const RECENT=4;
 const ARCH={bulletins:{box:"bulletinArchive",noun:"bulletin",title:"Earlier Bulletins",byMonth:true},newsletters:{box:"newsArchive",noun:"newsletter",title:"Earlier Newsletters",byMonth:false}};
-/* Bulletins and Newsletters browsed like Earlier Services: a date dropdown (year, then month) and, for bulletins, speaker and special day */
-var docF={bulletins:{y:"",m:"",by:"",t:"",n:8},newsletters:{y:"",m:"",by:"",t:"",n:12}},docPopOpen="";
+/* Bulletins: a date dropdown (year, then month), speaker and special day, over small boxes grouped by month.
+   Newsletters: a year dropdown, over that year's boxes only */
+var docF={bulletins:{y:"",m:"",by:"",t:"",n:3},newsletters:{y:""}},docPopOpen="";
 function renderDocBrowse(kind,arc){
-  const F=docF[kind],isB=kind==="bulletins",one=isB?"Bulletin":"Issue",N=n=>n+" "+one+(n===1?"":"s"),mon=k=>MONTHS[+k.slice(5,7)-1],again=()=>renderArchive(kind);
+  const F=docF[kind],isB=kind==="bulletins",noRec=window.__svcOpt==="d",N=n=>n+(isB?" Bulletin":" Issue")+(n===1?"":"s"),again=()=>renderArchive(kind);
   const all=(state[kind]||[]).map((it,i)=>[it,i]).filter(r=>r[0].d);arc.hidden=!all.length;if(!all.length)return;
-  arc.append(el("h2",{className:"arch-h",textContent:isB?"All Bulletins":"All Newsletters"}));
-  const spk=r=>(r[0].s&&r[0].s.by)||"",day=r=>r[0].t?spGroup(r[0].t):"";
-  const base=all.filter(r=>(!F.by||spk(r)===F.by)&&(!F.t||day(r)===F.t)),yr=r=>r[0].d.slice(0,4),mo=r=>r[0].d.slice(5,7);
-  const when=F.m?MONTHS[+F.m-1]+" "+F.y:F.y;
-  /* the date dropdown */
+  const spk=r=>(r[0].s&&r[0].s.by)||"",day=r=>r[0].t?spGroup(r[0].t):"",yr=r=>r[0].d.slice(0,4),mo=r=>r[0].d.slice(5,7);
+  if(!isB&&!all.some(r=>yr(r)===F.y))F.y=yr(all[0]);
+  const base=isB?all.filter(r=>(!F.by||spk(r)===F.by)&&(!F.t||day(r)===F.t)):all;
+  const when=F.m?MONTHS[+F.m-1]+" "+F.y:F.y,filtered=isB&&(F.y||F.by||F.t);
+  if(!noRec)arc.append(el("h2",{className:"arch-h",textContent:isB?(filtered?"Bulletins":"Earlier Bulletins"):"Newsletters by Year"}));
   const dp=el("div",{className:"svc-dp"}),btn=el("button",{type:"button",className:"svc-dpbtn",textContent:when||"All Dates"}),pop=el("div",{className:"svc-pop",hidden:true});
-  const lab=isB?"Date of Bulletin":"Date of Newsletter";btn.setAttribute("aria-label",lab+": "+btn.textContent);btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-expanded","false");pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Choose a date");
+  const lab=isB?"Date of Bulletin":"Year";btn.setAttribute("aria-label",lab+": "+btn.textContent);btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-expanded","false");pop.setAttribute("role","dialog");pop.setAttribute("aria-label",isB?"Choose a date":"Choose a year");
   dp.append(el("span",{className:"svc-lab",textContent:lab}),btn,pop);
-  const set=(y,m,keep)=>{F.y=y;F.m=m;F.n=y?12:8;docPopOpen=keep?kind:"";again();const b=$(ARCH[kind].box).querySelector(".svc-dpbtn");if(b&&!keep)b.focus({preventScroll:true})};
+  const set=(y,m,keep)=>{F.y=y;F.m=m;F.n=y?6:3;docPopOpen=keep?kind:"";again();const b=$(ARCH[kind].box).querySelector(".svc-dpbtn");if(b&&!keep)b.focus({preventScroll:true})};
   const B=(cls,on,t,sub,fn,off)=>{const b=el("button",{type:"button",className:cls+(on?" on":""),disabled:!!off},el("span",{textContent:t}));if(sub)b.append(el("small",{textContent:sub}));b.onclick=e=>{e.stopPropagation();fn()};return b};
   const draw=y=>{const head=el("div",{className:"svc-pop-head"}),g=el("div",{className:"svc-pop-grid"});pop.replaceChildren(head);
-    if(!y){head.append(el("b",{textContent:"Choose a Year"}));pop.append(B("all",!F.y,"All Dates","",()=>set("","")));
-      [...new Set(base.map(yr))].sort().reverse().forEach(x=>g.append(B("",F.y===x,x,N(base.filter(r=>yr(r)===x).length).toLowerCase(),()=>set(x,"",true))))}
+    if(!y||!isB){head.append(el("b",{textContent:"Choose a Year"}));if(isB)pop.append(B("all",!F.y,"All Dates","",()=>set("","")));
+      [...new Set(base.map(yr))].sort().reverse().forEach(x=>g.append(B("",F.y===x,x,N(base.filter(r=>yr(r)===x).length).toLowerCase(),()=>set(x,"",isB))))}
     else{head.append(B("bk",false,"← Years","",()=>draw("")),el("b",{textContent:y}));
       pop.append(el("div",{className:"svc-pop-two"},B("all",!F.y,"All Dates","",()=>set("","")),B("all",F.y===y&&!F.m,"All "+y,"",()=>set(y,""))));
       MONTHS.forEach((x,i)=>{const k=pad(i+1),n=base.filter(r=>yr(r)===y&&mo(r)===k).length;g.append(B("",F.y===y&&F.m===k,x.slice(0,3),n?N(n).toLowerCase():"—",()=>set(y,k),!n))})}
@@ -2539,34 +2544,25 @@ function renderDocBrowse(kind,arc){
   btn.onclick=e=>{e.stopPropagation();if(!pop.hidden){pop.hidden=true;btn.setAttribute("aria-expanded","false")}else show()};pop.onclick=e=>e.stopPropagation();
   const bar=el("div",{className:"svc-filters"},dp);
   const drop=(label,first,key,get)=>{const c=new Map();all.forEach(r=>{const v=get(r);if(v)c.set(v,(c.get(v)||0)+1)});if(!c.size)return;
-    const q=el("select",{},el("option",{value:"",textContent:first}),...[...c].map(([v,n])=>el("option",{value:v,textContent:v+" ("+n+")"})));q.value=F[key];q.onchange=()=>{F[key]=q.value;F.n=8;again()};bar.append(el("label",{},label,q))};
+    const q=el("select",{},el("option",{value:"",textContent:first}),...[...c].map(([v,n])=>el("option",{value:v,textContent:v+" ("+n+")"})));q.value=F[key];q.onchange=()=>{F[key]=q.value;F.n=6;again()};bar.append(el("label",{},label,q))};
   if(isB){drop("Speaker","All Speakers","by",spk);drop("Special Day","All Bulletins","t",day)}
   arc.append(bar);if(docPopOpen===kind){docPopOpen="";show()}
-  const list=base.filter(r=>(!F.y||yr(r)===F.y)&&(!F.m||mo(r)===F.m));
-  if(F.y||F.by||F.t){const c=el("button",{type:"button",textContent:isB?"Show All Bulletins":"Show All Newsletters"});c.onclick=()=>{Object.assign(F,{y:"",m:"",by:"",t:"",n:isB?8:12});again()};
-    arc.append(el("p",{className:"svc-count"},(isB?N(list.length).toLowerCase():N(list.length).toLowerCase())+(F.by?" with "+F.by:"")+(F.t?(F.by?", ":" for ")+F.t:"")+(F.y?" in "+when:"")+".",c))}
-  const ul=el("ul",{className:"svc-list"});let h="";const max=F.m?list.length:F.n,gk=r=>isB?r[0].d.slice(0,7):yr(r);
-  if(!list.length)ul.append(el("li",{className:"meta",style:"padding:16px 18px",textContent:"Nothing matches. Try another date"+(isB?", speaker or special day.":".")}));
-  list.slice(0,max).forEach(r=>{const [it,i]=r,k=gk(r),m=it.d.slice(0,7),s=it.s||{};
-    if(k!==h){h=k;ul.append(el("li",{className:"svc-mh"},isB?mon(k)+" "+k.slice(0,4):k,el("span",{textContent:N(list.filter(x=>gk(x)===k).length)})))}
-    const chip=el("span",{className:"svc-date"},el("small",{textContent:mon(m).slice(0,3)}));
-    if(isB)chip.append(el("b",{textContent:String(+it.d.slice(8,10))}));chip.append(el("small",{textContent:m.slice(0,4)}));if(!isB)chip.classList.add("mo");
-    const body=el("span",{className:"svc-body"});if(it.t)body.append(el("span",{className:"now",textContent:it.t}));
-    body.append(el("span",{className:"t",textContent:docTitle(kind,isB?{d:it.d}:it)}));
-    const sub=isB?[s.title?"“"+s.title+"”":"",s.by].filter(Boolean).join(" · "):"";if(sub)body.append(el("span",{className:"m",textContent:sub}));
-    const side=el("span",{className:"svc-side"});side.innerHTML=PDF;side.prepend("PDF ");
-    const a=el("a",{className:"svc-hit",href:docHref(it)||"#"+kind,target:"_blank",rel:"noopener"});a.setAttribute("aria-label","Open the "+docTitle(kind,isB?{d:it.d}:it)+" "+KINDS[kind].one+" (PDF)");
-    const li=el("li",{},a,el("div",{className:"svc-item pdf"},chip,body,side));
-    if(canEditFlag){const eb=el("button",{type:"button",className:"btn ghost small svc-ed",textContent:"Edit"});eb.onclick=()=>openDoc(kind,i);li.classList.add("has-ed");li.append(eb)}
-    ul.append(li)});
-  arc.append(ul);
-  if(list.length>max){const b=el("button",{type:"button",className:"btn ghost small",style:"justify-self:start",textContent:"Show More ("+(list.length-max)+" Earlier)"});b.onclick=()=>{F.n+=12;again()};arc.append(b)}
+  /* the four in Most Recent aren't repeated until someone picks something */
+  const list=(isB&&!filtered&&!noRec?base.slice(RECENT):base).filter(r=>(!F.y||yr(r)===F.y)&&(!F.m||mo(r)===F.m));
+  if(filtered){const c=el("button",{type:"button",textContent:"Show All Bulletins"});c.onclick=()=>{Object.assign(F,{y:"",m:"",by:"",t:"",n:3});again()};
+    arc.append(el("p",{className:"svc-count"},N(list.length).toLowerCase()+(F.by?" with "+F.by:"")+(F.t?(F.by?", ":" for ")+F.t:"")+(F.y?" in "+when:"")+".",c));
+    if(!list.length)arc.append(el("p",{className:"meta",textContent:"No bulletins match. Try another date, speaker or special day."}))}
+  const G=new Map();list.forEach(r=>{const k=isB?r[0].d.slice(0,7):yr(r);if(!G.has(k))G.set(k,[]);G.get(k).push(r)});
+  [...G].slice(0,isB?F.n:1).forEach(([k,rs])=>{const ul=el("ul",{className:"doclist"});rs.forEach(([it,i])=>ul.append(docLi(kind,it,i)));
+    arc.append(el("section",{className:"doc-mon"},el("h3",{},isB?MONTHS[+k.slice(5,7)-1]+" "+k.slice(0,4):k,el("span",{textContent:N(rs.length)})),ul))});
+  if(isB&&G.size>F.n){const b=el("button",{type:"button",className:"btn ghost small",style:"justify-self:start",textContent:"Show Earlier Months"});b.onclick=()=>{F.n+=6;again()};arc.append(b)}
 }
 function closeDocPop(){document.querySelectorAll("#bulletinArchive .svc-pop:not([hidden]),#newsArchive .svc-pop:not([hidden])").forEach(p=>{p.hidden=true;p.previousElementSibling.setAttribute("aria-expanded","false")})}
 document.addEventListener("click",closeDocPop);document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDocPop()});addEventListener("hashchange",closeDocPop);
 function renderArchive(kind){
-  const cfg=ARCH[kind],arc=$(cfg.box);arc.replaceChildren();arc.classList.toggle("browse",window.__svcOpt==="c");
-  if(window.__svcOpt==="c"){renderDocBrowse(kind,arc);return}
+  const cfg=ARCH[kind],arc=$(cfg.box);arc.replaceChildren();arc.classList.toggle("browse",!!window.__svcOpt);
+  {const u=$(KINDS[kind].list),h=window.__svcOpt==="d";u.hidden=h;u.previousElementSibling.hidden=h;arc.style.marginTop=h?"0":""}
+  if(window.__svcOpt){renderDocBrowse(kind,arc);return}
   const rest=(state[kind]||[]).map((it,i)=>[it,i]).slice(RECENT);
   arc.hidden=!rest.length;if(!rest.length)return;
   arc.append(el("h2",{className:"arch-h",textContent:cfg.title}));
@@ -4379,8 +4375,8 @@ const latestSvc=()=>SERVICES.find(validSvc)||null;
 const fmtDur=d=>{d=Math.round((+d||0)/60);return d<60?d+" min":Math.floor(d/60)+" hr"+(d%60?" "+(d%60)+" min":"")};
 const PLAY_ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>';
 /* how Earlier Services is browsed: "a" folding years and months, "b" Year and Month dropdowns, "c" the date dropdown sets the list, "" as before */
-var svcOpt=window.__svcOpt||"",svY="",svM="",svOpen=null;
-window.__svcSet=o=>{svcOpt=window.__svcOpt=o;renderDocs();svcClear();closeDp();renderServices()};
+var svcOpt=window.__svcOpt?"c":"",svY="",svM="",svOpen=null;
+window.__svcSet=o=>{window.__svcOpt=o;svcOpt=o?"c":"";renderDocs();svcClear();closeDp();renderServices()};
 function svcClear(){svY="";svM="";svOpen=null;$("svcBy").value="";$("svcDay").value="";svcLimit=8}
 const svcMon=k=>MONTHS[+k.slice(5,7)-1],svcN=n=>n+(n===1?" Service":" Services");
 const svcWhen=()=>svM?MONTHS[+svM-1]+" "+svY:svY;
