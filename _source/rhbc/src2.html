@@ -4192,7 +4192,7 @@ function curSermon(t){
   return b&&(b.s&&(b.s.title||b.s.scr||b.s.by)||b.t)?b:null;
 }
 /* under a Scripture box: the bubbles visitors will get, and a note about anything that won't open */
-const SCR_TIP=["Different books, use “;”: 1 Kings 1:1–4; Luke 1:30–33","Same book, use “,”: 1 Kings 1:1–4, 6–10, 2:1–4"];
+const SCR_TIP=["Different Books (;): 1 Kings 1:1–4; Luke 1:30–33","Same Book (,): 1 Kings 1:1–4, 6–10, 2:1–4"];
 function scrCheck(id){const box=$(id+"-chk"),v=$(id).value.trim();box.dataset.v=v;if(!v){box.replaceChildren(...SCR_TIP.map(t=>el("span",{className:"tip",textContent:t})));return}
   const ps=scrParts(v),refs=ps.filter(x=>x.ref),odd=ps.filter(x=>!x.ref);box.replaceChildren();
   if(refs.length)box.append(refs.length>1?"Bubbles:":"Bubble:",...refs.map(r=>el("b",{textContent:r.ref})));
