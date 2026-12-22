@@ -345,6 +345,8 @@ a.card:hover{border-color:var(--muted)}
 .bel-group .bref[aria-expanded="true"]{background:var(--brand-hi);color:var(--surface);border-color:var(--brand-hi)}
 .vpop{position:absolute;z-index:25;width:min(380px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--brand-hi);border-radius:10px;box-shadow:0 12px 32px rgb(0 0 0 / .18);padding:16px 18px 14px;display:grid;gap:8px}
 .vpop h4{margin:0;font:600 .8rem/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--brand-hi);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.vpop h4 b{font-weight:inherit}
+.vpop h4 i{font-style:normal;text-transform:none}
 .vpop h4.vnext{margin-top:8px;padding-top:14px;border-top:1px solid var(--line)}
 .vpop h4 span{color:var(--muted);letter-spacing:.06em}
 .vpop p{margin:0;font-family:var(--display);font-size:1.06rem;line-height:1.5}
@@ -3894,13 +3896,14 @@ async function passage(ref){
   function open(b,pin){clearTimeout(hideT);if(cur&&cur!==b)cur.setAttribute("aria-expanded","false");cur=b;pinned=pin;
     const ref=b.dataset.ref;
     /* several passages from one book: each gets its own title and starts on a new line */
-    const pr=parseRef(ref),many=pr&&pr.spans.length>1,ttl=k=>pr.name+" "+pr.spans[k].t;
-    const h=el("h4",{id:"vpopH"},many?ttl(0):ref,el("span",{textContent:"KJV"}));
+    const pr=parseRef(ref),many=pr&&pr.spans.length>1,ttl=k=>pr.name+" "+pr.spans[k].t,
+      low=t=>t.split(/(\d[a-d]\b)/).map(x=>/^\d[a-d]$/.test(x)?el("i",{textContent:x}):x); /* titles are in capitals, but 9b stays 9b */
+    const h=el("h4",{id:"vpopH"},el("b",{},...low(many?ttl(0):ref)),el("span",{textContent:"KJV"}));
     const p=el("p",{textContent:"Loading…"});
     const c=el("button",{type:"button",className:"vclose",textContent:"Close"});c.onclick=()=>{close();b.focus()};
     pop.replaceChildren(h,p,c);pop.hidden=false;b.setAttribute("aria-expanded","true");place(b);
     passage(ref).then(vs=>{if(cur!==b||p.parentNode!==pop)return; /* opened again since (hover, then click) */p.replaceChildren();let q=p,at=0;
-      vs.forEach(([n,t,k],i)=>{if(many&&k!==at){at=k;q=el("p");pop.insertBefore(el("h4",{className:"vnext",textContent:ttl(k)}),c);pop.insertBefore(q,c)}
+      vs.forEach(([n,t,k],i)=>{if(many&&k!==at){at=k;q=el("p");pop.insertBefore(el("h4",{className:"vnext"},el("b",{},...low(ttl(k)))),c);pop.insertBefore(q,c)}
         if(vs.length>1)q.append(el("sup",{textContent:n}));q.append(t+(i<vs.length-1?" ":""))});place(b)},
       ()=>{if(cur===b){p.textContent="This passage couldn’t be loaded right now.";place(b)}})}
   function close(){pop.hidden=true;pinned=false;if(cur)cur.setAttribute("aria-expanded","false");cur=null}
