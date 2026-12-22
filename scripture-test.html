@@ -2192,7 +2192,7 @@ body.srch-open{overflow:hidden}
     <form id="svForm" class="form" novalidate>
       <label class="full">Special day <span class="hint">Optional, e.g. “Revival” or “Senior Adults Sunday”</span><input id="sv-t" maxlength="80"></label>
       <label class="full">Sermon title<input id="sv-title" maxlength="200"></label>
-      <label class="full">Scripture<input id="sv-scr" maxlength="160" placeholder="1 Kings 1:1–4; Luke 1:30–33"><span class="hint scr-chk" id="sv-scr-chk" aria-live="polite"></span></label>
+      <label class="full">Scripture<input id="sv-scr" maxlength="160" placeholder="Acts 1:1–4; John 3:1"><span class="hint scr-chk" id="sv-scr-chk" aria-live="polite"></span></label>
       <label>Speaker<input id="sv-by" maxlength="80" list="sv-by-list" placeholder="Pastor Trey Rogers"><datalist id="sv-by-list"></datalist></label>
       <p class="hint full" id="sv-hint">Details from that Sunday’s bulletin fill in on their own. Anything you change here is shown instead.</p>
       <div class="dialog-actions full">
@@ -2339,7 +2339,7 @@ body.srch-open{overflow:hidden}
         <p class="hint" id="d-s-hint">Filled in from the PDF when you upload it. Check it, or type it in.</p>
         <button class="btn ghost small" type="button" id="d-read" style="justify-self:start">Read From PDF</button>
         <label>Sermon Title<input id="d-s-title" maxlength="200"></label>
-        <label>Scripture<input id="d-s-scr" maxlength="160" placeholder="1 Kings 1:1–4; Luke 1:30–33"><span class="hint scr-chk" id="d-s-scr-chk" aria-live="polite"></span></label>
+        <label>Scripture<input id="d-s-scr" maxlength="160" placeholder="Acts 1:1–4; John 3:1"><span class="hint scr-chk" id="d-s-scr-chk" aria-live="polite"></span></label>
         <label>Preacher or Speaker<input id="d-s-by" maxlength="80" placeholder="Pastor Trey Rogers"></label>
         <label>Sermon Series <span class="hint">Optional</span><input id="d-s-series" maxlength="200"></label>
       </fieldset>
@@ -4217,7 +4217,7 @@ function curSermon(t){
   return b&&(b.s&&(b.s.title||b.s.scr||b.s.by)||b.t)?b:null;
 }
 /* under a Scripture box: the bubbles visitors will get, and a note about anything that won't open */
-const SCR_TIP=["Different Books (;): 1 Kings 1:1–4; Luke 1:30–33","Same Book (,): 1 Kings 1:1–4, 6–10, 2:1–4"];
+const SCR_TIP=["Different Books (;): Acts 1:1–4; John 3:1","Same Book (,): Acts 1:1–4, 6–8, 2:1"];
 function scrCheck(id){const box=$(id+"-chk"),v=$(id).value.trim();box.dataset.v=v;if(!v){box.replaceChildren(...SCR_TIP.map(t=>el("span",{className:"tip",textContent:t})));return}
   const ps=scrParts(v),refs=ps.filter(x=>x.ref),odd=ps.filter(x=>!x.ref);box.replaceChildren();
   if(refs.length)box.append(refs.length>1?"Bubbles:":"Bubble:",...refs.map(r=>el("b",{textContent:r.ref})));
