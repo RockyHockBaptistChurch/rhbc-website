@@ -34,6 +34,8 @@ python3 tabc.py      # builds must be in ../out first
 python3 tseries.py   # Worship Services: sermon series, By Series and Year, part numbers, evening details
 ```
 
+`node _source/tests/tscr.mjs` (from the repository root) checks how Scripture references are read, typed or from a bulletin PDF, and which verses each bubble opens.
+
 `tbanner.py` checks the Special Service Banner (first run `python3 tests/make_banner_test.py out/index.html out/banner-test.html` from `_source`).
 
 `tseries.py` and `tsearch.py` need the recordings in the build folder: copy `data/services.json` and `data/evenings.json` into `out/data` first (the build doesn't copy them).
