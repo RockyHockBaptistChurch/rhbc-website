@@ -505,6 +505,9 @@ a.card:hover{border-color:var(--muted)}
 .doc-mon h3 span{font-size:.82rem;font-weight:400;color:var(--muted)}
 .doc-mon .doclist{grid-template-columns:repeat(2,minmax(0,1fr))}
 .doc-mon .doclist a{background:var(--bg)}
+/* boxes in a group are all the size of the tallest one */
+.doc-mon .doclist,#bulletinList,#newsList{grid-auto-rows:1fr}
+.doc-mon .doclist li,#bulletinList li,#newsList li{grid-template-rows:minmax(0,1fr)}
 #newsArchive .doc-mon .doclist{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:640px){.doc-mon .doclist{grid-template-columns:1fr}#newsArchive .doc-mon .doclist{grid-template-columns:1fr 1fr}}
 .svc-pop-two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -1129,9 +1132,9 @@ body.srch-open{overflow:hidden}
 
 <div id="testBanner" style="background:#D4A017;color:#1d1b1f;font:14px/1.45 system-ui,sans-serif;padding:10px 14px;text-align:center"><b>TEST SITE · Browse by Date</b> · Save Changes is turned off here.
 <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center"><a href="#worship" style="color:#1d1b1f;font-weight:600">Worship Services</a><a href="#bulletins" style="color:#1d1b1f;font-weight:600">Bulletins</a><a href="#newsletters" style="color:#1d1b1f;font-weight:600">Newsletters</a>
-<label style="display:inline-flex;gap:6px;align-items:center">Show <select id="svOpt" style="font:inherit;padding:4px 6px;border-radius:5px;border:1px solid #8a6a0a;background:#fff;color:#1d1b1f"><option value="c">New Design</option><option value="d">Suggestion: No Most Recent</option><option value="">Today (Live Site)</option></select></label></div></div><style>@media print{#testBanner{display:none!important}}</style>
-<script>(function(){var o="c";try{var k=localStorage.getItem("rhbc-svtest4");if(k!==null)o=k}catch(e){}window.__svcOpt=o;var s=document.getElementById("svOpt");s.value=o;
-s.onchange=function(){try{localStorage.setItem("rhbc-svtest4",s.value)}catch(e){}window.__svcSet(s.value)}})();</script>
+<label style="display:inline-flex;gap:6px;align-items:center">Show <select id="svOpt" style="font:inherit;padding:4px 6px;border-radius:5px;border:1px solid #8a6a0a;background:#fff;color:#1d1b1f"><option value="c">New Design</option><option value="">Today (Live Site)</option></select></label></div></div><style>@media print{#testBanner{display:none!important}}</style>
+<script>(function(){var o="c";try{var k=localStorage.getItem("rhbc-svtest5");if(k!==null)o=k}catch(e){}window.__svcOpt=o;var s=document.getElementById("svOpt");s.value=o;
+s.onchange=function(){try{localStorage.setItem("rhbc-svtest5",s.value)}catch(e){}window.__svcSet(s.value)}})();</script>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Rocky Hock Baptist Church home">
@@ -1928,9 +1931,9 @@ s.onchange=function(){try{localStorage.setItem("rhbc-svtest4",s.value)}catch(e){
       <button class="btn ghost small" type="button" id="svcMore" hidden>Show More</button>
     </section>
     <div class="linkrow">
-      <a class="btn primary" href="https://www.youtube.com/channel/UCNcU2BuMTbw6eIVW7TTb0tQ" target="_blank" rel="noopener">Watch on YouTube</a>
+      <a class="btn primary" href="https://vimeo.com/user43232863" target="_blank" rel="noopener">Watch on Vimeo</a>
       <a class="btn ghost" href="https://www.facebook.com/pages/Rocky-Hock-Baptist-Church/247245175582" target="_blank" rel="noopener">Facebook</a>
-      <a class="btn ghost" href="https://vimeo.com/user43232863" target="_blank" rel="noopener">Vimeo</a>
+      <a class="btn ghost" href="https://www.youtube.com/channel/UCNcU2BuMTbw6eIVW7TTb0tQ" target="_blank" rel="noopener">YouTube</a>
     </div>
     <p>Past services are also posted on our channels after each Sunday. Homebound members can also request DVDs of services through the church office.</p>
     <div class="linkrow"><a class="btn ghost" href="#bulletins">This Week’s Bulletin</a></div>
@@ -2548,22 +2551,22 @@ const RECENT=4;
 const ARCH={bulletins:{box:"bulletinArchive",noun:"bulletin",title:"Earlier Bulletins",byMonth:true},newsletters:{box:"newsArchive",noun:"newsletter",title:"Earlier Newsletters",byMonth:false}};
 /* Bulletins: a date dropdown (year, then month), speaker and special day, over small boxes grouped by month.
    Newsletters: a year dropdown, over that year's boxes only */
-var docF={bulletins:{y:"",m:"",by:"",t:"",n:3},newsletters:{y:""}},docPopOpen="";
+var docF={bulletins:{y:"",m:"",by:"",t:"",n:3},newsletters:{y:"",all:false}},docPopOpen="";
 function renderDocBrowse(kind,arc){
   const F=docF[kind],isB=kind==="bulletins",noRec=window.__svcOpt==="d",N=n=>n+(isB?" Bulletin":" Issue")+(n===1?"":"s"),again=()=>renderArchive(kind);
   const all=(state[kind]||[]).map((it,i)=>[it,i]).filter(r=>r[0].d);arc.hidden=!all.length;if(!all.length)return;
   const spk=r=>(r[0].s&&r[0].s.by)||"",day=r=>r[0].t?spGroup(r[0].t):"",yr=r=>r[0].d.slice(0,4),mo=r=>r[0].d.slice(5,7);
-  if(!isB&&!all.some(r=>yr(r)===F.y))F.y=yr(all[0]);
+  if(!isB&&!F.all&&!all.some(r=>yr(r)===F.y))F.y=yr(all[0]);
   const base=isB?all.filter(r=>(!F.by||spk(r)===F.by)&&(!F.t||day(r)===F.t)):all;
   const when=F.m?MONTHS[+F.m-1]+" "+F.y:F.y,filtered=isB&&(F.y||F.by||F.t);
   if(!noRec)arc.append(el("h2",{className:"arch-h",textContent:isB?(filtered?"Bulletins":"Earlier Bulletins"):"Newsletters by Year"}));
   const dp=el("div",{className:"svc-dp"}),btn=el("button",{type:"button",className:"svc-dpbtn",textContent:when||"All Dates"}),pop=el("div",{className:"svc-pop",hidden:true});
   const lab=isB?"Date of Bulletin":"Year";btn.setAttribute("aria-label",lab+": "+btn.textContent);btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-expanded","false");pop.setAttribute("role","dialog");pop.setAttribute("aria-label",isB?"Choose a date":"Choose a year");
   dp.append(el("span",{className:"svc-lab",textContent:lab}),btn,pop);
-  const set=(y,m,keep)=>{F.y=y;F.m=m;F.n=y?6:3;docPopOpen=keep?kind:"";again();const b=$(ARCH[kind].box).querySelector(".svc-dpbtn");if(b&&!keep)b.focus({preventScroll:true})};
+  const set=(y,m,keep)=>{F.y=y;F.m=m;F.all=!y;F.n=y?6:3;docPopOpen=keep?kind:"";again();const b=$(ARCH[kind].box).querySelector(".svc-dpbtn");if(b&&!keep)b.focus({preventScroll:true})};
   const B=(cls,on,t,sub,fn,off)=>{const b=el("button",{type:"button",className:cls+(on?" on":""),disabled:!!off},el("span",{textContent:t}));if(sub)b.append(el("small",{textContent:sub}));b.onclick=e=>{e.stopPropagation();fn()};return b};
   const draw=y=>{const head=el("div",{className:"svc-pop-head"}),g=el("div",{className:"svc-pop-grid"});pop.replaceChildren(head);
-    if(!y||!isB){head.append(el("b",{textContent:"Choose a Year"}));if(isB)pop.append(B("all",!F.y,"All Dates","",()=>set("","")));
+    if(!y||!isB){head.append(el("b",{textContent:"Choose a Year"}));pop.append(B("all",!F.y,"All Dates","",()=>set("","")));
       [...new Set(base.map(yr))].sort().reverse().forEach(x=>g.append(B("",F.y===x,x,N(base.filter(r=>yr(r)===x).length).toLowerCase(),()=>set(x,"",isB))))}
     else{head.append(B("bk",false,"← Years","",()=>draw("")),el("b",{textContent:y}));
       pop.append(el("div",{className:"svc-pop-two"},B("all",!F.y,"All Dates","",()=>set("","")),B("all",F.y===y&&!F.m,"All "+y,"",()=>set(y,""))));
@@ -2582,7 +2585,7 @@ function renderDocBrowse(kind,arc){
     arc.append(el("p",{className:"svc-count"},N(list.length).toLowerCase()+(F.by?" with "+F.by:"")+(F.t?(F.by?", ":" for ")+F.t:"")+(F.y?" in "+when:"")+".",c));
     if(!list.length)arc.append(el("p",{className:"meta",textContent:"No bulletins match. Try another date, speaker or special day."}))}
   const G=new Map();list.forEach(r=>{const k=isB?r[0].d.slice(0,7):yr(r);if(!G.has(k))G.set(k,[]);G.get(k).push(r)});
-  [...G].slice(0,isB?F.n:1).forEach(([k,rs])=>{const ul=el("ul",{className:"doclist"});rs.forEach(([it,i])=>ul.append(docLi(kind,it,i)));
+  [...G].slice(0,isB?F.n:G.size).forEach(([k,rs])=>{const ul=el("ul",{className:"doclist"});rs.forEach(([it,i])=>ul.append(docLi(kind,it,i)));
     arc.append(el("section",{className:"doc-mon"},el("h3",{},isB?MONTHS[+k.slice(5,7)-1]+" "+k.slice(0,4):k,el("span",{textContent:N(rs.length)})),ul))});
   if(isB&&G.size>F.n){const b=el("button",{type:"button",className:"btn ghost small",style:"justify-self:start",textContent:"Show Earlier Months"});b.onclick=()=>{F.n+=6;again()};arc.append(b)}
 }
