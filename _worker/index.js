@@ -13,8 +13,8 @@
 //   STAFF_NAMES   variable  optional, names for emails not on the Our Staff page:
 //                           {"someone@example.com": "Their Name"}
 //   COPY_UPLOADS_TO_GITHUB  "yes" (in wrangler.jsonc) also saves new bulletin and newsletter PDFs to GitHub
-//                           (a backup, and the evening details read them there); gallery photos never are
-//                           until GitHub Pages is turned off; "no" = R2 only.
+//                           (a backup, and the evening details read them there); gallery photos never are.
+//                           Keep "yes"; "no" = R2 only.
 
 import { describeChanges, commitMessage } from "./changes.js";
 import { route, finish, notFound } from "./domain.js";

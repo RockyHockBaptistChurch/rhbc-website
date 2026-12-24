@@ -23,8 +23,8 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Read recordings from Vimeo
@@ -33,8 +33,8 @@ jobs:
           VIMEO_DEBUG: ${{ github.event.inputs.debug }}
         run: python .github/scripts/vimeo_services.py
       # evening and weekday recordings: the event and speaker from that week's bulletin (data/evenings.json).
-      # Reads the bulletin PDFs in the repository; after launch, when the PDFs live only in R2, this step must
-      # download that week's bulletin from R2 first. A failure here never stops the recordings from updating.
+      # Reads the bulletin PDFs in the repository, which are kept there on purpose (as well as in R2).
+      # A failure here never stops the recordings from updating.
       - name: Add evening details from the bulletins
         continue-on-error: true
         run: |
