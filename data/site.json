@@ -631,19 +631,19 @@
    ]
   },
   {
+   "id": "e20261225office",
+   "title": "Church Office Closed Today",
+   "date": "2026-12-25",
+   "cats": [],
+   "auds": [
+    "all"
+   ],
    "cat": "",
    "start": "",
    "end": "",
    "loc": "",
    "desc": "The Church Office will be closed on Thursday & Friday, December 24th & 25th for the Christmas holiday.",
-   "url": "",
-   "id": "e20261225office",
-   "title": "Church Office Closed",
-   "date": "2026-12-25",
-   "cats": [],
-   "auds": [
-    "all"
-   ]
+   "url": ""
   },
   {
    "cat": "prayer",
