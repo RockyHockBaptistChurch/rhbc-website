@@ -995,7 +995,22 @@ button.rm-bk:hover,button.rm-li:hover{border-color:var(--brand-hi)}
 .rm-man{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .rm-man .full{grid-column:1/-1}.rm-chk{display:flex;flex-wrap:wrap;gap:8px 18px}.rm-chk label{display:flex;align-items:center;gap:8px}
 .rm-lock{margin-left:6px}
-@media (max-width:700px){.rm-bar h2{flex-basis:100%;font-size:1.2rem}.rm-bar .seg{flex:1}.rm-pick label{flex:1 1 140px}}
+.rm-mo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line)}
+.rm-mo .dw{background:var(--wash);text-align:center;font-size:.8rem;font-weight:600;color:var(--muted);padding:7px 2px}
+.rm-mo .dc{background:var(--surface);min-height:104px;padding:5px;min-width:0}
+.rm-mo .dc.out{background:var(--bg)}
+.rm-dn{border:0;background:none;color:inherit;font:600 .85rem/1 var(--body);min-width:26px;height:26px;border-radius:50%;cursor:pointer;padding:0 4px;margin-bottom:3px}
+.rm-dn:hover{background:var(--wash)}
+.today>.rm-dn{background:#8C1007;color:#fff}
+.rm-mo .rm-li{padding:4px 6px;font-size:.78rem;margin-bottom:3px}.rm-mo .rm-li small{font-size:.73rem;color:var(--ink);opacity:.8}
+.rm-mt{border:0;background:var(--surface);color:var(--ink);min-height:52px;padding:5px 0;display:grid;justify-items:center;align-content:start;gap:5px;font:600 .9rem/1 var(--body);cursor:pointer;min-width:0}
+.rm-mt b{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;font-weight:600}
+.rm-mt.today b{background:#8C1007;color:#fff}
+.rm-mt.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.rm-mt span{display:flex;gap:3px}.rm-mt i{width:7px;height:7px;border-radius:50%;background:var(--rl)}
+.rm-pop{position:fixed;z-index:25;width:min(300px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:12px 14px;font-size:.88rem;line-height:1.4;pointer-events:none;display:grid;gap:4px}
+.rm-pop b{font-size:.98rem}.rm-pop p{margin:0;color:var(--muted);white-space:pre-line}.rm-pop p.w{color:var(--ink)}
+@media (max-width:700px){.rm-bar .seg button{padding:9px 6px}.rm-bar h2{flex-basis:100%;font-size:1.2rem}.rm-bar .seg{flex:1}.rm-pick label{flex:1 1 140px}}
 @media (max-width:480px){.rm-opts{grid-template-columns:1fr}}
 
 /* Print Schedule */
@@ -2814,29 +2829,45 @@ function rmConflicts(k,rec,skipId,cancels){const span=rmSpan(rec),mine=rmSpread(
     .map(b=>({b,rooms:mine.filter(i=>rmSpread(b.rooms).includes(i))})).filter(x=>x.rooms.length)}
 
 var rmMode="day",rmSel="",rmDate="";
-try{const v=localStorage.getItem("rhbc-rmview");if(v==="week"||v==="day")rmMode=v}catch(e){}
+try{const v=localStorage.getItem("rhbc-rmview");if(v==="week"||v==="day"||v==="month")rmMode=v}catch(e){}
 function rmPicked(){const L=rmList();return rmSel==="room"||rmSel==="resource"?L.filter(r=>r.kind===rmSel):rmSel?L.filter(r=>r.id===rmSel):L}
 function rmNode(tag,b,cls,...kids){const can=STAFF_VIEW()&&b.id&&(b.kind==="rs"||state.events.some(e=>e.id===b.id));const n=el(can?"button":tag,{className:cls+" rk-"+b.kind},...kids);
-  if(can){n.type="button";n.onclick=()=>openEvent(b.id);n.setAttribute("aria-label","Edit "+b.title+", "+rmWhen(b))}return n}
+  if(can){n.type="button";n.onclick=()=>{rmPopHide();openEvent(b.id)};n.setAttribute("aria-label","Edit "+b.title+", "+rmWhen(b)+", "+rmHeld(b))}
+  else{n.tabIndex=0;n.addEventListener("click",()=>rmPopShow(n,b))}
+  n.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")rmPopShow(n,b)});n.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")rmPopHide()});
+  n.addEventListener("focus",()=>{if(n.matches(":focus-visible"))rmPopShow(n,b)});n.addEventListener("blur",rmPopHide);return n}
+/* details for one booking; a private one gives visitors nothing beyond the time and room */
+function rmPopHide(){const p=$("rmPop");if(p)p.remove()}
+function rmPopShow(n,b){rmPopHide();const open=b.kind!=="rs"||STAFF_VIEW(),x=b.src||{},desc=open?(x.desc||x.note||"").trim():"",place=open?x.place||"":"";
+  const inside=rmSpread(b.rooms).filter(i=>!b.rooms.includes(i)&&!(rmById(i)||{}).off);
+  const p=el("div",{id:"rmPop",className:"rm-pop"},el("b",{textContent:(b.kind==="rs"&&open?"🔒 ":"")+rmTitle(b)}),el("p",{className:"w",textContent:rmWhen(b)}),el("p",{className:"w",textContent:rmHeld(b)+(inside.length?" (includes "+rmNames(inside)+")":"")}));
+  if(place)p.append(el("p",{textContent:"Going to: "+place}));if(desc)p.append(el("p",{textContent:desc.length>220?desc.slice(0,217).trimEnd()+"…":desc}));
+  if(b.kind==="rs"&&open)p.append(el("p",{textContent:"The public sees only “Reserved”."}));
+  p.setAttribute("role","status");document.body.append(p);p._n=n;rmPopPlace(p,n)}
+function rmPopPlace(p,n){const a=n.getBoundingClientRect(),h=p.offsetHeight,w=p.offsetWidth;
+  p.style.left=Math.max(12,Math.min(a.left,innerWidth-w-12))+"px";p.style.top=(a.bottom+h+10<innerHeight?a.bottom+6:Math.max(8,a.top-h-6))+"px"}
+window.addEventListener("scroll",()=>{const p=$("rmPop");if(!p)return;const n=p._n;if(n.isConnected&&(n.matches(":hover")||n.matches(":focus-visible")))rmPopPlace(p,n);else rmPopHide()},{passive:true});window.addEventListener("hashchange",rmPopHide);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")rmPopHide()});
+document.addEventListener("pointerdown",e=>{if(!e.target.closest(".rm-li,.rm-bk"))rmPopHide()});
 const rmText=b=>(b.kind==="rs"&&STAFF_VIEW()?"🔒 ":"")+(b.part?b.part+": ":"")+rmTitle(b);
-function renderRooms(){const box=$("rmBody");if(!box)return;document.querySelectorAll(".rm-manage").forEach(b=>b.hidden=!STAFF_VIEW());if(!rmDate)rmDate=TODAY;if(rmSel&&!["room","resource"].includes(rmSel)&&!rmList().some(r=>r.id===rmSel))rmSel="";
-  const phone=matchMedia("(max-width:700px)").matches,go=n=>{const d=fromKey(rmDate);d.setDate(d.getDate()+n);rmDate=keyOf(d);renderRooms()};
+function renderRooms(){const box=$("rmBody");if(!box)return;rmPopHide();document.querySelectorAll(".rm-manage").forEach(b=>b.hidden=!STAFF_VIEW());if(!rmDate)rmDate=TODAY;if(rmSel&&!["room","resource"].includes(rmSel)&&!rmList().some(r=>r.id===rmSel))rmSel="";
+  const phone=matchMedia("(max-width:700px)").matches,go=n=>{const d=fromKey(rmDate);if(rmMode==="month"){const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+Math.sign(n));d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}else d.setDate(d.getDate()+n);rmDate=keyOf(d);renderRooms()};
   const wk0=fromKey(rmDate);wk0.setDate(wk0.getDate()-wk0.getDay());const days=[...Array(7)].map((_,i)=>{const d=new Date(wk0);d.setDate(d.getDate()+i);return keyOf(d)});
-  const nice=(k,o)=>fromKey(k).toLocaleDateString("en-US",o),head=rmMode==="day"?nice(rmDate,{weekday:phone?"short":"long",month:phone?"short":"long",day:"numeric",year:"numeric"}):nice(days[0],{month:"short",day:"numeric"})+" – "+nice(days[6],{month:"short",day:"numeric",year:"numeric"});
-  const seg=el("div",{className:"seg",role:"group",ariaLabel:"View"},...[["day","Day"],["week","Week"]].map(([v,t])=>{const b=el("button",{type:"button",textContent:t});b.setAttribute("aria-pressed",String(rmMode===v));b.onclick=()=>{rmMode=v;try{localStorage.setItem("rhbc-rmview",v)}catch(e){}renderRooms()};return b}));
+  const nice=(k,o)=>fromKey(k).toLocaleDateString("en-US",o),head=rmMode==="month"?nice(rmDate,{month:"long",year:"numeric"}):rmMode==="day"?nice(rmDate,{weekday:phone?"short":"long",month:phone?"short":"long",day:"numeric",year:"numeric"}):nice(days[0],{month:"short",day:"numeric"})+" – "+nice(days[6],{month:"short",day:"numeric",year:"numeric"});
+  const seg=el("div",{className:"seg",role:"group",ariaLabel:"View"},...[["month","Month"],["week","Week"],["day","Day"]].map(([v,t])=>{const b=el("button",{type:"button",textContent:t});b.setAttribute("aria-pressed",String(rmMode===v));b.onclick=()=>{rmMode=v;try{localStorage.setItem("rhbc-rmview",v)}catch(e){}renderRooms()};return b}));
   const arrow=(n,t,p)=>{const b=el("button",{type:"button",className:"iconbtn"});b.setAttribute("aria-label",t);b.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="'+p+'" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.onclick=()=>go(n);return b};
   const step=rmMode==="day"?1:7,bar=el("div",{className:"rm-bar"},el("h2",{textContent:head,ariaLive:"polite"}),seg,arrow(-step,"Previous","M10 3 5 8l5 5"),gBtn("Today","ghost small",()=>{rmDate=TODAY;renderRooms()}),arrow(step,"Next","m6 3 5 5-5 5"));
   const sel=el("select"),opt=(v,t)=>el("option",{value:v,textContent:t});sel.append(opt("","All Rooms & Resources"),opt("room","Rooms Only"),opt("resource","Resources Only"),...rmList().map(r=>opt(r.id,r.name)));sel.value=rmSel;sel.onchange=()=>{rmSel=sel.value;renderRooms()};
   const dt=el("input",{type:"date",value:rmDate});dt.onchange=()=>{if(/^\d{4}-\d{2}-\d{2}$/.test(dt.value)){rmDate=dt.value;renderRooms()}};
   const key=el("div",{className:"rm-key"},...[["ev","Church Event"],["rs","Reserved"],["sv","Regular Services"]].map(([k,t])=>el("span",{},el("i",{className:"rk-"+k}),t)));
-  box.replaceChildren(bar,el("div",{className:"rm-pick"},el("label",{},"Show",sel),el("label",{},"Go to Date",dt)),key,(rmMode==="day"?(phone?rmDayCards:rmDayGrid):(phone?rmWeekCards:rmWeekGrid))(days),
+  box.replaceChildren(bar,el("div",{className:"rm-pick"},el("label",{},"Show",sel),el("label",{},"Go to Date",dt)),key,(rmMode==="month"?(phone?rmMonthPhone:rmMonthGrid):rmMode==="day"?(phone?rmDayCards:rmDayGrid):(phone?rmWeekCards:rmWeekGrid))(days),
     STAFF_VIEW()?el("p",{className:"rm-ask",textContent:"Staff see the name of each private reservation, marked with a lock. The public sees only “Reserved”. Tap a booking to edit it."}):el("p",{className:"rm-ask"},"To reserve a room or vehicle, please ",el("a",{href:"#contact",textContent:"contact the church office"}),"."))}
 const rmGroups=(L,fn)=>{const out=[];for(const [kind,t] of [["room","Rooms"],["resource","Resources"]]){const g=L.filter(r=>r.kind===kind);if(g.length)out.push(...fn(g,t))}return out};
 function rmDayGrid(){const all=bookingsOn(rmDate),L=rmPicked();let a=7,z=22;all.forEach(b=>{if(!b.all){a=Math.min(a,Math.floor(b.s/60));z=Math.max(z,Math.ceil(b.e/60))}});
   const n=z-a,pc=m=>Math.max(0,Math.min(100,(m/60-a)/n*100)),hrs=el("div",{className:"rm-hrs"});for(let h=a+1;h<z;h++)hrs.append(el("span",{style:"left:"+(h-a)/n*100+"%",textContent:(h%12||12)+(h<12?" AM":" PM")}));
   const row=r=>{const trk=el("div",{className:"rm-trk",style:"--hn:"+n}),lanes=[];
     for(const b of rmFor(all,r.id)){let i=lanes.findIndex(e=>e<=b.s);if(i<0){i=lanes.length;lanes.push(0)}lanes[i]=b.e;const x=pc(b.s),t=rmText(b);
-      const nd=rmNode("div",b,"rm-bk",el("span",{textContent:t}));nd.style.cssText="left:calc("+x+"% + 2px);width:calc("+(pc(b.e)-x)+"% - 4px);top:"+(6+i*38)+"px";nd.title=t+" · "+rmWhen(b);trk.append(nd)}
+      const nd=rmNode("div",b,"rm-bk",el("span",{textContent:t}));nd.style.cssText="left:calc("+x+"% + 2px);width:calc("+(pc(b.e)-x)+"% - 4px);top:"+(6+i*38)+"px";trk.append(nd)}
     trk.style.minHeight=Math.max(1,lanes.length)*38+8+"px";
     return el("div",{className:"rm-row"},el("div",{className:"rm-nm"+(r.in&&!rmSel?" sub":"")},r.name),trk)};
   return el("div",{className:"rm-box"},el("div",{className:"rm-row"},el("div",{className:"rm-nm"}),hrs),...rmGroups(L,(g,t)=>[el("div",{className:"rm-sec",textContent:t}),...g.map(row)]))}
@@ -2844,13 +2875,22 @@ function rmDayCards(){const all=bookingsOn(rmDate);return el("div",{className:"r
   return el("div",{className:"rm-card"},el("h3",{},r.name),...(L.length?L.map(b=>rmNode("div",b,"rm-li",rmText(b),el("small",{textContent:rmWhen(b)}))):[el("p",{className:"rm-free",textContent:"Open All Day"})]))}))}
 function rmWeekGrid(days){const by=days.map(k=>bookingsOn(k)),L=rmPicked();
   const hd=el("tr",{},el("th"),...days.map(k=>{const b=el("button",{type:"button",textContent:DAYNAMES[fromKey(k).getDay()].slice(0,3)+" "+fromKey(k).getDate()});b.setAttribute("aria-label","Open "+longDate(k));b.onclick=()=>{rmDate=k;rmMode="day";renderRooms()};return el("th",{className:k===TODAY?"today":"",scope:"col"},b)}));
-  const row=r=>el("tr",{},el("th",{className:r.in&&!rmSel?"sub":"",scope:"row",textContent:r.name}),...by.map(a=>el("td",{},...rmFor(a,r.id).map(b=>{const n=b.hold&&!b.by.length?rmNode("div",b,"rm-li",el("small",{textContent:rmWhen(b)})):rmNode("div",b,"rm-li",rmText(b),el("small",{textContent:rmWhen(b)}));n.title=rmText(b);return n}))));
+  const row=r=>el("tr",{},el("th",{className:r.in&&!rmSel?"sub":"",scope:"row",textContent:r.name}),...by.map(a=>el("td",{},...rmFor(a,r.id).map(b=>{const n=b.hold&&!b.by.length?rmNode("div",b,"rm-li",el("small",{textContent:rmWhen(b)})):rmNode("div",b,"rm-li",rmText(b),el("small",{textContent:rmWhen(b)}));return n}))));
   const sec=t=>{const c=el("td",{className:"rm-sec",colSpan:8,textContent:t});return el("tr",{},c)};
   return el("div",{className:"rm-box rm-wk"},el("table",{},el("thead",{},hd),el("tbody",{},...rmGroups(L,(g,t)=>[sec(t),...g.map(row)]))))}
 const rmHeld=b=>{if(!b.hold)return rmNames(b.rooms);const all=rmList().filter(r=>r.kind==="room"),got=all.filter(r=>b.rooms.includes(r.id)),res=rmNames(b.rooms.filter(i=>rmById(i).kind==="resource"));return[got.length===all.length?"All Rooms":got.length>=all.length-3&&b.by.length?"All Other Rooms":rmNames(got.map(r=>r.id)),res].filter(Boolean).join(", ")};
-function rmWeekCards(days){const want=rmPicked().map(r=>r.id);return el("div",{className:"rm-cards"},...days.map(k=>{
-  const L=bookingsOn(k).filter(b=>want.some(i=>rmFor([b],i).length));
-  return el("div",{className:"rm-card"},el("h3",{},longDate(k),k===TODAY?el("small",{textContent:"Today"}):null),...(L.length?L.map(b=>rmNode("div",b,"rm-li",(b.kind==="rs"&&STAFF_VIEW()?"🔒 ":"")+rmTitle(b),el("small",{textContent:rmWhen(b)+" · "+rmHeld(b)}))):[el("p",{className:"rm-free",textContent:rmSel?"Open All Day":"Nothing Booked"})]))}))}
+const rmDayOf=k=>{const want=rmPicked().map(r=>r.id);return bookingsOn(k).filter(b=>want.some(i=>rmFor([b],i).length))};
+const rmDayCard=k=>{const L=rmDayOf(k);return el("div",{className:"rm-card"},el("h3",{},longDate(k),k===TODAY?el("small",{textContent:"Today"}):null),
+  ...(L.length?L.map(b=>rmNode("div",b,"rm-li",(b.kind==="rs"&&STAFF_VIEW()?"🔒 ":"")+rmTitle(b),el("small",{textContent:rmWhen(b)+" · "+rmHeld(b)}))):[el("p",{className:"rm-free",textContent:rmSel?"Open All Day":"Nothing Booked"})]))};
+function rmWeekCards(days){return el("div",{className:"rm-cards"},...days.map(rmDayCard))}
+/* Month: each box shows the time and what is booked, not the event; hovering shows the rest */
+function rmMonthCells(fn){const d=fromKey(rmDate),y=d.getFullYear(),m=d.getMonth(),lead=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),out=DAYNAMES.map(x=>el("div",{className:"dw",textContent:x.slice(0,3)}));
+  for(let i=0;i<Math.ceil((lead+n)/7)*7;i++){const q=i-lead+1;out.push(q<1||q>n?el("div",{className:"dc out"}):fn(keyOf(new Date(y,m,q)),q))}return out}
+function rmMonthGrid(){return el("div",{className:"rm-box rm-mo"},...rmMonthCells((k,q)=>{const b=el("button",{type:"button",className:"rm-dn",textContent:q});b.setAttribute("aria-label","Open "+longDate(k));b.onclick=()=>{rmDate=k;rmMode="day";renderRooms()};
+  return el("div",{className:"dc"+(k===TODAY?" today":"")},b,...rmDayOf(k).map(x=>rmNode("div",x,"rm-li",el("small",{textContent:rmWhen(x)}),rmHeld(x))))}))}
+function rmMonthPhone(){const g=el("div",{className:"rm-box rm-mo"},...rmMonthCells((k,q)=>{const L=rmDayOf(k),b=el("button",{type:"button",className:"rm-mt"+(k===TODAY?" today":"")+(k===rmDate?" sel":"")},el("b",{textContent:q}),el("span",{},...[...new Set(L.map(x=>x.kind))].map(x=>el("i",{className:"rk-"+x}))));
+    b.setAttribute("aria-label",longDate(k)+", "+(L.length?L.length+" booked":"nothing booked"));b.setAttribute("aria-pressed",String(k===rmDate));b.onclick=()=>{rmDate=k;renderRooms()};return b}));
+  return el("div",{className:"rm-cards"},g,rmDayCard(rmDate))}
 let canEditFlag=false;
 const activeNotices=()=>(state.notices||[]).filter(n=>n.text&&(!n.until||n.until>=TODAY));
 function paintNotice(){
