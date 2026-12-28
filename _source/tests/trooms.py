@@ -29,9 +29,9 @@ async def main():
       wed=await S('s.reserved.find(r=>r.title=="Sample Wedding").date');fun=await S('s.reserved.find(r=>/Funeral/.test(r.title)).date')
       await day(wed);t=await T();ok('Sample Wedding' in t and 'Sample Family Reunion' in t,'staff see names',t);await shot('staff-day',True)
       await day(fun);t=await T();ok(t.count('Sample Funeral Visitation')==3,'whole building books both rooms inside',t)
-      await day('2027-01-10');t=await T();ok(t.count('Sunday School & Morning Worship')==5 and t.count('Sunday Evening Activities')==5,'all five rooms held on Sunday, vehicles free',t)
-      await day('2027-01-06');t=await T();ok(t.count('Wednesday Night Activities')==5,'Wednesday held',t)
-      await day('2027-01-03');t=await T();ok(t.count('A Special Night of Prayer')==5 and 'Sunday Evening Activities' not in t,'replacing event takes over the hold',t)
+      await day('2027-01-10');t=await T();ok(t.count('Sunday School & Morning Worship')==10 and t.count('Sunday Evening Activities')==10,'all ten rooms held on Sunday, vehicles free',t)
+      await day('2027-01-06');t=await T();ok(t.count('Wednesday Night Activities')==10,'Wednesday held',t)
+      await day('2027-01-03');t=await T();ok(t.count('A Special Night of Prayer')==10 and 'Sunday Evening Activities' not in t,'replacing event takes over the hold',t)
       await day('2027-01-25');t=await T();ok("Deacon's Meeting" in t,'monthly meeting in Conference Room',t)
       await pg.click('#rmBody .seg button:nth-child(2)');await day(wed);await shot('staff-week',True);await pg.click('#rmBody .seg button:nth-child(1)')
       # add form
@@ -45,20 +45,25 @@ async def main():
       await pg.click('#pubNo');ok(await pg.is_checked('#f-priv'),'Keep It Private')
       await pg.click('#f-apply');await pg.wait_for_timeout(200);ok(await S('s.reserved.some(r=>r.title=="Jones Wedding")&&!s.events.some(r=>r.title=="Jones Wedding")'),'saved as private')
       # public weekly pickleball, no pop-up
-      await pg.click('.rm-add');await pg.fill('#f-title','Morning Pickleball');await pg.uncheck('#f-priv');ok(not await pg.is_visible('#overlay18'),'no pop-up for Pickleball')
+      await pg.click('.rm-add');await pg.fill('#f-title','Morning Pickleball');await pg.click('#f-priv');await pg.wait_for_timeout(80);ok(await pg.is_visible('#overlay18'),'pop-up every time');await pg.click('#pubYes');ok(not await pg.is_checked('#f-priv'),'public')
       await pg.fill('#f-date','2027-02-02');await pg.fill('#f-start','09:00');await pg.fill('#f-end','11:00');await pg.select_option('#f-rep','7');await pg.fill('#f-until','2027-02-23');await pg.dispatch_event('#f-until','change')
-      await pg.select_option('.loc-pick .loc-sel >> nth=0','Gym') if name=='x' else await pg.evaluate('()=>{const s=document.querySelector("#f-loc").closest(".loc-pick").querySelector("select");s.value="Gym";s.dispatchEvent(new Event("change",{bubbles:true}))}')
-      ok(await pg.is_checked('#f-rooms input[value=gym]'),'location checks its room');await pg.click('#f-apply');await pg.wait_for_timeout(200)
-      ok(await S('s.events.filter(r=>r.title=="Morning Pickleball").length')==4,'repeats weekly, 4 dates')
+      await pg.check('#f-rooms input[value=gym]');await pg.click('#f-apply');await pg.wait_for_timeout(200)
+      ok(await S('s.events.filter(r=>r.title=="Morning Pickleball").length')==4,'repeats weekly, 4 dates');ok(await S('s.events.find(r=>r.title=="Morning Pickleball").loc')=='Gym','checked room becomes the Location')
       # typing a personal name after unchecking still asks
-      await pg.click('.rm-add');await pg.uncheck('#f-priv');await pg.fill('#f-title','Smith Family Reunion');await pg.click('#f-apply');await pg.wait_for_timeout(120);ok(await pg.is_visible('#overlay18'),'asks again on Apply');await pg.click('#pubYes');await pg.wait_for_timeout(250)
+      await pg.click('.rm-add');await pg.click('#f-priv');await pg.click('#pubYes');await pg.fill('#f-title','Smith Family Reunion');await pg.click('#f-apply');await pg.wait_for_timeout(120);ok(await pg.is_visible('#overlay18'),'asks again on Apply');await pg.click('#pubYes');await pg.wait_for_timeout(250)
       ok(await S('s.events.some(r=>r.title=="Smith Family Reunion")'),'Make It Public saves')
+      # off campus with the bus
+      await pg.click('.rm-add');await pg.fill('#f-title','Smith Gathering');await pg.click('#f-priv');await pg.wait_for_timeout(80);ok(await pg.is_visible('#overlay18'),'pop-up for Smith Gathering');await shot('popup2');await pg.click('#pubYes')
+      await pg.fill('#f-title','Garden Trip');await pg.fill('#f-date','2027-03-06');await pg.fill('#f-start','09:00');await pg.fill('#f-end','15:00');await pg.check('#f-else');await pg.fill('#f-loc','Elizabethan Gardens, Manteo, NC');await pg.check('#f-res input[value=bus15]');await pg.locator('#f-rmlab').scroll_into_view_if_needed();await shot('trip');await pg.click('#f-apply');await pg.wait_for_timeout(200)
+      ok(await S('(e=>e.loc=="Elizabethan Gardens, Manteo, NC"&&e.rooms.join()=="bus15")(s.events.find(r=>r.title=="Garden Trip"))'),'off campus, bus booked');t=await T();ok(t.count('Garden Trip')==1,'only the bus is booked',t)
+      await pg.locator('#rmBody button:has-text("Garden Trip")').click();ok(await pg.is_checked('#f-else') and await pg.input_value('#f-loc')=='Elizabethan Gardens, Manteo, NC' and await pg.is_checked('#f-res input[value=bus15]'),'opens again the same');await pg.click('#cancelBtn')
+      await day('2026-12-21');ok('Christmas Lights Outing' in await T(),'lights outing used the bus')
       # existing public event edits freely; private series
       eid=await S('s.events.find(r=>r.title=="Church Office Closed").title');ok(bool(eid),'live events present')
       # manage
       await pg.click('.rm-manage');await pg.wait_for_timeout(150);await shot('manage');await pg.click('text=+ Add a Room or Resource');await pg.wait_for_timeout(80)
-      await pg.locator('#g-body .rm-man input[maxlength="50"]').last.fill('Fellowship Hall');await pg.locator('#g-body button[type=submit]').click();await pg.wait_for_timeout(200)
-      ok('Fellowship Hall' in await T(),'added a room')
+      await pg.locator('#g-body .rm-man input[maxlength="50"]').last.fill('Library');await pg.locator('#g-body button[type=submit]').click();await pg.wait_for_timeout(200)
+      ok('Library' in await T(),'added a room')
       sw=await pg.evaluate('document.documentElement.scrollWidth-innerWidth');ok(sw<=0,'no sideways scroll',sw)
       # staff calendar shows private with a lock; print doesn't
       await pg.goto('http://rhbc.test/rooms-test.html#calendar');await pg.wait_for_timeout(400);ok('Sample' in await T('#upList'),'staff calendar shows private');await shot('staff-cal')

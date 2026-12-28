@@ -2098,8 +2098,9 @@ body.srch-open{overflow:hidden}
         <label class="cx-rd"><input type="checkbox" id="f-live"><span>Live Streamed</span></label>
         <label class="full">Banner Message (optional)<input id="f-bmsg" maxlength="140" placeholder="Leave empty to say what it replaces"></label>
       </div>
-      <label class="full">Location<input id="f-loc" maxlength="80" placeholder="Sanctuary, Multi-Purpose Building, Fellowship Hall…"></label>
-      <div class="full rm-pickbox" role="group" aria-labelledby="f-rmlab"><span class="cat-lab" id="f-rmlab">Rooms &amp; Resources <span class="hint">Check everything this event will use</span></span><div class="rm-opts" id="f-rooms"></div><div class="rm-conf" id="f-conf" role="status" hidden></div></div>
+      <div class="full rm-pickbox" role="group" aria-labelledby="f-rmlab"><span class="cat-lab" id="f-rmlab">Location <span class="hint">Checking a room also books it</span></span><div class="rm-opts" id="f-rooms"></div><label class="rm-opt"><input type="checkbox" id="f-else"><span>Somewhere Else</span></label><label id="f-locrow">Place<input id="f-loc" maxlength="80" list="f-places" placeholder="Elizabethan Gardens, Manteo, NC"><datalist id="f-places"></datalist></label></div>
+      <div class="full rm-pickbox" role="group" aria-labelledby="f-rslab" id="f-resbox"><span class="cat-lab" id="f-rslab">Vehicles &amp; Resources <span class="hint">Check any this event will use</span></span><div class="rm-opts" id="f-res"></div></div>
+      <div class="full rm-conf" id="f-conf" role="status" hidden></div>
       <label class="full">Details<textarea id="f-desc" maxlength="400"></textarea></label>
       <label class="full">Link (optional)<input id="f-url" type="url" placeholder="https://"></label>
       <p class="err full" id="f-err" hidden></p>
@@ -2117,7 +2118,7 @@ body.srch-open{overflow:hidden}
   <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlg18Title" aria-describedby="dlg18Text">
     <h3 id="dlg18Title">Are You Sure You Want to Make This Public?</h3>
     <p class="g-text" id="dlg18Text"></p>
-    <p class="rm-conf"><b>Not Recommended for Personal Events</b>Weddings, funerals, family reunions and other personal events should stay private. The public will see only “Reserved”.</p>
+    <p class="rm-conf"><b>Not Recommended for Personal Events</b>Keep weddings, funerals, family reunions and other gatherings private. The public will see only “Reserved”. Make it public only if it’s a church event.</p>
     <div class="dialog-actions"><button class="btn ghost" type="button" id="pubYes">Make It Public</button><button class="btn primary" type="button" id="pubNo">Keep It Private</button></div>
   </div>
 </div>
@@ -2478,7 +2479,12 @@ function normalize(st){
     {id:"gym",name:"Gym",kind:"room",in:"mpb",hold:true},
     {id:"sfr",name:"Special Function Room",kind:"room",in:"mpb",hold:true},
     {id:"sanctuary",name:"Sanctuary",kind:"room",hold:true},
+    {id:"fellowship",name:"Fellowship Hall",kind:"room",hold:true},
+    {id:"youth",name:"Youth Suite",kind:"room",hold:true},
+    {id:"senior",name:"Senior Adult Building",kind:"room",hold:true},
+    {id:"carey",name:"Carey Evans SS Room",kind:"room",hold:true},
     {id:"conference",name:"Conference Room",kind:"room",hold:true},
+    {id:"choir",name:"Choir Room",kind:"room",hold:true},
     {id:"bus15",name:"15 Passenger Bus",kind:"resource"},
     {id:"van12",name:"12 Passenger Van",kind:"resource"}];
   if(!Array.isArray(st.holds))st.holds=[
@@ -2745,11 +2751,12 @@ function eventsOn(k,withCx){
 /* ---------- rooms and resources ---------- */
 /* private reservations: signed-in staff see them on the calendar with a lock; never in print, search, banners or the calendar feed */
 var rmPrinting=false;
-function privOn(test){return STAFF_VIEW()&&!rmPrinting?(state.reserved||[]).filter(e=>test(e)&&evShown(e)).map(e=>({...e,priv:true,title:"🔒 "+e.title,loc:rmNames(e.rooms)})):[]}
+function privOn(test){return STAFF_VIEW()&&!rmPrinting?(state.reserved||[]).filter(e=>test(e)&&evShown(e)).map(e=>({...e,priv:true,title:"🔒 "+e.title,loc:[rmLocOf(e.rooms),e.place].filter(Boolean).join(", ")})):[]}
 const rmAll=()=>state.resources||[],rmList=()=>{const L=rmAll().filter(r=>!r.off),out=[];
   for(const kind of ["room","resource"])for(const r of L)if(r.kind===kind&&!(r.in&&L.some(x=>x.id===r.in))){out.push(r);if(kind==="room")out.push(...L.filter(x=>x.in===r.id))}return out};
 const rmById=id=>rmAll().find(r=>r.id===id),rmNames=ids=>(ids||[]).map(i=>(rmById(i)||{}).name).filter(Boolean).join(", ");
 const rmByName=n=>{const k=normLoc(n).toLowerCase();return k?rmAll().find(r=>r.name.toLowerCase()===k||(r.aka||[]).some(a=>a.toLowerCase()===k)):null};
+const rmLocOf=ids=>rmNames((ids||[]).filter(i=>(rmById(i)||{}).kind==="room"));
 /* booking a building books the rooms inside it; two bookings touch when they share any of these */
 const rmSpread=ids=>[...new Set((ids||[]).flatMap(i=>[i,...rmAll().filter(r=>r.in===i).map(r=>r.id)]))];
 const rmRoomsOf=e=>Array.isArray(e.rooms)?e.rooms:(r=>r?[r.id]:[])(rmByName(e.loc));
@@ -2810,12 +2817,13 @@ function rmDayCards(){const all=bookingsOn(rmDate);return el("div",{className:"r
   return el("div",{className:"rm-card"},el("h3",{},r.name),...(L.length?L.map(b=>rmNode("div",b,"rm-li",rmText(b),el("small",{textContent:rmWhen(b)}))):[el("p",{className:"rm-free",textContent:"Open All Day"})]))}))}
 function rmWeekGrid(days){const by=days.map(k=>bookingsOn(k)),L=rmPicked();
   const hd=el("tr",{},el("th"),...days.map(k=>{const b=el("button",{type:"button",textContent:DAYNAMES[fromKey(k).getDay()].slice(0,3)+" "+fromKey(k).getDate()});b.setAttribute("aria-label","Open "+longDate(k));b.onclick=()=>{rmDate=k;rmMode="day";renderRooms()};return el("th",{className:k===TODAY?"today":"",scope:"col"},b)}));
-  const row=r=>el("tr",{},el("th",{className:r.in&&!rmSel?"sub":"",scope:"row",textContent:r.name}),...by.map(a=>el("td",{},...rmFor(a,r.id).map(b=>rmNode("div",b,"rm-li",rmText(b),el("small",{textContent:rmWhen(b)}))))));
+  const row=r=>el("tr",{},el("th",{className:r.in&&!rmSel?"sub":"",scope:"row",textContent:r.name}),...by.map(a=>el("td",{},...rmFor(a,r.id).map(b=>{const n=b.hold&&!b.by.length?rmNode("div",b,"rm-li",el("small",{textContent:rmWhen(b)})):rmNode("div",b,"rm-li",rmText(b),el("small",{textContent:rmWhen(b)}));n.title=rmText(b);return n}))));
   const sec=t=>{const c=el("td",{className:"rm-sec",colSpan:8,textContent:t});return el("tr",{},c)};
   return el("div",{className:"rm-box rm-wk"},el("table",{},el("thead",{},hd),el("tbody",{},...rmGroups(L,(g,t)=>[sec(t),...g.map(row)]))))}
+const rmHeld=b=>{if(!b.hold)return rmNames(b.rooms);const all=rmList().filter(r=>r.kind==="room"),got=all.filter(r=>b.rooms.includes(r.id)),res=rmNames(b.rooms.filter(i=>rmById(i).kind==="resource"));return[got.length===all.length?"All Rooms":got.length>=all.length-3&&b.by.length?"All Other Rooms":rmNames(got.map(r=>r.id)),res].filter(Boolean).join(", ")};
 function rmWeekCards(days){const want=rmPicked().map(r=>r.id);return el("div",{className:"rm-cards"},...days.map(k=>{
   const L=bookingsOn(k).filter(b=>want.some(i=>rmFor([b],i).length));
-  return el("div",{className:"rm-card"},el("h3",{},longDate(k),k===TODAY?el("small",{textContent:"Today"}):null),...(L.length?L.map(b=>rmNode("div",b,"rm-li",(b.kind==="rs"&&STAFF_VIEW()?"🔒 ":"")+rmTitle(b),el("small",{textContent:rmWhen(b)+" · "+(b.hold&&!b.by.length?"All Rooms":b.hold?"All Other Rooms":rmNames(b.rooms))}))):[el("p",{className:"rm-free",textContent:rmSel?"Open All Day":"Nothing Booked"})]))}))}
+  return el("div",{className:"rm-card"},el("h3",{},longDate(k),k===TODAY?el("small",{textContent:"Today"}):null),...(L.length?L.map(b=>rmNode("div",b,"rm-li",(b.kind==="rs"&&STAFF_VIEW()?"🔒 ":"")+rmTitle(b),el("small",{textContent:rmWhen(b)+" · "+rmHeld(b)}))):[el("p",{className:"rm-free",textContent:rmSel?"Open All Day":"Nothing Booked"})]))}))}
 let canEditFlag=false;
 const activeNotices=()=>(state.notices||[]).filter(n=>n.text&&(!n.until||n.until>=TODAY));
 function paintNotice(){
@@ -3124,15 +3132,14 @@ document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",(
 
 /* ---------- editing ---------- */
 /* location: pick from the church's rooms, or add a new one (remembered in state.locations) */
-const LOC_DEFAULTS=["Sanctuary","Multi-Purpose Building","Gym","Special Function Room","Fellowship Hall","Youth Suite","Senior Adult Building","Carey Evans SS Room","Conference Room","Choir Room"];
 function knownLocations(){
   const seen=new Map(),add=x=>{x=(x||"").trim();if(x&&!seen.has(x.toLowerCase()))seen.set(x.toLowerCase(),x)};
-  LOC_DEFAULTS.forEach(add);(state.locations||[]).forEach(add);(state.events||[]).forEach(e=>add(e.loc));(state.weekly||[]).forEach(w=>add(w.loc));
+  rmAll().filter(x=>x.kind==="room"&&!x.off).forEach(x=>add(x.name));(state.locations||[]).forEach(add);(state.events||[]).forEach(e=>add(Array.isArray(e.rooms)?e.place:e.loc));(state.weekly||[]).forEach(w=>add(w.loc));
   return [...seen.values()].sort((a,b)=>a.localeCompare(b));
 }
 const normLoc=x=>/^\s*mpb\s*$/i.test(x||"")?"Multi-Purpose Building":(x||"").trim();
 function rememberLocation(x){x=normLoc(x);if(!x)return;const k=x.toLowerCase(),L=state.locations||(state.locations=[]);
-  if(!LOC_DEFAULTS.some(d=>d.toLowerCase()===k)&&!L.some(d=>d.toLowerCase()===k))L.push(x)}
+  if(!rmByName(x)&&!L.some(d=>d.toLowerCase()===k))L.push(x)}
 function locPicker(input){
   const sel=el("select",{className:"loc-sel"});sel.setAttribute("aria-label","Location");
   const wrap=el("span",{className:"loc-pick"});
@@ -3145,7 +3152,6 @@ function locPicker(input){
   if(input.parentNode)input.replaceWith(wrap);
   wrap.append(sel,input);fill();return wrap;
 }
-locPicker($("f-loc"));
 /* Special Day / Special Title: pick a name used before, or add a new one */
 (function(){const input=$("d-title"),sel=el("select",{className:"loc-sel",id:"d-title-sel"});sel.setAttribute("aria-label","Special day or title");
   const wrap=el("span",{className:"loc-pick"});input.placeholder="Type the new name";input.classList.add("loc-new");
@@ -3221,14 +3227,17 @@ let editingId=null,delArmed=false;
 /* Private (default for new entries): the public sees only "Reserved"; the name and details are for signed-in staff */
 const PERSONAL=/\b(weddings?|wedding|bridal|bride|groom|nuptials?|vow renewal|engagement|rehearsal dinner|receptions?|funerals?|homegoing|home going|visitation|viewing|graveside|memorial service|celebration of life|bereavement|reunions?|birthdays?|b-?day|showers?|sweet (16|sixteen)|quincea\S*|retirement|(graduation|family|private|personal|anniversary|baby|gender reveal) (party|event|gathering|dinner|lunch|luncheon|meal|celebration|function)|(\d+(st|nd|rd|th)|wedding) anniversary|gender reveal)\b/i;
 let rmPubOK=false,rmConfKey="";
-const rmChecked=()=>[...$("f-rooms").querySelectorAll("input:checked")].map(i=>i.value);
+const rmChecked=()=>[...document.querySelectorAll("#f-rooms input:checked,#f-res input:checked")].map(i=>i.value),rmPlace=()=>$("f-else").checked?normLoc(f.loc.value):"";
 function rmFormOpen(e,priv){rmPubOK=!!e&&!priv;rmConfKey="";
-  const had=e?rmRoomsOf(e):[];$("f-rooms").replaceChildren(...rmList().concat(rmAll().filter(r=>r.off&&had.includes(r.id))).map(r=>{const cb=el("input",{type:"checkbox",value:r.id});cb.checked=had.includes(r.id);return el("label",{className:"rm-opt"},cb,el("span",{textContent:r.name}))}));
+  const had=e?rmRoomsOf(e):[],place=e?(Array.isArray(e.rooms)?e.place||"":had.length?"":e.loc||""):"",L=rmList().concat(rmAll().filter(r=>r.off&&had.includes(r.id)));
+  for(const [id,kind] of [["f-rooms","room"],["f-res","resource"]])$(id).replaceChildren(...L.filter(r=>r.kind===kind).map(r=>{const cb=el("input",{type:"checkbox",value:r.id});cb.checked=had.includes(r.id);return el("label",{className:"rm-opt"},cb,el("span",{textContent:r.name}))}));
+  $("f-resbox").hidden=!$("f-res").children.length;$("f-else").checked=!!place;f.loc.value=place;
+  $("f-places").replaceChildren(...knownLocations().filter(x=>!rmByName(x)).map(x=>el("option",{value:x})));
   $("f-priv").checked=priv;$("f-rep").value="";$("f-until").value="";$("f-reprow").hidden=!!e;$("delSer").hidden=!(e&&e.ser);$("delSer").textContent="Delete This & Later Dates";delete $("delSer").dataset.armed;rmFormSync()}
 function rmFormSync(){const p=$("f-priv").checked;$("f-privbox").classList.toggle("pub",!p);
   $("f-privhint").textContent=p?"Visitors see “Reserved” with the time and room, and nothing on the Church Calendar. Uncheck for church events such as Pickleball or a Deacon’s Meeting.":"Everyone can see this event’s name and details on the Church Calendar.";
-  $("f-endlab").textContent=p?"Ends":"Ends (optional)";$("f-untilrow").hidden=!$("f-rep").value;
-  const lab=n=>$(n).closest(".cat-pick"),hide=[lab("f-cats"),lab("f-auds"),$("f-spb"),$("f-loc").closest("label"),$("f-url").closest("label")];hide.forEach(n=>n.hidden=p);
+  $("f-endlab").textContent=p?"Ends":"Ends (optional)";$("f-untilrow").hidden=!$("f-rep").value;$("f-locrow").hidden=!$("f-else").checked;
+  const lab=n=>$(n).closest(".cat-pick"),hide=[lab("f-cats"),lab("f-auds"),$("f-spb"),$("f-url").closest("label")];hide.forEach(n=>n.hidden=p);
   if(p){fatt.box.hidden=true;fcx.box.hidden=true}else{syncEvForm()}rmFormConf()}
 function rmFormRec(){return{start:f.start.value||"",end:f.end.value||"",rooms:rmChecked()}}
 function rmFormDates(){const d=f.date.value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return[];const n=+$("f-rep").value,u=$("f-until").value,out=[d];if(!editingId&&n&&u>d){const x=fromKey(d);while(out.length<53){x.setDate(x.getDate()+n);const k=keyOf(x);if(k>u)break;out.push(k)}}return out}
@@ -3237,19 +3246,21 @@ function rmFormConf(){const box=$("f-conf"),rec=rmFormRec(),priv=$("f-priv").che
   box.hidden=!hits.length;$("f-apply").textContent=hits.length?"Save Anyway":"Apply";
   if(hits.length)box.replaceChildren(el("b",{textContent:"Already Booked"}),...hits.slice(0,5).map(h=>el("span",{textContent:rmNames(h.rooms)+": "+h.b.title+", "+shortDate(h.k)+", "+rmWhen(h.b)})),hits.length>5?el("span",{textContent:"and "+(hits.length-5)+" more"}):"");return hits.length}
 let rmAsk=null;
-function askPublic(yes,no){rmAsk={yes,no};const t=f.title.value.trim();$("dlg18Text").textContent=(t?"“"+t+"” looks like a personal event. ":"")+"If you make it public, everyone can see its name, date, time and details on the website, in search and in the calendars people subscribe to.";$("overlay18").hidden=false;setTimeout(()=>$("pubNo").focus(),30)}
+function askPublic(yes,no){rmAsk={yes,no};const t=f.title.value.trim();$("dlg18Text").textContent="Everyone will be able to see the name, date, time, location and details"+(t?" of “"+t+"”":"")+" on the website, in search and in the calendars people subscribe to.";$("overlay18").hidden=false;setTimeout(()=>$("pubNo").focus(),30)}
 $("pubYes").onclick=()=>{const a=rmAsk;rmAsk=null;$("overlay18").hidden=true;rmPubOK=true;$("f-priv").checked=false;rmFormSync();if(a&&a.yes)a.yes()};
 $("pubNo").onclick=()=>{const a=rmAsk;rmAsk=null;$("overlay18").hidden=true;$("f-priv").checked=true;rmFormSync();$("f-priv").focus()};
-$("f-loc").closest(".loc-pick").addEventListener("change",()=>{const r=rmByName(f.loc.value),cb=r&&[...$("f-rooms").querySelectorAll("input")].find(i=>i.value===r.id);if(cb)cb.checked=true;rmFormConf()});
+$("f-else").addEventListener("change",()=>{if($("f-else").checked)f.loc.focus()});
+/* a room typed under Somewhere Else checks that room instead */
+f.loc.addEventListener("change",()=>{const r=rmByName(f.loc.value),cb=r&&[...$("f-rooms").querySelectorAll("input")].find(i=>i.value===r.id);if(cb){cb.checked=true;$("f-else").checked=false;f.loc.value="";rmFormSync()}});
 $("overlay18").addEventListener("click",e=>{if(e.target===$("overlay18"))$("pubNo").click()});
-$("f-priv").addEventListener("change",()=>{if(!$("f-priv").checked&&!rmPubOK&&PERSONAL.test(f.title.value+" "+f.desc.value))askPublic();rmFormSync()});
+$("f-priv").addEventListener("change",()=>{if(!$("f-priv").checked){rmPubOK=false;askPublic()}rmFormSync()});
 f.title.addEventListener("input",()=>{rmPubOK=false});
-["f-rep","f-until","f-start","f-end","f-date","f-rooms"].forEach(i=>{$(i).addEventListener("change",rmFormSync)});
+["f-rep","f-until","f-start","f-end","f-date","f-rooms","f-res","f-else"].forEach(i=>{$(i).addEventListener("change",rmFormSync)});
 function openEvent(id){
   const pv=id?(state.reserved||[]).find(x=>x.id===id):null,e=id?(pv||state.events.find(x=>x.id===id)):null;editingId=e?e.id:null;delArmed=false;
   dlgRet=null;$("dlgTitle").textContent=e?"Edit "+e.title:"Add an Event or Reservation";
   f.title.value=e?e.title:"";f.date.value=e?e.date:selected;setCats(e?evCats(e):[]);setAuds(e?evAuds(e):[]);
-  f.start.value=e?(e.start||""):"";f.end.value=e?(e.end||""):"";f.loc.value=e?(e.loc||""):"";f.loc._syncLoc();f.desc.value=e?(e.desc||""):"";f.url.value=e?(e.url||""):"";
+  f.start.value=e?(e.start||""):"";f.end.value=e?(e.end||""):"";f.desc.value=e?(e.desc||""):"";f.url.value=e?(e.url||""):"";
   fcx.set(e?e.cancels:null);fatt.set(e?e.attach:"");$("f-banner").value=e&&(e.banner==="on"||e.banner==="off")?e.banner:"";$("f-live").checked=!!(e&&e.live);$("f-bmsg").value=e?(e.bmsg||""):"";syncEvForm();rmFormOpen(e,e?!!pv:true);$("delBtn").hidden=!e;$("delBtn").textContent="Delete";$("f-err").hidden=true;
   $("overlay").hidden=false;setTimeout(()=>f.title.focus(),30);
 }
@@ -3266,16 +3277,16 @@ $("evForm").addEventListener("submit",ev=>{
   if(f.end.value&&f.start.value&&f.end.value<=f.start.value)return err("The end time needs to be after the start time.");
   if(f.url.value.trim()&&!safeUrl(f.url.value.trim()))return err("The link should start with https://");
   if(!priv&&!rmPubOK&&PERSONAL.test(t+" "+f.desc.value)){askPublic(()=>$("evForm").requestSubmit());return}
-  const rooms=rmChecked();
+  const rooms=rmChecked(),place=rmPlace();if($("f-else").checked&&!place)return err("Type the place, or uncheck Somewhere Else.");
   if(priv&&!rooms.length)return err("Check at least one room or resource. For a church event that everyone should see, uncheck Private.");
   if(priv&&f.start.value&&!f.end.value)return err("Add an end time, so others can see when it’s free again. For an all-day reservation, clear the start time.");
   if(!editingId&&$("f-rep").value&&!($("f-until").value>d))return err("Pick the last date for the repeat.");
   if(priv){const old=editingId?[...state.reserved,...state.events].find(x=>x.id===editingId):null,ser=old&&old.ser||(rmFormDates().length>1?newId("s"):"");
-    const made=rmFormDates().map((k,i)=>({id:i||!editingId?newId("r"):editingId,title:t,date:k,start:f.start.value||"",end:f.end.value||"",rooms,desc:f.desc.value.trim(),...(ser?{ser}:{})}));
+    const made=rmFormDates().map((k,i)=>({id:i||!editingId?newId("r"):editingId,title:t,date:k,start:f.start.value||"",end:f.end.value||"",rooms,...(place?{place}:{}),desc:f.desc.value.trim(),...(ser?{ser}:{})}));
     state.events=state.events.filter(x=>x.id!==editingId);state.reserved=[...state.reserved.filter(x=>x.id!==editingId),...made].sort(sortEv);
     dirty=true;goDate(d);rmDate=d;editing=true;closeDlg();renderAll();savedDlg();toast("Reservation "+(old?"updated":made.length>1?"added on "+made.length+" dates":"added")+". Press “Save Changes” to publish it.");return}
   const att=fatt.get();const cxv=att?null:fcx.get();if(cxEmpty(cxv))return err("Check at least one regular activity to cancel, or choose Keep as Usual.");
-  const rec={id:editingId||("e"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),title:t,date:d,cats:getCats(),auds:getAuds(),cat:getCats()[0]||"",start:f.start.value||"",end:f.end.value||"",loc:normLoc(f.loc.value),desc:f.desc.value.trim(),url:f.url.value.trim()};if(cxv)rec.cancels=cxv;{const bv=$("f-banner").value;if(bv)rec.banner=bv;if($("f-live").checked)rec.live=true;const bm=$("f-bmsg").value.trim();if(bm)rec.bmsg=bm}if(att){rec.attach=att;const w=state.weekly.find(x=>x.id===att);if(w&&!rec.start){rec.start=w.start;rec.end=w.end||""}}rememberLocation(rec.loc);{const lr=rmByName(rec.loc);if(rooms.length||lr)rec.rooms=rooms}
+  const rec={id:editingId||("e"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),title:t,date:d,cats:getCats(),auds:getAuds(),cat:getCats()[0]||"",start:f.start.value||"",end:f.end.value||"",loc:[rmLocOf(rooms),place].filter(Boolean).join(", "),desc:f.desc.value.trim(),url:f.url.value.trim()};if(cxv)rec.cancels=cxv;{const bv=$("f-banner").value;if(bv)rec.banner=bv;if($("f-live").checked)rec.live=true;const bm=$("f-bmsg").value.trim();if(bm)rec.bmsg=bm}if(att){rec.attach=att;const w=state.weekly.find(x=>x.id===att);if(w&&!rec.start){rec.start=w.start;rec.end=w.end||""}}rec.rooms=rooms;if(place)rec.place=place;rememberLocation(place);
   state.reserved=state.reserved.filter(x=>x.id!==rec.id);const i=state.events.findIndex(x=>x.id===rec.id),dates=rmFormDates();if(i>=0){if(state.events[i].ser)rec.ser=state.events[i].ser;state.events[i]=rec}else{if(dates.length>1)rec.ser=newId("s");state.events.push(rec,...dates.slice(1).map(k=>({...rec,id:newId("e"),date:k})))}
   rmDate=d;
   state.events.sort(sortEv);dirty=true;selected=d;const dd=fromKey(d);view=new Date(dd.getFullYear(),dd.getMonth(),1);
@@ -3302,7 +3313,7 @@ function openRooms(){dlgRet=null;const L=JSON.parse(JSON.stringify(state.resourc
   const draw=foc=>{box.replaceChildren(...L.map(r=>{const nm=el("input",{value:r.name,maxLength:50});nm.oninput=()=>r.name=nm.value;if(r===foc)setTimeout(()=>nm.focus(),30);
       const ty=el("select",{},el("option",{value:"room",textContent:"Room"}),el("option",{value:"resource",textContent:"Resource"}));ty.value=r.kind;ty.onchange=()=>{r.kind=ty.value;if(r.kind==="room")r.hold=true;else{delete r.hold;delete r.in}draw()};
       const par=el("select",{},el("option",{value:"",textContent:"None"}),...L.filter(x=>x!==r&&x.kind==="room"&&!x.in&&x.name).map(x=>el("option",{value:x.id,textContent:x.name})));par.value=r.in||"";par.onchange=()=>{if(par.value)r.in=par.value;else delete r.in};
-      const kids=L.some(x=>x.in===r.id),chk=el("div",{className:"full rm-chk"},tick(r,"off","In Use",true),r.kind==="room"?tick(r,"hold","Held During Regular Services"):null);
+      const kids=L.some(x=>x.in===r.id),chk=el("div",{className:"full rm-chk"},tick(r,"off","In Use",true),tick(r,"hold","Held During Regular Services"));
       if(r.fresh)chk.append(gBtn("Remove","ghost small",()=>{L.splice(L.indexOf(r),1);draw()}));
       return el("div",{className:"rm-man"},el("label",{className:"full"},"Name",nm),el("label",{},"Type",ty),r.kind==="room"&&!kids?el("label",{},"Inside",par):null,chk)}),
     gBtn("+ Add a Room or Resource","ghost",()=>{const r={id:newId("rm"),name:"",kind:"room",hold:true,fresh:true};L.push(r);draw(r)}))};draw();
@@ -3311,7 +3322,7 @@ function openRooms(){dlgRet=null;const L=JSON.parse(JSON.stringify(state.resourc
   gOpen("Manage Rooms & Resources","Booking a building also books the rooms inside it. Uncheck In Use to take something off the list and keep its past reservations.",[gForm([box,el("div",{className:"full",style:"display:grid;gap:10px"},el("p",{className:"ms-grp",textContent:"Regular Service Times"}),...hs)],"Apply",()=>{
     if(L.some(r=>!r.name.trim()))return"Give each room or resource a name.";const n=L.map(r=>r.name.trim().toLowerCase());if(new Set(n).size<n.length)return"Two of these have the same name.";
     if(H.some(h=>!h.start||!h.end||h.end<=h.start))return"Each service time needs a start and a later end.";
-    L.forEach(r=>{r.name=normLoc(r.name);delete r.fresh;const o=state.resources.find(x=>x.id===r.id);if(o&&o.name!==r.name)r.aka=[...new Set([...(r.aka||[]),o.name])]});state.resources=L;state.holds=H;published("Rooms and resources updated.")})])}
+    L.forEach(r=>{r.name=normLoc(r.name);delete r.fresh;const o=state.resources.find(x=>x.id===r.id);if(o&&o.name!==r.name){r.aka=[...new Set([...(r.aka||[]),o.name])];[...state.events,...state.weekly,...state.monthly].forEach(e=>{if(e.loc)e.loc=e.loc.split(", ").map(x=>x===o.name?r.name:x).join(", ")})}});state.resources=L;state.holds=H;published("Rooms and resources updated.")})])}
 $("doneBtn").onclick=()=>{if(saving){doneAfterSave=true;$("saveMsg").textContent="Saving… Editing will close when done";return}if(dirty){toast("Save or discard your changes first.");return}editing=false;renderAll()};
 $("discardBtn").onclick=()=>{state=normalize(JSON.parse(JSON.stringify(SAVED)));dirty=false;renderAll();toast("Changes discarded.")};
 
