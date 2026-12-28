@@ -928,6 +928,68 @@ textarea{min-height:84px;resize:vertical}
 .ev .cx-line{display:block;font-size:.82rem;font-weight:700;color:var(--brand-hi);margin-top:2px}
 .g-text{margin:0}
 .phero .hero-add,.phero .doc-add{background-clip:padding-box;border-width:2px;padding:11px 17px}
+/* Rooms & Resources */
+.rm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.rm-bar h2{font-size:1.35rem;margin-right:auto;min-width:0}
+.rm-pick{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}
+.rm-pick label{flex:0 1 260px}
+.rm-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.84rem;color:var(--muted);margin-bottom:14px}
+.rm-key span{display:inline-flex;align-items:center;gap:7px}
+.rm-key i{width:18px;height:12px;border-radius:3px;border:1px solid var(--rl);background:var(--rf)}
+.rk-ev{--rf:color-mix(in srgb,var(--m-worship) 16%,var(--surface));--rl:color-mix(in srgb,var(--m-worship) 55%,transparent)}
+.rk-rs{--rf:color-mix(in srgb,var(--brand-hi) 14%,var(--surface));--rl:color-mix(in srgb,var(--brand-hi) 50%,transparent)}
+.rk-sv{--rf:var(--wash);--rl:color-mix(in srgb,var(--muted) 45%,transparent)}
+.rm-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rm-row{display:grid;grid-template-columns:190px minmax(0,1fr);border-top:1px solid var(--line)}
+.rm-row:first-child{border-top:0}
+.rm-nm{padding:10px 14px;font-weight:600;font-size:.92rem;line-height:1.3;border-right:1px solid var(--line);display:grid;align-content:center;min-width:0}
+.rm-nm small{font-weight:400;color:var(--muted);font-size:.78rem}
+.rm-nm.sub{padding-left:28px}
+.rm-sec{padding:7px 14px;background:var(--wash);border-top:1px solid var(--line);font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rm-sec:first-child{border-top:0}
+.rm-hrs,.rm-trk{position:relative}
+.rm-hrs{height:30px}
+.rm-hrs span{position:absolute;top:7px;transform:translateX(-50%);font-size:.74rem;color:var(--muted);white-space:nowrap}
+.rm-trk{min-height:46px;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc(100%/var(--hn)) 100%}
+.rm-bk{position:absolute;height:34px;border:1px solid var(--rl);background:var(--rf);color:var(--ink);border-radius:6px;padding:0 8px;font:600 .8rem/1.15 var(--body);text-align:left;overflow:hidden;display:flex;align-items:center;min-width:0}
+.rm-bk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button.rm-bk,button.rm-li{cursor:pointer}
+button.rm-bk:hover,button.rm-li:hover{border-color:var(--brand-hi)}
+.rm-wk{overflow-x:auto}
+.rm-wk table{border-collapse:collapse;width:100%;min-width:940px;table-layout:fixed}
+.rm-wk th,.rm-wk td{border-top:1px solid var(--line);border-left:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}
+.rm-wk thead th{border-top:0;font-size:.84rem;text-align:center;padding:8px 4px}
+.rm-wk th:first-child{border-left:0;width:150px;font-size:.88rem;padding:10px 12px;line-height:1.3}
+.rm-wk th.sub{padding-left:24px}
+.rm-wk thead button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:2px 6px;border-radius:6px}
+.rm-wk thead button:hover{background:var(--wash)}
+.rm-wk .today button{background:#8C1007;color:#fff}
+.rm-li{display:block;width:100%;text-align:left;border:1px solid var(--rl);background:var(--rf);color:var(--ink);border-radius:6px;padding:5px 7px;font:600 .8rem/1.3 var(--body);margin-bottom:4px;overflow-wrap:anywhere}
+.rm-li small{display:block;font-weight:500;color:var(--muted);font-size:.76rem}
+.rm-cards{display:grid;gap:12px}
+.rm-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rm-card h3{font-family:var(--body);font-weight:700;font-size:1rem;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px}
+.rm-card h3 small{font-weight:500;color:var(--muted);font-size:.8rem}
+.rm-card .rm-li{padding:8px 10px;font-size:.92rem}.rm-card .rm-li small{font-size:.83rem}.rm-card .rm-li:last-child{margin-bottom:0}
+.rm-free{color:var(--c-bible);font-weight:600;font-size:.9rem;margin:0}
+.rm-ask{margin-top:16px;color:var(--muted);font-size:.93rem}
+.rm-priv{border:1px solid color-mix(in srgb,var(--brand-hi) 40%,transparent);background:color-mix(in srgb,var(--brand-hi) 7%,var(--surface));border-radius:10px;padding:12px 14px;display:grid;gap:6px}
+.rm-priv.pub{border-color:var(--line);background:var(--wash)}
+.rm-priv label,.rm-opt{display:flex;align-items:center;gap:10px;font-size:.95rem;cursor:pointer}
+.rm-priv .hint{margin:0}
+.rm-pickbox{display:grid;gap:8px}
+.rm-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rm-opt{border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-weight:500;font-size:.9rem;line-height:1.3}
+.rm-opt:has(input:checked){border-color:var(--ink);background:var(--wash);font-weight:600}
+.rm-opt input,.rm-priv input{flex:none;margin:0}
+.rm-conf{border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--surface));padding:9px 12px;border-radius:0 8px 8px 0;font-size:.88rem;margin:0}
+.rm-conf b{display:block}.rm-conf span{display:block}
+.rm-man{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rm-man .full{grid-column:1/-1}.rm-chk{display:flex;flex-wrap:wrap;gap:8px 18px}.rm-chk label{display:flex;align-items:center;gap:8px}
+.rm-lock{margin-left:6px}
+@media (max-width:700px){.rm-bar h2{flex-basis:100%;font-size:1.2rem}.rm-bar .seg{flex:1}.rm-pick label{flex:1 1 140px}}
+@media (max-width:480px){.rm-opts{grid-template-columns:1fr}}
+
 /* Print Schedule */
 #printView{position:fixed;inset:0;z-index:80;background:#E7E3E1;overflow:auto;color:#1d1b1f;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #printView .pr-bar{position:sticky;top:0;z-index:2;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px max(16px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px));background:#1d1b1f;color:#fff}
@@ -1235,7 +1297,7 @@ body.srch-open{overflow:hidden}
 
 <!-- ============ CALENDAR ============ -->
 <div class="view" data-route="calendar" data-title="Calendar" hidden>
-  <section class="phero"><div class="wrap"><p class="eyebrow">Events</p><h1>Church Calendar</h1><p class="lede">Special services, fellowship meals, missions projects and more. Tap any day to see what’s happening.</p><div class="linkrow"><button class="btn ghost pr-btn" type="button">Print Schedule</button><span class="sub-wrap"><button class="btn ghost sub-btn" type="button" aria-haspopup="menu" aria-expanded="false">Subscribe to Calendar</button></span><button class="btn ghost edit-toggle" type="button" data-label="Edit Calendar" hidden>Edit Calendar</button><button class="btn ghost ms-edit" type="button" hidden>Manage Schedule</button><button class="btn primary hero-add" type="button" hidden>+ Add</button></div></div></section>
+  <section class="phero"><div class="wrap"><p class="eyebrow">Events</p><h1>Church Calendar</h1><p class="lede">Special services, fellowship meals, missions projects and more. Tap any day to see what’s happening.</p><div class="linkrow"><button class="btn ghost pr-btn" type="button">Print Schedule</button><span class="sub-wrap"><button class="btn ghost sub-btn" type="button" aria-haspopup="menu" aria-expanded="false">Subscribe to Calendar</button></span><a class="btn ghost" href="#rooms">Rooms &amp; Resources</a><button class="btn ghost edit-toggle" type="button" data-label="Edit Calendar" hidden>Edit Calendar</button><button class="btn ghost ms-edit" type="button" hidden>Manage Schedule</button><button class="btn primary hero-add" type="button" hidden>+ Add</button></div></div></section>
   <section class="band" style="padding-top:40px"><div class="wrap">
     <div id="restoreSlot"></div>
     <div class="cal">
@@ -1267,6 +1329,12 @@ body.srch-open{overflow:hidden}
       </div>
     </div>
   </div></section>
+</div>
+
+<!-- ============ ROOMS & RESOURCES ============ -->
+<div class="view" data-route="rooms" data-sec="calendar" data-title="Rooms &amp; Resources" hidden>
+  <section class="phero"><div class="wrap"><p class="eyebrow">Calendar</p><h1>Rooms &amp; Resources</h1><p class="lede">See when the church’s rooms and vehicles are in use.</p><div class="linkrow"><a class="btn ghost" href="#calendar">Church Calendar</a><button class="btn ghost edit-toggle" type="button" data-label="Edit Reservations" hidden>Edit Reservations</button><button class="btn ghost rm-manage" type="button" hidden>Manage Rooms &amp; Resources</button><button class="btn primary hero-add rm-add" type="button" hidden>+ Add</button></div></div></section>
+  <section class="band" style="padding-top:36px"><div class="wrap" id="rmBody"></div></section>
 </div>
 
 <!-- ============ ABOUT ============ -->
@@ -2016,8 +2084,10 @@ body.srch-open{overflow:hidden}
     <h3 id="dlgTitle">Event</h3>
     <form id="evForm" class="form" novalidate>
       <label class="full">Event name<input id="f-title" required maxlength="90"></label>
+      <div class="full rm-priv" id="f-privbox"><label><input type="checkbox" id="f-priv"><span>Private: Show Only “Reserved” to the Public</span></label><p class="hint" id="f-privhint"></p></div>
       <label class="full">Date<input id="f-date" type="date" required></label>
-      <div class="tp"><label>Starts<input id="f-start" type="time"></label><label>Ends (optional)<input id="f-end" type="time"></label></div>
+      <div class="tp"><label>Starts<input id="f-start" type="time"></label><label><span id="f-endlab">Ends (optional)</span><input id="f-end" type="time"></label></div>
+      <div class="tp" id="f-reprow"><label>Repeats<select id="f-rep"><option value="">Never</option><option value="7">Every Week</option><option value="14">Every 2 Weeks</option></select></label><label id="f-untilrow">Until<input id="f-until" type="date"></label></div>
       <div class="full cat-pick" role="group" aria-labelledby="f-cats-lab"><span class="cat-lab" id="f-cats-lab">Ministry <span class="hint">Choose any that apply, or none</span></span><div class="cat-opts" id="f-cats"></div></div>
       <div class="full cat-pick" role="group" aria-labelledby="f-auds-lab"><span class="cat-lab" id="f-auds-lab">Who It’s For <span class="hint">Choose any that apply, or none</span></span><div class="cat-opts" id="f-auds"></div></div>
       <div id="f-att"></div>
@@ -2029,15 +2099,26 @@ body.srch-open{overflow:hidden}
         <label class="full">Banner Message (optional)<input id="f-bmsg" maxlength="140" placeholder="Leave empty to say what it replaces"></label>
       </div>
       <label class="full">Location<input id="f-loc" maxlength="80" placeholder="Sanctuary, Multi-Purpose Building, Fellowship Hall…"></label>
+      <div class="full rm-pickbox" role="group" aria-labelledby="f-rmlab"><span class="cat-lab" id="f-rmlab">Rooms &amp; Resources <span class="hint">Check everything this event will use</span></span><div class="rm-opts" id="f-rooms"></div><div class="rm-conf" id="f-conf" role="status" hidden></div></div>
       <label class="full">Details<textarea id="f-desc" maxlength="400"></textarea></label>
       <label class="full">Link (optional)<input id="f-url" type="url" placeholder="https://"></label>
       <p class="err full" id="f-err" hidden></p>
       <div class="dialog-actions full">
         <button class="btn danger" type="button" id="delBtn">Delete</button>
+        <button class="btn ghost" type="button" id="delSer" hidden>Delete This &amp; Later Dates</button>
         <button class="btn ghost" type="button" id="cancelBtn">Cancel</button>
-        <button class="btn primary" type="submit">Apply</button>
+        <button class="btn primary" type="submit" id="f-apply">Apply</button>
       </div>
     </form>
+  </div>
+</div>
+
+<div id="overlay18" class="overlay" style="z-index:32" hidden>
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlg18Title" aria-describedby="dlg18Text">
+    <h3 id="dlg18Title">Are You Sure You Want to Make This Public?</h3>
+    <p class="g-text" id="dlg18Text"></p>
+    <p class="rm-conf"><b>Not Recommended for Personal Events</b>Weddings, funerals, family reunions and other personal events should stay private. The public will see only “Reserved”.</p>
+    <div class="dialog-actions"><button class="btn ghost" type="button" id="pubYes">Make It Public</button><button class="btn primary" type="button" id="pubNo">Keep It Private</button></div>
   </div>
 </div>
 
@@ -2391,6 +2472,20 @@ function normalize(st){
   if(!Array.isArray(st.overrides))st.overrides=[];st.overrides=st.overrides.filter(o=>o&&o.wid&&/^\d{4}-\d{2}-\d{2}$/.test(o.date||""));
   if(!Array.isArray(st.notices))st.notices=(st.notice&&st.notice.text)?[{text:st.notice.text,url:st.notice.url||"",until:""}]:[];
   delete st.notice;
+  /* Rooms & Resources: the list, the service hold times, and private reservations (kept apart from st.events) */
+  if(!Array.isArray(st.resources))st.resources=[
+    {id:"mpb",name:"Multi-Purpose Building",kind:"room",hold:true},
+    {id:"gym",name:"Gym",kind:"room",in:"mpb",hold:true},
+    {id:"sfr",name:"Special Function Room",kind:"room",in:"mpb",hold:true},
+    {id:"sanctuary",name:"Sanctuary",kind:"room",hold:true},
+    {id:"conference",name:"Conference Room",kind:"room",hold:true},
+    {id:"bus15",name:"15 Passenger Bus",kind:"resource"},
+    {id:"van12",name:"12 Passenger Van",kind:"resource"}];
+  if(!Array.isArray(st.holds))st.holds=[
+    {id:"h-sunam",dow:0,start:"09:00",end:"12:30",title:"Sunday School & Morning Worship"},
+    {id:"h-sunpm",dow:0,start:"17:30",end:"19:30",title:"Sunday Evening Activities"},
+    {id:"h-wed",dow:3,start:"18:00",end:"21:00",title:"Wednesday Night Activities"}];
+  if(!Array.isArray(st.reserved))st.reserved=[];
   ["bulletins","newsletters"].forEach(k=>{if(Array.isArray(st[k]))st[k].sort((x,y)=>(y.d||"").localeCompare(x.d||""))});
   return st;
 }
@@ -2460,7 +2555,7 @@ function show(){
   document.querySelectorAll(".dd .menu a").forEach(a=>a.classList.toggle("cur",a.getAttribute("href")==="#"+r));
   document.title=(r==="home"?"":(cur.dataset.title+" · "))+"Rocky Hock Baptist Church";
   closeMenus();window.scrollTo(0,0);
-  if(r==="calendar"){renderGrid();renderDay();renderUp()}
+  if(r==="calendar"){renderGrid();renderDay();renderUp()}if(r==="rooms")renderRooms()
 }
 function closeMenus(){document.querySelectorAll(".dd[open]").forEach(d=>d.open=false);$("nav").classList.remove("open");$("navToggle").checked=false}
 window.addEventListener("hashchange",show);
@@ -2468,7 +2563,7 @@ document.querySelectorAll(".dd").forEach(d=>d.addEventListener("toggle",()=>{if(
 document.addEventListener("click",e=>{if(!e.target.closest(".dd")&&matchMedia("(min-width:981px)").matches)document.querySelectorAll(".dd[open]").forEach(o=>o.open=false)});
 $("nav").addEventListener("click",e=>{if(e.target.closest("a"))closeMenus()});
 document.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>{const t=$(b.dataset.jump);if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})}));
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(chgOpen){closeChg();return}dlgRet=null;closeDlg();document.querySelectorAll(".dd[open]").forEach(o=>o.open=false)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(chgOpen){closeChg();return}if(!$("overlay18").hidden){$("pubNo").click();return}dlgRet=null;closeDlg();document.querySelectorAll(".dd[open]").forEach(o=>o.open=false)}});
 
 /* ---------- documents ---------- */
 const PDF='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.5h6.5L14 5v11.5H4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10.5 1.5V5H14M6.5 9h5M6.5 12h5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>';
@@ -2641,11 +2736,86 @@ function wkOn(w,k){const it={...w,loc:w.loc||"",desc:w.note||"",date:k,weekly:tr
   return it}
 function eventsOn(k,withCx){
   const list=showOther?state.events.filter(e=>e.date===k&&evShown(e)&&!(showWeekly&&attachOK(e))):[];
+  if(showOther)list.push(...privOn(e=>e.date===k));
   if(showMonthly)for(const m of state.monthly||[])if(m.title&&evShown(m)&&moOn(m,k))list.push(moInst(m,k));
   if(showWeekly){const dow=fromKey(k).getDay(),cx=canceledOn(k);for(const w of state.weekly)if(w.dow===dow&&evShown(w)){if(!cx.has(w.id))list.push(wkOn(w,k));else if(withCx)list.push({...wkOn(w,k),labels:[],canceled:cx.get(w.id)||"",cxOnly:true})}
     for(const c of state.schedChanges||[])if(c.date===k&&!(withCx&&c.mode==="some"&&!c.note)){const it=changeItem(c);if(it)list.push(it)}}
   return list.sort(sortEv);
 }
+/* ---------- rooms and resources ---------- */
+/* private reservations: signed-in staff see them on the calendar with a lock; never in print, search, banners or the calendar feed */
+var rmPrinting=false;
+function privOn(test){return STAFF_VIEW()&&!rmPrinting?(state.reserved||[]).filter(e=>test(e)&&evShown(e)).map(e=>({...e,priv:true,title:"🔒 "+e.title,loc:rmNames(e.rooms)})):[]}
+const rmAll=()=>state.resources||[],rmList=()=>{const L=rmAll().filter(r=>!r.off),out=[];
+  for(const kind of ["room","resource"])for(const r of L)if(r.kind===kind&&!(r.in&&L.some(x=>x.id===r.in))){out.push(r);if(kind==="room")out.push(...L.filter(x=>x.in===r.id))}return out};
+const rmById=id=>rmAll().find(r=>r.id===id),rmNames=ids=>(ids||[]).map(i=>(rmById(i)||{}).name).filter(Boolean).join(", ");
+const rmByName=n=>{const k=normLoc(n).toLowerCase();return k?rmAll().find(r=>r.name.toLowerCase()===k||(r.aka||[]).some(a=>a.toLowerCase()===k)):null};
+/* booking a building books the rooms inside it; two bookings touch when they share any of these */
+const rmSpread=ids=>[...new Set((ids||[]).flatMap(i=>[i,...rmAll().filter(r=>r.in===i).map(r=>r.id)]))];
+const rmRoomsOf=e=>Array.isArray(e.rooms)?e.rooms:(r=>r?[r.id]:[])(rmByName(e.loc));
+const toMin=t=>{const [h,m]=t.split(":").map(Number);return h*60+m},DAY_END=1440;
+function rmSpan(e){if(!e.start)return{s:0,e:DAY_END,all:true};const s=toMin(e.start);return e.end?{s,e:toMin(e.end)}:{s,e:Math.min(s+120,DAY_END),open:true}}
+const rmWhen=b=>b.all?"All Day":fmtTime(b.start)+(b.end?" – "+fmtTime(b.end):"");
+/* everything booked on a date: public events, private reservations, monthly and weekly activities, and the service holds */
+function bookingsOn(k,opt){opt=opt||{};const dow=fromKey(k).getDay(),out=[],add=(o,kind,rooms,src)=>{if(rooms.length)out.push({...rmSpan(o),start:o.start||"",end:o.end||"",kind,rooms,title:o.title,id:o.id||"",src})};
+  for(const e of state.events)if(e.date===k&&e.title&&!e.attach)add(e,"ev",rmRoomsOf(e),e);
+  for(const e of state.reserved||[])if(e.date===k)add(e,"rs",e.rooms||[],e);
+  for(const m of state.monthly||[])if(m.title&&moOn(m,k)){const i=moInst(m,k);add(i,"ev",rmRoomsOf(i),m)}
+  const cx=canceledOn(k,true),holds=[];
+  for(const h of state.holds||[])if(+h.dow===dow&&h.start&&h.end){
+    const mains=(state.weekly||[]).filter(w=>w.dow===dow&&!isSideAct(w)&&w.start>=h.start&&w.start<h.end),gone=mains.length>0&&mains.every(w=>cx.has(w.id));let title=h.title,by=[];
+    if(gone){by=[...new Set(mains.flatMap(w=>cx.get(w.id)).filter(s=>s.t!=="change").map(s=>s.o))];if(!by.length)continue;title=by[0].title} /* closed that day: the rooms are free */
+    holds.push(h);
+    /* rooms the replacing event already lists show the event itself */
+    const own=rmSpread(by.flatMap(rmRoomsOf)),rooms=rmList().filter(r=>r.hold&&!own.includes(r.id)).map(r=>r.id);
+    if(rooms.length)out.push({...rmSpan(h),start:h.start,end:h.end,kind:"sv",rooms,title,id:"",hold:true,by,mains:mains.map(w=>w.id)})}
+  for(const w of state.weekly||[])if(w.dow===dow&&!cx.has(w.id)&&!holds.some(h=>w.start>=h.start&&w.start<h.end)){const i=wkOn(w,k);add({...i,id:""},"ev",rmRoomsOf(i),w)}
+  return out.sort((a,b)=>a.s-b.s||a.e-b.e)}
+/* what the public sees */
+const rmTitle=b=>b.kind==="rs"&&!STAFF_VIEW()?"Reserved":b.title;
+const rmFor=(list,id)=>{const r=rmById(id)||{};return list.flatMap(b=>{if(b.rooms.includes(id)||(r.in&&b.rooms.includes(r.in)))return[b];
+  const kid=b.rooms.map(rmById).find(x=>x&&x.in===id);return kid?[{...b,part:kid.name}]:[]})};
+function rmConflicts(k,rec,skipId,cancels){const span=rmSpan(rec),mine=rmSpread(rec.rooms);if(!mine.length)return[];
+  return bookingsOn(k).filter(b=>!(b.id&&b.id===skipId)&&b.s<span.e&&b.e>span.s&&!(b.hold&&((b.by||[]).some(o=>o.id===skipId)||(b.mains.length&&b.mains.every(i=>(cancels||[]).includes(i))))))
+    .map(b=>({b,rooms:mine.filter(i=>rmSpread(b.rooms).includes(i))})).filter(x=>x.rooms.length)}
+
+var rmMode="day",rmSel="",rmDate="";
+try{const v=localStorage.getItem("rhbc-rmview");if(v==="week"||v==="day")rmMode=v}catch(e){}
+function rmPicked(){const L=rmList();return rmSel==="room"||rmSel==="resource"?L.filter(r=>r.kind===rmSel):rmSel?L.filter(r=>r.id===rmSel):L}
+function rmNode(tag,b,cls,...kids){const can=STAFF_VIEW()&&b.id&&(b.kind==="rs"||state.events.some(e=>e.id===b.id));const n=el(can?"button":tag,{className:cls+" rk-"+b.kind},...kids);
+  if(can){n.type="button";n.onclick=()=>openEvent(b.id);n.setAttribute("aria-label","Edit "+b.title+", "+rmWhen(b))}return n}
+const rmText=b=>(b.kind==="rs"&&STAFF_VIEW()?"🔒 ":"")+(b.part?b.part+": ":"")+rmTitle(b);
+function renderRooms(){const box=$("rmBody");if(!box)return;document.querySelectorAll(".rm-manage").forEach(b=>b.hidden=!STAFF_VIEW());if(!rmDate)rmDate=TODAY;if(rmSel&&!["room","resource"].includes(rmSel)&&!rmList().some(r=>r.id===rmSel))rmSel="";
+  const phone=matchMedia("(max-width:700px)").matches,go=n=>{const d=fromKey(rmDate);d.setDate(d.getDate()+n);rmDate=keyOf(d);renderRooms()};
+  const wk0=fromKey(rmDate);wk0.setDate(wk0.getDate()-wk0.getDay());const days=[...Array(7)].map((_,i)=>{const d=new Date(wk0);d.setDate(d.getDate()+i);return keyOf(d)});
+  const nice=(k,o)=>fromKey(k).toLocaleDateString("en-US",o),head=rmMode==="day"?nice(rmDate,{weekday:phone?"short":"long",month:phone?"short":"long",day:"numeric",year:"numeric"}):nice(days[0],{month:"short",day:"numeric"})+" – "+nice(days[6],{month:"short",day:"numeric",year:"numeric"});
+  const seg=el("div",{className:"seg",role:"group",ariaLabel:"View"},...[["day","Day"],["week","Week"]].map(([v,t])=>{const b=el("button",{type:"button",textContent:t});b.setAttribute("aria-pressed",String(rmMode===v));b.onclick=()=>{rmMode=v;try{localStorage.setItem("rhbc-rmview",v)}catch(e){}renderRooms()};return b}));
+  const arrow=(n,t,p)=>{const b=el("button",{type:"button",className:"iconbtn"});b.setAttribute("aria-label",t);b.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="'+p+'" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.onclick=()=>go(n);return b};
+  const step=rmMode==="day"?1:7,bar=el("div",{className:"rm-bar"},el("h2",{textContent:head,ariaLive:"polite"}),seg,arrow(-step,"Previous","M10 3 5 8l5 5"),gBtn("Today","ghost small",()=>{rmDate=TODAY;renderRooms()}),arrow(step,"Next","m6 3 5 5-5 5"));
+  const sel=el("select"),opt=(v,t)=>el("option",{value:v,textContent:t});sel.append(opt("","All Rooms & Resources"),opt("room","Rooms Only"),opt("resource","Resources Only"),...rmList().map(r=>opt(r.id,r.name)));sel.value=rmSel;sel.onchange=()=>{rmSel=sel.value;renderRooms()};
+  const dt=el("input",{type:"date",value:rmDate});dt.onchange=()=>{if(/^\d{4}-\d{2}-\d{2}$/.test(dt.value)){rmDate=dt.value;renderRooms()}};
+  const key=el("div",{className:"rm-key"},...[["ev","Church Event"],["rs","Reserved"],["sv","Regular Services"]].map(([k,t])=>el("span",{},el("i",{className:"rk-"+k}),t)));
+  box.replaceChildren(bar,el("div",{className:"rm-pick"},el("label",{},"Show",sel),el("label",{},"Go to Date",dt)),key,(rmMode==="day"?(phone?rmDayCards:rmDayGrid):(phone?rmWeekCards:rmWeekGrid))(days),
+    STAFF_VIEW()?el("p",{className:"rm-ask",textContent:"Staff see the name of each private reservation, marked with a lock. The public sees only “Reserved”. Tap a booking to edit it."}):el("p",{className:"rm-ask"},"To reserve a room or vehicle, please ",el("a",{href:"#contact",textContent:"contact the church office"}),"."))}
+const rmGroups=(L,fn)=>{const out=[];for(const [kind,t] of [["room","Rooms"],["resource","Resources"]]){const g=L.filter(r=>r.kind===kind);if(g.length)out.push(...fn(g,t))}return out};
+function rmDayGrid(){const all=bookingsOn(rmDate),L=rmPicked();let a=7,z=22;all.forEach(b=>{if(!b.all){a=Math.min(a,Math.floor(b.s/60));z=Math.max(z,Math.ceil(b.e/60))}});
+  const n=z-a,pc=m=>Math.max(0,Math.min(100,(m/60-a)/n*100)),hrs=el("div",{className:"rm-hrs"});for(let h=a+1;h<z;h++)hrs.append(el("span",{style:"left:"+(h-a)/n*100+"%",textContent:(h%12||12)+(h<12?" AM":" PM")}));
+  const row=r=>{const trk=el("div",{className:"rm-trk",style:"--hn:"+n}),lanes=[];
+    for(const b of rmFor(all,r.id)){let i=lanes.findIndex(e=>e<=b.s);if(i<0){i=lanes.length;lanes.push(0)}lanes[i]=b.e;const x=pc(b.s),t=rmText(b);
+      const nd=rmNode("div",b,"rm-bk",el("span",{textContent:t}));nd.style.cssText="left:calc("+x+"% + 2px);width:calc("+(pc(b.e)-x)+"% - 4px);top:"+(6+i*38)+"px";nd.title=t+" · "+rmWhen(b);trk.append(nd)}
+    trk.style.minHeight=Math.max(1,lanes.length)*38+8+"px";
+    return el("div",{className:"rm-row"},el("div",{className:"rm-nm"+(r.in&&!rmSel?" sub":"")},r.name),trk)};
+  return el("div",{className:"rm-box"},el("div",{className:"rm-row"},el("div",{className:"rm-nm"}),hrs),...rmGroups(L,(g,t)=>[el("div",{className:"rm-sec",textContent:t}),...g.map(row)]))}
+function rmDayCards(){const all=bookingsOn(rmDate);return el("div",{className:"rm-cards"},...rmPicked().map(r=>{const L=rmFor(all,r.id);
+  return el("div",{className:"rm-card"},el("h3",{},r.name),...(L.length?L.map(b=>rmNode("div",b,"rm-li",rmText(b),el("small",{textContent:rmWhen(b)}))):[el("p",{className:"rm-free",textContent:"Open All Day"})]))}))}
+function rmWeekGrid(days){const by=days.map(k=>bookingsOn(k)),L=rmPicked();
+  const hd=el("tr",{},el("th"),...days.map(k=>{const b=el("button",{type:"button",textContent:DAYNAMES[fromKey(k).getDay()].slice(0,3)+" "+fromKey(k).getDate()});b.setAttribute("aria-label","Open "+longDate(k));b.onclick=()=>{rmDate=k;rmMode="day";renderRooms()};return el("th",{className:k===TODAY?"today":"",scope:"col"},b)}));
+  const row=r=>el("tr",{},el("th",{className:r.in&&!rmSel?"sub":"",scope:"row",textContent:r.name}),...by.map(a=>el("td",{},...rmFor(a,r.id).map(b=>rmNode("div",b,"rm-li",rmText(b),el("small",{textContent:rmWhen(b)}))))));
+  const sec=t=>{const c=el("td",{className:"rm-sec",colSpan:8,textContent:t});return el("tr",{},c)};
+  return el("div",{className:"rm-box rm-wk"},el("table",{},el("thead",{},hd),el("tbody",{},...rmGroups(L,(g,t)=>[sec(t),...g.map(row)]))))}
+function rmWeekCards(days){const want=rmPicked().map(r=>r.id);return el("div",{className:"rm-cards"},...days.map(k=>{
+  const L=bookingsOn(k).filter(b=>want.some(i=>rmFor([b],i).length));
+  return el("div",{className:"rm-card"},el("h3",{},longDate(k),k===TODAY?el("small",{textContent:"Today"}):null),...(L.length?L.map(b=>rmNode("div",b,"rm-li",(b.kind==="rs"&&STAFF_VIEW()?"🔒 ":"")+rmTitle(b),el("small",{textContent:rmWhen(b)+" · "+(b.hold&&!b.by.length?"All Rooms":b.hold?"All Other Rooms":rmNames(b.rooms))}))):[el("p",{className:"rm-free",textContent:rmSel?"Open All Day":"Nothing Booked"})]))}))}
 let canEditFlag=false;
 const activeNotices=()=>(state.notices||[]).filter(n=>n.text&&(!n.until||n.until>=TODAY));
 function paintNotice(){
@@ -2884,6 +3054,7 @@ function descEl(t,cls){const p=el("p",{className:((cls||"")+" keep-lines").trim(
   return el("div",{className:"desc-wrap"},p,b)}
 function evRow(e,withDate){
   const h=el("h4",{textContent:e.title});if(e.sample)h.append(el("span",{className:"tag",textContent:"Example"}));
+  if(e.priv)h.append(el("span",{className:"tag",textContent:"Public Sees “Reserved”"}));
   (e.labels||[]).forEach(l=>h.append(el("span",{className:"tag lbl-tag",textContent:l.title})));
   if(e.monthly)h.append(el("span",{className:"tag mo-tag",textContent:e.movedFrom?"Moved from "+shortDate(e.movedFrom).replace(/^\w+, /,""):e.mode==="day"?ordDay(+e.day)+" of Each Month":(e.n==-1?"Last":ORD[e.n])+" "+DAYNAMES[e.dow]+" of the Month"}));
   const when=el("div",{className:"when"});
@@ -2916,14 +3087,14 @@ function renderDay(){
 function renderUp(){
   const ul=$("upList");ul.replaceChildren();
   const end=new Date(now);end.setDate(end.getDate()+27);const ek=keyOf(end);
-  const evs=showOther?state.events.filter(e=>e.date>=TODAY&&e.date<=ek&&evShown(e)):[];
+  const evs=showOther?[...state.events.filter(e=>e.date>=TODAY&&e.date<=ek&&evShown(e)),...privOn(e=>e.date>=TODAY&&e.date<=ek)]:[];
   if(showMonthly){const d=fromKey(TODAY);for(let i=0;i<=27;i++){const k=keyOf(d);for(const m of state.monthly||[])if(m.title&&evShown(m)&&moOn(m,k))evs.push(moInst(m,k));d.setDate(d.getDate()+1)}}
   if(showWeekly)for(const c of state.schedChanges||[])if(c.date>=TODAY&&c.date<=ek){const it=changeItem(c);if(it)evs.push(it)}
   evs.sort(sortEv);
   if(!evs.length)ul.append(el("li",{className:"meta",style:"padding-top:8px",textContent:"Nothing in the next four weeks with the filters you’ve chosen."}));
   for(const e of evs)ul.append(evRow(e,true));
 }
-function renderAll(){safe("Weekly Schedule",renderWeekly,null,"schedule");safe("Live Stream",renderLive,null,"worship");safe("Staff",renderStaff,"staffList");safe("Special Events",renderSpecials,"specialList");safe("Photos",renderPhotos,"gallery");safe("Notices",renderNotice,null,"");safe("Coming Up",renderNext,"nextUp");safe("Bulletins and Newsletters",renderDocs,null,"bulletins");safe("Job Openings",renderJobs,"jobList");safe("Calendar Filters",renderFilters,"filters");safe("Calendar",renderGrid,"grid");safe("Selected Day",renderDay,"dayList");safe("Upcoming Events",renderUp,"upList");if(typeof renderServices==="function")safe("Worship Services",renderServices,"svcList");
+function renderAll(){safe("Weekly Schedule",renderWeekly,null,"schedule");safe("Live Stream",renderLive,null,"worship");safe("Staff",renderStaff,"staffList");safe("Special Events",renderSpecials,"specialList");safe("Photos",renderPhotos,"gallery");safe("Notices",renderNotice,null,"");safe("Coming Up",renderNext,"nextUp");safe("Bulletins and Newsletters",renderDocs,null,"bulletins");safe("Job Openings",renderJobs,"jobList");safe("Calendar Filters",renderFilters,"filters");safe("Calendar",renderGrid,"grid");safe("Selected Day",renderDay,"dayList");safe("Upcoming Events",renderUp,"upList");safe("Rooms and Resources",renderRooms,"rmBody");if(typeof renderServices==="function")safe("Worship Services",renderServices,"svcList");
   $("savebar").hidden=!editing;$("saveMsg").textContent=dirty?"You have unsaved changes":"Editing is on";
   toggles.forEach(t=>t.textContent=editing?"Editing…":t.dataset.label);
   $("saveBtn").disabled=!dirty;$("discardBtn").disabled=!dirty;document.body.classList.toggle("editing",editing);
@@ -3045,34 +3216,74 @@ function syncBanHint(){const v=$("f-banner").value,cx=fatt.get()?null:fcx.get(),
 [fatt.r0,fatt.r1,fatt.sel].forEach(x=>x.addEventListener("change",syncEvForm));$("f-banner").addEventListener("change",syncBanHint);f.date.addEventListener("input",syncEvForm);f.date.addEventListener("change",syncEvForm);
 const cxEmpty=c=>c&&c.mode==="some"&&!c.ids.length;
 const fcx=cxEditor(()=>/^\d{4}-\d{2}-\d{2}$/.test(f.date.value)?fromKey(f.date.value).getDay():null,{hideEmpty:true,main:true,partFn:()=>partOfDay(f.start.value)});
-$("f-cx").replaceWith(fcx.box);f.start.addEventListener("input",()=>{fcx.draw();syncBanHint()});fcx.box.addEventListener("change",()=>setTimeout(syncBanHint,0));fcx.box.addEventListener("click",()=>setTimeout(syncBanHint,0));f.date.addEventListener("input",fcx.draw);f.date.addEventListener("change",fcx.draw);
+$("f-cx").replaceWith(fcx.box);fcx.box.addEventListener("change",()=>setTimeout(()=>rmFormConf(),0));f.start.addEventListener("input",()=>{fcx.draw();syncBanHint()});fcx.box.addEventListener("change",()=>setTimeout(syncBanHint,0));fcx.box.addEventListener("click",()=>setTimeout(syncBanHint,0));f.date.addEventListener("input",fcx.draw);f.date.addEventListener("change",fcx.draw);
 let editingId=null,delArmed=false;
+/* Private (default for new entries): the public sees only "Reserved"; the name and details are for signed-in staff */
+const PERSONAL=/\b(weddings?|wedding|bridal|bride|groom|nuptials?|vow renewal|engagement|rehearsal dinner|receptions?|funerals?|homegoing|home going|visitation|viewing|graveside|memorial service|celebration of life|bereavement|reunions?|birthdays?|b-?day|showers?|sweet (16|sixteen)|quincea\S*|retirement|(graduation|family|private|personal|anniversary|baby|gender reveal) (party|event|gathering|dinner|lunch|luncheon|meal|celebration|function)|(\d+(st|nd|rd|th)|wedding) anniversary|gender reveal)\b/i;
+let rmPubOK=false,rmConfKey="";
+const rmChecked=()=>[...$("f-rooms").querySelectorAll("input:checked")].map(i=>i.value);
+function rmFormOpen(e,priv){rmPubOK=!!e&&!priv;rmConfKey="";
+  const had=e?rmRoomsOf(e):[];$("f-rooms").replaceChildren(...rmList().concat(rmAll().filter(r=>r.off&&had.includes(r.id))).map(r=>{const cb=el("input",{type:"checkbox",value:r.id});cb.checked=had.includes(r.id);return el("label",{className:"rm-opt"},cb,el("span",{textContent:r.name}))}));
+  $("f-priv").checked=priv;$("f-rep").value="";$("f-until").value="";$("f-reprow").hidden=!!e;$("delSer").hidden=!(e&&e.ser);$("delSer").textContent="Delete This & Later Dates";delete $("delSer").dataset.armed;rmFormSync()}
+function rmFormSync(){const p=$("f-priv").checked;$("f-privbox").classList.toggle("pub",!p);
+  $("f-privhint").textContent=p?"Visitors see “Reserved” with the time and room, and nothing on the Church Calendar. Uncheck for church events such as Pickleball or a Deacon’s Meeting.":"Everyone can see this event’s name and details on the Church Calendar.";
+  $("f-endlab").textContent=p?"Ends":"Ends (optional)";$("f-untilrow").hidden=!$("f-rep").value;
+  const lab=n=>$(n).closest(".cat-pick"),hide=[lab("f-cats"),lab("f-auds"),$("f-spb"),$("f-loc").closest("label"),$("f-url").closest("label")];hide.forEach(n=>n.hidden=p);
+  if(p){fatt.box.hidden=true;fcx.box.hidden=true}else{syncEvForm()}rmFormConf()}
+function rmFormRec(){return{start:f.start.value||"",end:f.end.value||"",rooms:rmChecked()}}
+function rmFormDates(){const d=f.date.value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return[];const n=+$("f-rep").value,u=$("f-until").value,out=[d];if(!editingId&&n&&u>d){const x=fromKey(d);while(out.length<53){x.setDate(x.getDate()+n);const k=keyOf(x);if(k>u)break;out.push(k)}}return out}
+function rmFormConf(){const box=$("f-conf"),rec=rmFormRec(),priv=$("f-priv").checked,c=!priv&&!fatt.get()?fcx.get():null;
+  const hits=rmFormDates().flatMap(k=>rmConflicts(k,rec,editingId,c?cxIds(c,fromKey(k).getDay()):[]).map(x=>({...x,k})));
+  box.hidden=!hits.length;$("f-apply").textContent=hits.length?"Save Anyway":"Apply";
+  if(hits.length)box.replaceChildren(el("b",{textContent:"Already Booked"}),...hits.slice(0,5).map(h=>el("span",{textContent:rmNames(h.rooms)+": "+h.b.title+", "+shortDate(h.k)+", "+rmWhen(h.b)})),hits.length>5?el("span",{textContent:"and "+(hits.length-5)+" more"}):"");return hits.length}
+let rmAsk=null;
+function askPublic(yes,no){rmAsk={yes,no};const t=f.title.value.trim();$("dlg18Text").textContent=(t?"“"+t+"” looks like a personal event. ":"")+"If you make it public, everyone can see its name, date, time and details on the website, in search and in the calendars people subscribe to.";$("overlay18").hidden=false;setTimeout(()=>$("pubNo").focus(),30)}
+$("pubYes").onclick=()=>{const a=rmAsk;rmAsk=null;$("overlay18").hidden=true;rmPubOK=true;$("f-priv").checked=false;rmFormSync();if(a&&a.yes)a.yes()};
+$("pubNo").onclick=()=>{const a=rmAsk;rmAsk=null;$("overlay18").hidden=true;$("f-priv").checked=true;rmFormSync();$("f-priv").focus()};
+$("f-loc").closest(".loc-pick").addEventListener("change",()=>{const r=rmByName(f.loc.value),cb=r&&[...$("f-rooms").querySelectorAll("input")].find(i=>i.value===r.id);if(cb)cb.checked=true;rmFormConf()});
+$("overlay18").addEventListener("click",e=>{if(e.target===$("overlay18"))$("pubNo").click()});
+$("f-priv").addEventListener("change",()=>{if(!$("f-priv").checked&&!rmPubOK&&PERSONAL.test(f.title.value+" "+f.desc.value))askPublic();rmFormSync()});
+f.title.addEventListener("input",()=>{rmPubOK=false});
+["f-rep","f-until","f-start","f-end","f-date","f-rooms"].forEach(i=>{$(i).addEventListener("change",rmFormSync)});
 function openEvent(id){
-  const e=id?state.events.find(x=>x.id===id):null;editingId=e?e.id:null;delArmed=false;
-  dlgRet=null;$("dlgTitle").textContent=e?"Edit "+e.title:"Add a One-Time Event";
+  const pv=id?(state.reserved||[]).find(x=>x.id===id):null,e=id?(pv||state.events.find(x=>x.id===id)):null;editingId=e?e.id:null;delArmed=false;
+  dlgRet=null;$("dlgTitle").textContent=e?"Edit "+e.title:"Add an Event or Reservation";
   f.title.value=e?e.title:"";f.date.value=e?e.date:selected;setCats(e?evCats(e):[]);setAuds(e?evAuds(e):[]);
   f.start.value=e?(e.start||""):"";f.end.value=e?(e.end||""):"";f.loc.value=e?(e.loc||""):"";f.loc._syncLoc();f.desc.value=e?(e.desc||""):"";f.url.value=e?(e.url||""):"";
-  fcx.set(e?e.cancels:null);fatt.set(e?e.attach:"");$("f-banner").value=e&&(e.banner==="on"||e.banner==="off")?e.banner:"";$("f-live").checked=!!(e&&e.live);$("f-bmsg").value=e?(e.bmsg||""):"";syncEvForm();$("delBtn").hidden=!e;$("delBtn").textContent="Delete";$("f-err").hidden=true;
+  fcx.set(e?e.cancels:null);fatt.set(e?e.attach:"");$("f-banner").value=e&&(e.banner==="on"||e.banner==="off")?e.banner:"";$("f-live").checked=!!(e&&e.live);$("f-bmsg").value=e?(e.bmsg||""):"";syncEvForm();rmFormOpen(e,e?!!pv:true);$("delBtn").hidden=!e;$("delBtn").textContent="Delete";$("f-err").hidden=true;
   $("overlay").hidden=false;setTimeout(()=>f.title.focus(),30);
 }
-function closeDlg(){["overlay","overlay2","overlay3","overlay4","overlay5","overlay6","overlay7","overlay8","overlay9","overlay11","overlay12","overlay13","overlay14","overlay15","overlay16","overlay17"].forEach(i=>$(i).hidden=true);closeChg()}
+function closeDlg(){["overlay","overlay2","overlay3","overlay4","overlay5","overlay6","overlay7","overlay8","overlay9","overlay11","overlay12","overlay13","overlay14","overlay15","overlay16","overlay17"].forEach(i=>$(i).hidden=true);$("overlay18").hidden=true;closeChg()}
 $("cancelBtn").onclick=cancelDlg;$("nCancel").onclick=closeDlg;
 [$("overlay"),$("overlay2"),$("overlay3"),$("overlay4"),$("overlay5"),$("overlay6"),$("overlay7"),$("overlay8"),$("overlay9"),$("overlay11"),$("overlay12"),$("overlay13"),$("overlay14"),$("overlay15"),$("overlay16"),$("overlay17")].forEach(o=>o.addEventListener("click",e=>{if(e.target===o){dlgRet=null;closeDlg()}}));
 $("evForm").addEventListener("submit",ev=>{
   ev.preventDefault();
   const t=f.title.value.trim(),d=f.date.value,err=m=>{$("f-err").textContent=m;$("f-err").hidden=false};
+  const priv=$("f-priv").checked;
   if(!t)return err("Give the event a name.");
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return err("Pick a date for the event.");
   if(f.end.value&&!f.start.value)return err("Add a start time, or clear the end time.");
   if(f.end.value&&f.start.value&&f.end.value<=f.start.value)return err("The end time needs to be after the start time.");
   if(f.url.value.trim()&&!safeUrl(f.url.value.trim()))return err("The link should start with https://");
+  if(!priv&&!rmPubOK&&PERSONAL.test(t+" "+f.desc.value)){askPublic(()=>$("evForm").requestSubmit());return}
+  const rooms=rmChecked();
+  if(priv&&!rooms.length)return err("Check at least one room or resource. For a church event that everyone should see, uncheck Private.");
+  if(priv&&f.start.value&&!f.end.value)return err("Add an end time, so others can see when it’s free again. For an all-day reservation, clear the start time.");
+  if(!editingId&&$("f-rep").value&&!($("f-until").value>d))return err("Pick the last date for the repeat.");
+  if(priv){const old=editingId?[...state.reserved,...state.events].find(x=>x.id===editingId):null,ser=old&&old.ser||(rmFormDates().length>1?newId("s"):"");
+    const made=rmFormDates().map((k,i)=>({id:i||!editingId?newId("r"):editingId,title:t,date:k,start:f.start.value||"",end:f.end.value||"",rooms,desc:f.desc.value.trim(),...(ser?{ser}:{})}));
+    state.events=state.events.filter(x=>x.id!==editingId);state.reserved=[...state.reserved.filter(x=>x.id!==editingId),...made].sort(sortEv);
+    dirty=true;goDate(d);rmDate=d;editing=true;closeDlg();renderAll();savedDlg();toast("Reservation "+(old?"updated":made.length>1?"added on "+made.length+" dates":"added")+". Press “Save Changes” to publish it.");return}
   const att=fatt.get();const cxv=att?null:fcx.get();if(cxEmpty(cxv))return err("Check at least one regular activity to cancel, or choose Keep as Usual.");
-  const rec={id:editingId||("e"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),title:t,date:d,cats:getCats(),auds:getAuds(),cat:getCats()[0]||"",start:f.start.value||"",end:f.end.value||"",loc:normLoc(f.loc.value),desc:f.desc.value.trim(),url:f.url.value.trim()};if(cxv)rec.cancels=cxv;{const bv=$("f-banner").value;if(bv)rec.banner=bv;if($("f-live").checked)rec.live=true;const bm=$("f-bmsg").value.trim();if(bm)rec.bmsg=bm}if(att){rec.attach=att;const w=state.weekly.find(x=>x.id===att);if(w&&!rec.start){rec.start=w.start;rec.end=w.end||""}}rememberLocation(rec.loc);
-  const i=state.events.findIndex(x=>x.id===rec.id);if(i>=0)state.events[i]=rec;else state.events.push(rec);
+  const rec={id:editingId||("e"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),title:t,date:d,cats:getCats(),auds:getAuds(),cat:getCats()[0]||"",start:f.start.value||"",end:f.end.value||"",loc:normLoc(f.loc.value),desc:f.desc.value.trim(),url:f.url.value.trim()};if(cxv)rec.cancels=cxv;{const bv=$("f-banner").value;if(bv)rec.banner=bv;if($("f-live").checked)rec.live=true;const bm=$("f-bmsg").value.trim();if(bm)rec.bmsg=bm}if(att){rec.attach=att;const w=state.weekly.find(x=>x.id===att);if(w&&!rec.start){rec.start=w.start;rec.end=w.end||""}}rememberLocation(rec.loc);{const lr=rmByName(rec.loc);if(rooms.length||lr)rec.rooms=rooms}
+  state.reserved=state.reserved.filter(x=>x.id!==rec.id);const i=state.events.findIndex(x=>x.id===rec.id),dates=rmFormDates();if(i>=0){if(state.events[i].ser)rec.ser=state.events[i].ser;state.events[i]=rec}else{if(dates.length>1)rec.ser=newId("s");state.events.push(rec,...dates.slice(1).map(k=>({...rec,id:newId("e"),date:k})))}
+  rmDate=d;
   state.events.sort(sortEv);dirty=true;selected=d;const dd=fromKey(d);view=new Date(dd.getFullYear(),dd.getMonth(),1);
   editing=true;closeDlg();renderAll();savedDlg();toast(i>=0?"Event updated. Press “Save Changes” to publish it.":"Event added. Press “Save Changes” to publish it.");
 });
-$("delBtn").onclick=()=>{if(!delArmed){delArmed=true;$("delBtn").textContent="Tap again to delete";return}state.events=state.events.filter(x=>x.id!==editingId);dirty=true;closeDlg();renderAll();toast("Event removed. Save the calendar to publish the change.")};
+$("delBtn").onclick=()=>{if(!delArmed){delArmed=true;$("delBtn").textContent="Tap again to delete";return}state.events=state.events.filter(x=>x.id!==editingId);state.reserved=state.reserved.filter(x=>x.id!==editingId);dirty=true;closeDlg();renderAll();toast("Event removed. Save the calendar to publish the change.")};
+$("delSer").onclick=()=>{const b=$("delSer");if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Tap Again to Delete";return}
+  const x=[...state.events,...state.reserved].find(y=>y.id===editingId);if(!x)return;const keep=y=>!(y.ser===x.ser&&y.date>=x.date);state.events=state.events.filter(keep);state.reserved=state.reserved.filter(keep);published("This date and the later ones were removed.")};
 $("addBtn").onclick=openChooser;
 const toggles=[...document.querySelectorAll(".edit-toggle")];
 toggles.forEach(t=>t.onclick=()=>{editing=!editing;renderAll();if(editing){toast("Editing is on. Make your changes, then press “Save Changes”.");if(t.closest('[data-route="calendar"]'))editJump()}});
@@ -3082,6 +3293,25 @@ function scrollToEl(n){if(!n)return;const hd=document.querySelector("header.top"
 function editJump(){scrollToEl(document.querySelector(".cal-bar"))}
 function dayJump(){if(!editing||calMode!=="month")return;const p=$("dayPanel"),r=p.getBoundingClientRect();if(r.top>innerHeight*.55)scrollToEl(p)}
 document.querySelectorAll(".hero-add").forEach(b=>b.onclick=openChooser);
+document.querySelectorAll(".rm-add").forEach(b=>b.onclick=()=>{selected=rmDate||TODAY;openEvent(null)});
+document.querySelectorAll(".rm-manage").forEach(b=>b.onclick=openRooms);
+matchMedia("(max-width:700px)").addEventListener("change",()=>renderRooms());
+/* Manage Rooms & Resources: the list and the times rooms are held for regular services */
+function openRooms(){dlgRet=null;const L=JSON.parse(JSON.stringify(state.resources)),H=JSON.parse(JSON.stringify(state.holds)),box=el("div",{className:"full",style:"display:grid;gap:10px"});
+  const tick=(o,k,t,inv)=>{const c=el("input",{type:"checkbox"});c.checked=inv?!o[k]:!!o[k];c.onchange=()=>{const v=inv?!c.checked:c.checked;if(v)o[k]=true;else delete o[k]};return el("label",{},c,t)};
+  const draw=foc=>{box.replaceChildren(...L.map(r=>{const nm=el("input",{value:r.name,maxLength:50});nm.oninput=()=>r.name=nm.value;if(r===foc)setTimeout(()=>nm.focus(),30);
+      const ty=el("select",{},el("option",{value:"room",textContent:"Room"}),el("option",{value:"resource",textContent:"Resource"}));ty.value=r.kind;ty.onchange=()=>{r.kind=ty.value;if(r.kind==="room")r.hold=true;else{delete r.hold;delete r.in}draw()};
+      const par=el("select",{},el("option",{value:"",textContent:"None"}),...L.filter(x=>x!==r&&x.kind==="room"&&!x.in&&x.name).map(x=>el("option",{value:x.id,textContent:x.name})));par.value=r.in||"";par.onchange=()=>{if(par.value)r.in=par.value;else delete r.in};
+      const kids=L.some(x=>x.in===r.id),chk=el("div",{className:"full rm-chk"},tick(r,"off","In Use",true),r.kind==="room"?tick(r,"hold","Held During Regular Services"):null);
+      if(r.fresh)chk.append(gBtn("Remove","ghost small",()=>{L.splice(L.indexOf(r),1);draw()}));
+      return el("div",{className:"rm-man"},el("label",{className:"full"},"Name",nm),el("label",{},"Type",ty),r.kind==="room"&&!kids?el("label",{},"Inside",par):null,chk)}),
+    gBtn("+ Add a Room or Resource","ghost",()=>{const r={id:newId("rm"),name:"",kind:"room",hold:true,fresh:true};L.push(r);draw(r)}))};draw();
+  const hs=H.map(h=>{const a=el("input",{type:"time",value:h.start}),z=el("input",{type:"time",value:h.end});a.onchange=()=>h.start=a.value;z.onchange=()=>h.end=z.value;
+    return el("div",{className:"rm-man"},el("b",{className:"full",textContent:DAYNAMES[h.dow]+" · "+h.title}),el("label",{},"From",a),el("label",{},"To",z))});
+  gOpen("Manage Rooms & Resources","Booking a building also books the rooms inside it. Uncheck In Use to take something off the list and keep its past reservations.",[gForm([box,el("div",{className:"full",style:"display:grid;gap:10px"},el("p",{className:"ms-grp",textContent:"Regular Service Times"}),...hs)],"Apply",()=>{
+    if(L.some(r=>!r.name.trim()))return"Give each room or resource a name.";const n=L.map(r=>r.name.trim().toLowerCase());if(new Set(n).size<n.length)return"Two of these have the same name.";
+    if(H.some(h=>!h.start||!h.end||h.end<=h.start))return"Each service time needs a start and a later end.";
+    L.forEach(r=>{r.name=normLoc(r.name);delete r.fresh;const o=state.resources.find(x=>x.id===r.id);if(o&&o.name!==r.name)r.aka=[...new Set([...(r.aka||[]),o.name])]});state.resources=L;state.holds=H;published("Rooms and resources updated.")})])}
 $("doneBtn").onclick=()=>{if(saving){doneAfterSave=true;$("saveMsg").textContent="Saving… Editing will close when done";return}if(dirty){toast("Save or discard your changes first.");return}editing=false;renderAll()};
 $("discardBtn").onclick=()=>{state=normalize(JSON.parse(JSON.stringify(SAVED)));dirty=false;renderAll();toast("Changes discarded.")};
 
@@ -3549,7 +3779,7 @@ document.querySelectorAll(".ms-edit").forEach(b=>b.onclick=()=>manage("week"));
 /* + Add */
 function openChooser(){dlgRet=null;const re={fn:openChooser,save:false};const box=el("div",{className:"choices"});
   const ch=(ico,t,s,fn)=>{const b=el("button",{type:"button",className:"choice"});b.innerHTML=CH_ICO[ico];b.append(el("span",{},el("b",{textContent:t}),el("span",{textContent:s})));b.onclick=fn;box.append(b)};
-  ch("ev","A One-Time Event","Blood Drive, Luncheon, Special Service",()=>{closeDlg();openEvent(null);dlgRet=re});
+  ch("ev","An Event or Reservation","Special Service, Luncheon, Room or Vehicle Reservation",()=>{closeDlg();openEvent(null);dlgRet=re});
   ch("wk","A Weekly Activity","Sunday School, Choir Practice, Bible Study",()=>openWeeklyOne(null,re));
   ch("mo","A Monthly Event","Church Conference, Deacons’ Meeting",()=>openMonthlyOne(null,re));
   ch("no","Cancel Activities for a Specified Date","Holiday Week, Weather, Building Work",()=>openChangeOne(null,re));
@@ -3629,7 +3859,7 @@ function prRange(o){const t=fromKey(TODAY);let a,b;
   else if(o.range==="year"){const y=+o.year||t.getFullYear();a=new Date(y,0,1);b=new Date(y,11,31)}
   else{a=fromKey(o.from);b=fromKey(o.to||o.from)}
   return [keyOf(a),keyOf(b)]}
-function prItems(k,o){const sv=[showWeekly,showMonthly,showOther];showWeekly=o.wk;showMonthly=o.mo;showOther=o.ot;let L;try{L=eventsOn(k)}finally{showWeekly=sv[0];showMonthly=sv[1];showOther=sv[2]}return L}
+function prItems(k,o){const sv=[showWeekly,showMonthly,showOther];showWeekly=o.wk;showMonthly=o.mo;showOther=o.ot;let L;rmPrinting=true;try{L=eventsOn(k)}finally{rmPrinting=false;showWeekly=sv[0];showMonthly=sv[1];showOther=sv[2]}return L}
 const prT=t=>{if(!t)return"";let [h,m]=t.split(":").map(Number);const ap=h>=12?"p":"a";h=h%12||12;return h+":"+pad(m)+ap};
 const prName=it=>{const l=(it.labels||[]).filter(x=>!x.ovr).map(x=>x.title);return it.title+(l.length?" – "+l.join(", "):"")};
 const prDesc=it=>{const d=(it.desc||it.note||"").replace(/\s+/g," ").trim();return d.length>180?d.slice(0,177).trim()+"…":d};
@@ -4683,7 +4913,7 @@ function srchClip(text,words,len){
   return(s>0?"…":"")+text.slice(s,e)+(e<text.length?"…":"")}
 
 /* Pages: the words on every page, read once from the page itself (lists filled in from the data are searched in their own groups) */
-const SRCH_SKIP="script,style,select,option,textarea,input,button,[hidden],aside.side,.staff-only,.ms-edit,.ps-edit,.hero-add,.doc-add,#nextUp,#filters,#grid,#agView,#dayList,#upList,#gallery,#staffList,#specialList,#svcList,#svcWrap,#lpSermon,#livePlayer,#bulletinList,#bulletinArchive,#newsList,#newsArchive,#jobList";
+const SRCH_SKIP="script,style,select,option,textarea,input,button,[hidden],aside.side,.staff-only,.ms-edit,.ps-edit,.hero-add,.doc-add,#nextUp,#filters,#grid,#agView,#rmBody,#dayList,#upList,#gallery,#staffList,#specialList,#svcList,#svcWrap,#lpSermon,#livePlayer,#bulletinList,#bulletinArchive,#newsList,#newsArchive,#jobList";
 const SRCH_BLOCK="h1,h2,h3,h4,p,li,dt,dd,td,th,blockquote,figcaption,summary,label,.card,a,div";
 function srchBuildPages(){
   srchPages=[];

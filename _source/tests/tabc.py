@@ -63,7 +63,7 @@ async def main():
     print('after add: overlays open',await pg.evaluate('[...document.querySelectorAll(".overlay")].filter(o=>!o.hidden).map(o=>o.id)'),'toast',await pg.evaluate('document.getElementById("toast").textContent'))
     await day('2026-11-09');print('mon',await pg.evaluate('document.querySelector("#dayList").innerText.replace(/\\n+/g," | ")'))
     # chooser -> cancel returns to chooser
-    await pg.click('#addBtn');await pg.click('.choice:has-text("A One-Time Event")');await pg.wait_for_timeout(150);await S('addevent')
+    await pg.click('#addBtn');await pg.click('.choice:has-text("An Event or Reservation")');await pg.wait_for_timeout(150);await S('addevent')
     await pg.click('#cancelBtn');await pg.wait_for_timeout(150)
     print('back to chooser',await pg.evaluate('!document.getElementById("overlay16").hidden&&document.getElementById("g-title").textContent'))
     await pg.click('.choice:has-text("Cancel Activities")');await pg.wait_for_timeout(150);await S('addchange')
@@ -114,7 +114,7 @@ async def main():
     await pg.click('[data-route=calendar] .phero .ms-edit');await pg.wait_for_timeout(150);await S('manage_phone')
     await pg.click('.ms-tabs button:has-text("Monthly")');await pg.click('.ms-row:has-text("Deacon") button');await pg.wait_for_timeout(150);await S('editmo_phone');await pg.keyboard.press('Escape')
     await pg.click('#addBtn');await pg.wait_for_timeout(150);await S('chooser_phone')
-    await pg.click('.choice:has-text("A One-Time Event")');await pg.wait_for_timeout(150);await S('event_phone')
+    await pg.click('.choice:has-text("An Event or Reservation")');await pg.wait_for_timeout(150);await S('event_phone')
     print('sw',await pg.evaluate('document.documentElement.scrollWidth'))
     await pg.keyboard.press('Escape')
     await pg.set_viewport_size({'width':1280,'height':900})

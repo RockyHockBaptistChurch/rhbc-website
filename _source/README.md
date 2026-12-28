@@ -38,6 +38,8 @@ python3 tseries.py   # Worship Services: sermon series, By Series and Year, part
 
 `tbanner.py` checks the Special Service Banner (first run `python3 tests/make_banner_test.py out/index.html out/banner-test.html` from `_source`).
 
+`trooms.py` checks Rooms & Resources (first run `python3 tests/make_rooms_test.py out/index.html out/rooms-test.html` from `_source`).
+
 `tseries.py` and `tsearch.py` need the recordings in the build folder: copy `data/services.json` and `data/evenings.json` into `out/data` first (the build doesn't copy them).
 
 Test pages for Sam to review are published as an unlinked file (for example `print-test.html` with a gold "TEST SITE" bar), then removed when approved.
